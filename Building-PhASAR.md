@@ -1,8 +1,8 @@
-Installing 
---------
+### Installing 
+
 If you would like to compile PhASAR yourself rather than working with one of the pre-built versions of PhASAR, please check the following content for installing the prerequisites and compilation. It is recommended to compile PhASAR yourself in order to get the full C++ experience and to have full control over the build mode.
 
-The installation of Phasar is not trivial, since it has some library dependencies. The libraries needed in order to be able to compile and run Phasar successfully are the following.
+The installation of PhASAR is not trivial, since it has some library dependencies. The libraries needed in order to be able to compile and run PhASAR successfully are the following.
 
 
 In the following the authors assume that a Unix-like system is used.
@@ -31,7 +31,7 @@ Installation guides for the libraries can be found here:
 
 ### Brief example using an Ubuntu system
 In the following we would like to give an complete example of how to install 
-Phasar using an Ubuntu (16.04) or Unix-like system. It that case most dependencies
+PhASAR using an Ubuntu (16.04) or Unix-like system. It that case most dependencies
 can be installed using the apt package management system.
 
 
@@ -125,7 +125,7 @@ have installed boost.
 
 #### Installing LLVM
 When installing LLVM your best bet is probably to install it by using the installer script
-install-llvm-*.sh that can be found in Phasar project directory utils/. Parameterize it with the number of cores that
+install-llvm-*.sh that can be found in PhASAR project directory utils/. Parameterize it with the number of cores that
 shall be used for compilation (more is better) and tell it where you would like LLVM to
 be downloaded and build. E.g. use
 
@@ -134,8 +134,8 @@ be downloaded and build. E.g. use
 to build llvm-5.0.1 using 4 cores in your home directory.
 
 
-### Compile Phasar
-Navigate into the Phasar directory. The following commands will do the job and compile the Phasar framework:
+### Compile PhASAR 
+Navigate into the PhASAR directory. The following commands will do the job and compile the PhASAR framework:
 
 ```
 $ mkdir build
@@ -147,8 +147,7 @@ $ make -j $(nproc) # or use a different number of cores to compile it
 After compilation using cmake the following two binaries can be found in the build/ directory:
 
 + phasar - the actual Phasar command-line tool
-+ myphasartool - an example tool that shows how tools can be build on top of Phasar
-
++ myphasartool - an example tool that shows how tools can be build on top of PhASAR
 Use the command:
 
 `$ ./phasar --help`
@@ -159,15 +158,15 @@ in order to display the manual and help message.
 
 Please be careful and check if errors occur during the compilation.
 
-When using CMake to compile Phasar the following optional parameters can be used:
+When using CMake to compile PhASAR the following optional parameters can be used:
 
 | Parameter : Type|  Effect |
 |-----------|--------|
 | <b>BUILD_SHARED_LIBS</b> : BOOL | Build shared libraries (default is OFF) |
-| <b>CMAKE_BUILD_TYPE</b> : STRING | Build Phasar in 'Debug' or 'Release' mode <br> (default is 'Debug') |
-| <b>CMAKE_INSTALL_PREFIX</b> : PATH | Path where Phasar will be installed if <br> “make install” is invoked or the “install” <br> target is built (default is /usr/local) |
-| <b>PHASAR_BUILD_DOC</b> : BOOL | Build Phasar documentation (default is OFF) |
-| <b>PHASAR_BUILD_UNITTESTS</b> : BOOL | Build Phasar unittests (default is OFF) |
+| <b>CMAKE_BUILD_TYPE</b> : STRING | Build PhASAR in 'Debug' or 'Release' mode <br> (default is 'Debug') |
+| <b>CMAKE_INSTALL_PREFIX</b> : PATH | Path where PhASAR will be installed if <br> “make install” is invoked or the “install” <br> target is built (default is /usr/local) |
+| <b>PHASAR_BUILD_DOC</b> : BOOL | Build PhASAR documentation (default is OFF) |
+| <b>PHASAR_BUILD_UNITTESTS</b> : BOOL | Build PhASAR unittests (default is OFF) |
 | <b>PHASAR_ENABLE_PAMM</b> : BOOL | Enable the performance measurement <br> mechanism (default is OFF) |
 | <b>PHASAR_ENABLE_PIC</b> : BOOL | Build Position-Independed Code (default is ON) |
 | <b>PHASAR_ENABLE_WARNINGS</b> : BOOL | Enable compiler warnings (default is ON) |
