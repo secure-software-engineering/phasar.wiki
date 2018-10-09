@@ -1,6 +1,4 @@
 
-Getting started
----------------
 In the following we will describe how Phasar can be used to perform data-flow analyses.
 
 ### Choosing an existing analysis
