@@ -111,6 +111,6 @@ Here is a visualization of an exploded super-graph of a different analysis to gi
 
 ![alt text](https://github.com/secure-software-engineering/phasar/blob/master/img/ifds_uninit_exploded_supergraph/example_exploded_supergraph.png "Visualization of the recorded edges")
 
-For more example please open on the bellow link:
+More examples can be found in the bellow link:
 
-[llvm hello world ](https://github.com/secure-software-engineering/phasar/tree/master/examples)
+[Examples ](https://github.com/secure-software-engineering/phasar/tree/master/examples)
