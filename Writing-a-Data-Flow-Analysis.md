@@ -207,3 +207,7 @@ The member functions you have to provide some implementations for are:
     - See Constructor of Writing an IFDS analysis
 
 Please also refer to the IDE analysis IDELinearConstantAnalysis.
+
+#### Writing a WPDS analysis
+
+TBA
