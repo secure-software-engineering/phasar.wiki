@@ -6,7 +6,7 @@ int function(int x) {
 	return x + 1;
 }
 
-int main(int argc, char** argv) {
+int main() {
 	int i = 42;
 	int j = function(i);
 	return 0;
