@@ -2,7 +2,7 @@
 
 PhASAR framework first version **v-pldi18** was released on 14th June 2018 and presented at the PLDI 2018 conference held in Philadelphia, Pennsylvania, United States. 
 
-Second version "**v1018**" which contains a minor update including bug fixes, improved code quality released on 9th Oct 2018 .
+Second version "**v1018**" which contains a minor update including bug fixes, improved code quality released on Oct 9th 2018 .
 
 "**v1118**" contains fixed vtable access and support for C-style variadic functions in the pre-defined LLVM-based flow functions `MapFactsToCallee` and `MapFactsToCaller`. Added additional LLVM-based flow functions `PropagateLoad` and `PropagateStore`. The measurement mechanism `PAMM` has been overhauled. The C++17 standard may be used from now on: The OSX Travis build is stalled until we update to a newer LLVM version. This is because LLVM-5.0.1 uses STL features that have been removed in C++17. GCC's implementation libstdc++, however, still has them, whereas Clang's libc++ removed them. On OSX try to install gcc-7 in order to get libstdc++ or try to change the standard to C++14 in CMakeLists.txt, however, we will move towards using C++17 features in the near future.
-Released on 2th Nov 2018 .
+Released on Nov 3rd 2018 .
