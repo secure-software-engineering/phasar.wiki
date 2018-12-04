@@ -3,11 +3,11 @@ In the following we will describe how Phasar can be used to perform data-flow an
 
 ### Choosing an existing analysis
 Phasar's built-in analyses can be selected using the -D or --analysis command-line option. 
-Note: more than one analysis can be selected to be executed on the code under analsis. Example:
+Note: more than one analysis can be selected to be executed on the code under analysis. Example:
 
 ```
-$ phasar -m module.ll -D ifds_solvertest
-$ phasar -m module.ll -D ifds_uninit
+$ phasar -m module.ll -D ifds-solvertest
+$ phasar -m module.ll -D ifds-uninit
 ```
 
 If no analysis is selected only the call-graph and other support data structures are created. 
@@ -20,18 +20,18 @@ Currently the following built-in analyses are available in Phasar:
 | DataFlowAnalysisType | Parameter |
 |----------------------|-----------|
 |DataFlowAnalysisType::IFDS_UninitializedVariables | "ifds_uninit"|
-|DataFlowAnalysisType::IFDS_ConstAnalysis | "ifds_const"|
-|DataFlowAnalysisType::IFDS_TaintAnalysis | "ifds_taint"|
-|DataFlowAnalysisType::IFDS_TypeAnalysis | "ifds_type"|
-|DataFlowAnalysisType::IDE_TaintAnalysis | "ide_taint"|
-|DataFlowAnalysisType::IDE_TypeStateAnalysis | "ide_typestate"|
-|DataFlowAnalysisType::IFDS_LinearConstantAnalysis | "ifds_lca"|
-|DataFlowAnalysisType::IDE_LinearConstantAnalysis | "ide_lca"|
-|DataFlowAnalysisType::IFDS_SolverTest | "ifds_solvertest"|
-|DataFlowAnalysisType::IDE_SolverTest | "ide_solvertest"|
-|DataFlowAnalysisType::MONO_Intra_FullConstantPropagation | "mono_intra_fullconstpropagation"|
-|DataFlowAnalysisType::MONO_Intra_SolverTest | "mono_intra_solvertest"|
-|DataFlowAnalysisType::MONO_Inter_SolverTest | "mono_inter_solvertest"|
+|DataFlowAnalysisType::IFDS_ConstAnalysis | "ifds-const"|
+|DataFlowAnalysisType::IFDS_TaintAnalysis | "ifds-taint"|
+|DataFlowAnalysisType::IFDS_TypeAnalysis | "ifds-type"|
+|DataFlowAnalysisType::IDE_TaintAnalysis | "ide-taint"|
+|DataFlowAnalysisType::IDE_TypeStateAnalysis | "ide-typestate"|
+|DataFlowAnalysisType::IFDS_LinearConstantAnalysis | "ifds-lca"|
+|DataFlowAnalysisType::IDE_LinearConstantAnalysis | "ide-lca"|
+|DataFlowAnalysisType::IFDS_SolverTest | "ifds-solvertest"|
+|DataFlowAnalysisType::IDE_SolverTest | "ide-solvertest"|
+|DataFlowAnalysisType::MONO_Intra_FullConstantPropagation | "mono-intra-fullconstpropagation"|
+|DataFlowAnalysisType::MONO_Intra_SolverTest | "mono-intra-solvertest"|
+|DataFlowAnalysisType::MONO_Inter_SolverTest | "mono-inter-solvertest"|
 |DataFlowAnalysisType::Plugin | "plugin"|
 |DataFlowAnalysisType::None | "none"|
 
@@ -129,7 +129,7 @@ It is important to recognize that all of our analysis run on the IR rather than 
 
 An example call would be:
 
-`$ phasar -m path/to/your/main.ll -D ifds_solvertest`
+`$ phasar -m path/to/your/main.ll -D ifds-solvertest`
 
 to run an IFDS solver test on the IR code contained in main.ll.
 
@@ -173,7 +173,7 @@ There are three cases which are worth mentioning:
 
 **(i) single self-contained program**
 
-This is probably the easiest case. Here the project under analysis just consists of a bunch of C/C++ source files that can be - when compiled accordingly - directly linked into an executable file. No external libraries are used. You can use the external python script that will compile all files registed in the 'compile_commands.json' file with the correct parameterization using the external clang(++) front-end. The script only needs one parameter specifying the project directory containing the 'compile_commands.json' file. The script creates a new directory containing the LLVM IR compiled sources. Using the command line and changing into this directory you should be able to compile all of the *.ll files into the executable using:
+This is probably the easiest case. Here the project under analysis just consists of a bunch of C/C++ source files that can be - when compiled accordingly - directly linked into an executable file. No external libraries are used. You can use the external python script that will compile all files registered in the 'compile_commands.json' file with the correct parametrization using the external clang(++) front-end. The script only needs one parameter specifying the project directory containing the 'compile_commands.json' file. The script creates a new directory containing the LLVM IR compiled sources. Using the command line and changing into this directory you should be able to compile all of the *.ll files into the executable using:
 
 `$ clang++ *.ll -o main`
 
@@ -190,7 +190,7 @@ The next case that might occur is not much more complicated than (i). Here your 
 
 [...] undefined reference: [...]
 
-This error tells you that the linker cannot find some symbols (functions or variables) that the program is using. Be aware of that and use the compilers error message to get the names of the symbols that are not defined at this point. Since the framework does not care about having an executable we continue as follows: Link all IR that you have into one sinlge .ll file containing your complete program (except for the missing symbols), when performing a whole program analysis. In case of module-wise analysis just call the framework and specify all *.ll files.
+This error tells you that the linker cannot find some symbols (functions or variables) that the program is using. Be aware of that and use the compilers error message to get the names of the symbols that are not defined at this point. Since the framework does not care about having an executable we continue as follows: Link all IR that you have into one single .ll file containing your complete program (except for the missing symbols), when performing a whole program analysis. In case of module-wise analysis just call the framework and specify all *.ll files.
 Since the linker just told you, that some symbols are missing, you have to provide the framework with some summaries for the missing symbols if you want the project under analysis to be analyzed correctly. These summaries must describe the effects of the missing functions. For that purpose please refer to the material provided on https://phasar.org/.
 
 **(iii) multi-program project**
@@ -199,6 +199,6 @@ This case is hard. Here your project encodes more than one program and may use e
 
 `$ grep -R "define i32 @main("`
 
-The resulting list of files shows how many seperate programs your project actually contains. The idea now is to get rid of all but one file containing main in order to find what code belongs to that program. Now you try to relink the llvm IR code into an executable. If a again multiple definitions of the same symbol are found you have to use the UNIX commands in order to find what files to remove. Proceed until ODR is no more violated and only unresolved reference errors are shown by the linker. Make sure that these unresolved reference error really result from the use of external libraries and not from yourself having blindly removed too many .ll files. At this stage you can proceed as described in (ii), that is link all of your remaining .ll files into a single .ll file containig just the code for the program you have isolated. The remaining .ll code can now be analyzed using Phasar. Provide summaries for the library functions if you want to have your code analyzed correctly. Of course you have to repeat the very same procedure with the other files defining a main() function that you previoursly got rid off.
+The resulting list of files shows how many separate programs your project actually contains. The idea now is to get rid of all but one file containing main in order to find what code belongs to that program. Now you try to relink the llvm IR code into an executable. If a again multiple definitions of the same symbol are found you have to use the UNIX commands in order to find what files to remove. Proceed until ODR is no more violated and only unresolved reference errors are shown by the linker. Make sure that these unresolved reference error really result from the use of external libraries and not from yourself having blindly removed too many .ll files. At this stage you can proceed as described in (ii), that is link all of your remaining .ll files into a single .ll file containing just the code for the program you have isolated. The remaining .ll code can now be analyzed using Phasar. Provide summaries for the library functions if you want to have your code analyzed correctly. Of course you have to repeat the very same procedure with the other files defining a main() function that you previously got rid off.
 
-Addmittedly this procedure seems to be quite labor intensive and it sure is. But this is only tricky when analyzing foreign and previously unknown projects. However, when analyzing your own projects you most definitly know what is going on in your project; therfore you do not have to use your forensic skills to revers engineer what is actually happening.
+Admittedly this procedure seems to be quite labor intensive and it sure is. But this is only tricky when analyzing foreign and previously unknown projects. However, when analyzing your own projects you most definitely know what is going on in your project; therefore you do not have to use your forensic skills to revers engineer what is actually happening.
