@@ -1,3 +1,8 @@
+### How to use this material
+
+This list of literature is intended to serve as an entry point for interested users. Before writing a data-flow analysis using solver X, the accompanying material may be read as required, depending on a user's background.
+
+
 ### IFDS/IDE
 
 * Precise interprocedural dataflow analysis via graph reachability
