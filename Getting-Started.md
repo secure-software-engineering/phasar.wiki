@@ -19,7 +19,7 @@ Currently the following built-in analyses are available in Phasar:
 
 | DataFlowAnalysisType | Parameter |
 |----------------------|-----------|
-|DataFlowAnalysisType::IFDS_UninitializedVariables | "ifds_uninit"|
+|DataFlowAnalysisType::IFDS_UninitializedVariables | "ifds-uninit"|
 |DataFlowAnalysisType::IFDS_ConstAnalysis | "ifds-const"|
 |DataFlowAnalysisType::IFDS_TaintAnalysis | "ifds-taint"|
 |DataFlowAnalysisType::IFDS_TypeAnalysis | "ifds-type"|
