@@ -165,7 +165,14 @@ attributes #0 = { norecurse nounwind uwtable "disable-tail-calls"="false" "less-
 As expected LLVM is able to place all values into registers and can completely replace all of the alloca instructions. Phasar does not care if you provide LLVM IR or optimized IR code when using it with the -m command-line option. But of course it makes sense to compile your source code into LLVM IR using the production flags in order to ensure that Phasar analyzes the code "as your machine sees it".
 
 ### Analyzing a complex project
-When a more complex C/C++ project shall be analyzed, the help of a 'compile_commands.json' file is required. As mentioned earlier this database can be created with many of the common C/C++ build tools.
+A more complex C/C++ project shall be analyzed, with the help of WLLVM tool. This tool provides LLVM bitcode files from an unmodified C or C++ source package.
+
+In this tool a python-based compiler wrappers, at first invoke the compiler. Then, a bitcode compiler is called to produce LLVM bitcode file, which is stored in the object file allocated segment, for each object file. After linking the object files, their contents are appended. After completion of the build process, WLLVM utility can be used to link all the bitcode into one whole-program bitcode file. WLLVM works with clang or the gcc dragonegg plugin. 
+
+
+
+
+'compile_commands.json' file is required. As mentioned earlier this database can be created with many of the common C/C++ build tools.
 
 With help of the compilation database one can tell which C/C++ source files belong to the project and with what parameters they have to be compiled. This includes macro definitions, compiler flags as well as include paths. While these information are essential in oder to analyze a project, other important information is missing. The compilation database does not contain any information about how to link the compiled source files. In this section it is described how to prepare a C/C++ project such that the framework is able to analyze it.
 
