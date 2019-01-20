@@ -165,8 +165,8 @@ attributes #0 = { norecurse nounwind uwtable "disable-tail-calls"="false" "less-
 As expected LLVM is able to place all values into registers and can completely replace all of the alloca instructions. Phasar does not care if you provide LLVM IR or optimized IR code when using it with the -m command-line option. But of course it makes sense to compile your source code into LLVM IR using the production flags in order to ensure that Phasar analyzes the code "as your machine sees it".
 
 ### Analyzing a complex project
-To analyse a complex project, it needs to be compiled first then analysis is done on an LLVM bitcode file. For more complex C/C++ project WLLVM tool, which provides tools for building whole-program LLVM bitcode files, can be used. 
-In this tool a python-based compiler wrappers, at first invoke the compiler. Then, a bitcode compiler is called to produce LLVM bitcode file, which is stored in the object file allocated segment, for each object file. After linking the object files, their contents are appended. After completion of the build process, WLLVM utility can be used to link all the bitcode into one whole-program bitcode file. WLLVM works with clang or the gcc dragonegg plugin. 
+In PhASAR tool analyse are done on LLVM bitcode files. To produce LLVM bitcode, the project should be firstly compiled. For more complex C/C++ project WLLVM tool, which provides tools for building whole-program LLVM bitcode files, can be used. 
+In this tool a python-based compiler wrappers, at first invoke the compiler. Then, a bitcode compiler is called to produce LLVM bitcode file, which is stored in the object file allocated segment, for each object file. After linking the object files, their contents are appended. After completion of the build process, WLLVM utility can be used to link all the bitcodes into one whole-program bitcode file.  
 
 #### Install WLLVM
 
@@ -177,11 +177,17 @@ $ pip install wllvm
 $ sudo pip install wllvm
 ```
 
-Two following examples show how WLLVM can be used for producing bitcodes file for C++ projects:
+Then set ``LLVM_COMPILER`` environment variable to ``clang`` by the follwong command: 
 
-First, download two example projects from [https://phasar.org/download/](PhASAR website). Then, do the following. 
+```
+export LLVM_COMPILER=clang
+```
 
-In Makefile change: 
+Two following examples show how WLLVM can be used to produce bitcode file for C++ projects:
+
+First, download two example projects from [PhASAR website](https://phasar.org/download/). Then, do the following. 
+
+Change: 
 ```
 $ CXX = ++clang
 ```
@@ -190,8 +196,9 @@ to
 ```
 $ CXX = ++wllvm
 ```
+In Makefile of simple_makefile_project.
 
-In CMakeLists change: 
+Change: 
 ```
 $ set(CMAKE_C_COMPILER clang)
 $ set(CMAKE_CXX_COMPILER clang++)
@@ -201,56 +208,15 @@ to
 $ set(CMAKE_C_COMPILER wllvm)
 $ set(CMAKE_CXX_COMPILER wllvm++)
 ```
+In CMakeLists.txt file of simple_cmake_project.
 
-The modification in both files in any project should be done in the highest level of CMakeLists and Makefile.
+The modification in any project should be done in the highest level of CMakeLists and Makefile.
 
-To use WLLVM tool we need to set ``LLVM_COMPILER`` environment variable to clang: 
+After compiling each project run the ``extract-bc`` on exe files of each project:
 
-```
-export LLVM_COMPILER=clang
-```
+``extract-bc main`` for simple_makefile_project and ``extract-bc myprogram`` for simple_cmakefile_project.
 
-You can read more about WLLM on [https://github.com/travitch/whole-program-llvm](WLLVM git page) and [https://pypi.org/project/wllvm/](WLLVM Project description page).
+Above commands produce llvm bitcode files of the whole project. To create human readable ``.ll`` file of the produced ``.bc`` file, run the ``llvm-dis main.bc`` and ``llvm-dis mypogram.bc`` for simple_makefile_project and simple_cmakefile_project respectively. 
 
+You can read more about WLLM on [WLLVM git](https://github.com/travitch/whole-program-llvm) and [WLLVM Project description](https://pypi.org/project/wllvm/). 
 
-
-
-
-
-'compile_commands.json' file is required. As mentioned earlier this database can be created with many of the common C/C++ build tools.
-
-With help of the compilation database one can tell which C/C++ source files belong to the project and with what parameters they have to be compiled. This includes macro definitions, compiler flags as well as include paths. While these information are essential in oder to analyze a project, other important information is missing. The compilation database does not contain any information about how to link the compiled source files. In this section it is described how to prepare a C/C++ project such that the framework is able to analyze it.
-
-There are three cases which are worth mentioning:
-
-**(i) single self-contained program**
-
-This is probably the easiest case. Here the project under analysis just consists of a bunch of C/C++ source files that can be - when compiled accordingly - directly linked into an executable file. No external libraries are used. You can use the external python script that will compile all files registered in the 'compile_commands.json' file with the correct parametrization using the external clang(++) front-end. The script only needs one parameter specifying the project directory containing the 'compile_commands.json' file. The script creates a new directory containing the LLVM IR compiled sources. Using the command line and changing into this directory you should be able to compile all of the *.ll files into the executable using:
-
-`$ clang++ *.ll -o main`
-
-If no errors occur, these are all the source files in LLVM IR needed in order to produce the final program. When you would like to perform a simple whole program analysis, you can link all LLVM IR code from the .ll files into a single IR file using the following command:
-
-`$ llvm-link -S *.ll -o main.ll`
-
-This file can now be feed into the framework using the '-m' switch. But you can also feed the .ll files into Phasar like: `$ phasar -m file1.ll file2.ll ...`
-
-
-**(ii) single self-contained program using at least one library**
-
-The next case that might occur is not much more complicated than (i). Here your C/C++ project also encodes a single executable program, but this time you get the following linker error when trying to link all *.ll files into the executable program:
-
-[...] undefined reference: [...]
-
-This error tells you that the linker cannot find some symbols (functions or variables) that the program is using. Be aware of that and use the compilers error message to get the names of the symbols that are not defined at this point. Since the framework does not care about having an executable we continue as follows: Link all IR that you have into one single .ll file containing your complete program (except for the missing symbols), when performing a whole program analysis. In case of module-wise analysis just call the framework and specify all *.ll files.
-Since the linker just told you, that some symbols are missing, you have to provide the framework with some summaries for the missing symbols if you want the project under analysis to be analyzed correctly. These summaries must describe the effects of the missing functions. For that purpose please refer to the material provided on https://phasar.org/.
-
-**(iii) multi-program project**
-
-This case is hard. Here your project encodes more than one program and may use external libraries. This case can be detected again by compiling all files in the 'compile_commands.json' into llvm IR using the external compilation script. Trying to link all .ll files into an executable file leads to violations of the one definition rule (ODR) and may result in unresolved reference errors. How to handle this case? Now your UNIX shell skills are required. The basic idea is to look for definitions of main() within the llvm IR files.
-
-`$ grep -R "define i32 @main("`
-
-The resulting list of files shows how many separate programs your project actually contains. The idea now is to get rid of all but one file containing main in order to find what code belongs to that program. Now you try to relink the llvm IR code into an executable. If a again multiple definitions of the same symbol are found you have to use the UNIX commands in order to find what files to remove. Proceed until ODR is no more violated and only unresolved reference errors are shown by the linker. Make sure that these unresolved reference error really result from the use of external libraries and not from yourself having blindly removed too many .ll files. At this stage you can proceed as described in (ii), that is link all of your remaining .ll files into a single .ll file containing just the code for the program you have isolated. The remaining .ll code can now be analyzed using Phasar. Provide summaries for the library functions if you want to have your code analyzed correctly. Of course you have to repeat the very same procedure with the other files defining a main() function that you previously got rid off.
-
-Admittedly this procedure seems to be quite labor intensive and it sure is. But this is only tricky when analyzing foreign and previously unknown projects. However, when analyzing your own projects you most definitely know what is going on in your project; therefore you do not have to use your forensic skills to revers engineer what is actually happening.
