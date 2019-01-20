@@ -165,8 +165,7 @@ attributes #0 = { norecurse nounwind uwtable "disable-tail-calls"="false" "less-
 As expected LLVM is able to place all values into registers and can completely replace all of the alloca instructions. Phasar does not care if you provide LLVM IR or optimized IR code when using it with the -m command-line option. But of course it makes sense to compile your source code into LLVM IR using the production flags in order to ensure that Phasar analyzes the code "as your machine sees it".
 
 ### Analyzing a complex project
-A more complex C/C++ project shall be analyzed, with the help of WLLVM tool. This tool provides LLVM bitcode files from an unmodified C or C++ source package.
-
+To analyse a complex project, it needs to be compiled first then analysis is done on an LLVM bitcode file. For more complex C/C++ project WLLVM tool, which provides tools for building whole-program LLVM bitcode files, can be used. 
 In this tool a python-based compiler wrappers, at first invoke the compiler. Then, a bitcode compiler is called to produce LLVM bitcode file, which is stored in the object file allocated segment, for each object file. After linking the object files, their contents are appended. After completion of the build process, WLLVM utility can be used to link all the bitcode into one whole-program bitcode file. WLLVM works with clang or the gcc dragonegg plugin. 
 
 #### Install WLLVM
@@ -178,7 +177,7 @@ $ pip install wllvm
 $ sudo pip install wllvm
 ```
 
-Two following examples show how WLLVM can be used for producing bitcodes file in analysins your complex project:
+Two following examples show how WLLVM can be used for producing bitcodes file for C++ projects:
 
 First, download two example projects from [https://phasar.org/download/](PhASAR website). Then, do the following. 
 
@@ -203,8 +202,13 @@ $ set(CMAKE_C_COMPILER wllvm)
 $ set(CMAKE_CXX_COMPILER wllvm++)
 ```
 
-The modification in both files should be done in the highest level of CMakeLists and Makefile.
+The modification in both files in any project should be done in the highest level of CMakeLists and Makefile.
 
+To use WLLVM tool we need to set ``LLVM_COMPILER`` environment variable to clang: 
+
+```
+export LLVM_COMPILER=clang
+```
 
 You can read more about WLLM on [https://github.com/travitch/whole-program-llvm](WLLVM git page) and [https://pypi.org/project/wllvm/](WLLVM Project description page).
 
