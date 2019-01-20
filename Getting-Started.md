@@ -169,6 +169,47 @@ A more complex C/C++ project shall be analyzed, with the help of WLLVM tool. Thi
 
 In this tool a python-based compiler wrappers, at first invoke the compiler. Then, a bitcode compiler is called to produce LLVM bitcode file, which is stored in the object file allocated segment, for each object file. After linking the object files, their contents are appended. After completion of the build process, WLLVM utility can be used to link all the bitcode into one whole-program bitcode file. WLLVM works with clang or the gcc dragonegg plugin. 
 
+#### Install WLLVM
+
+WLLVM is a pip package. You can just install it by either of these commands: 
+
+```
+$ pip install wllvm
+$ sudo pip install wllvm
+```
+
+Two following examples show how WLLVM can be used for producing bitcodes file in analysins your complex project:
+
+First, download two example projects from [https://phasar.org/download/](PhASAR website). Then, do the following. 
+
+In Makefile change: 
+```
+$ CXX = ++clang
+```
+to 
+
+```
+$ CXX = ++wllvm
+```
+
+In CMakeLists change: 
+```
+$ set(CMAKE_C_COMPILER clang)
+$ set(CMAKE_CXX_COMPILER clang++)
+```
+to 
+```
+$ set(CMAKE_C_COMPILER wllvm)
+$ set(CMAKE_CXX_COMPILER wllvm++)
+```
+
+The modification in both files should be done in the highest level of CMakeLists and Makefile.
+
+
+You can read more about WLLM on [https://github.com/travitch/whole-program-llvm](WLLVM git page) and [https://pypi.org/project/wllvm/](WLLVM Project description page).
+
+
+
 
 
 
