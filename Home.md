@@ -15,6 +15,10 @@ this README and then have a look on the material provided on https://phasar.org/
 as well. Please also have a look on PhASAR's project directory and notice the project directory
 examples/ as well as the custom tool tools/myphasartool.cpp.
 
+### How can I get help?
+
+If you already read the documentation on PhASAR's wiki page(s) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, there is a slack channel where you can get help from other PhASARists. Please send a brief email to info@phasar.org and we will add you to the slack channel.
+
 ### Purpose of this tool
 
 PhASAR provides a static analysis framework that has been implemented on top of LLVM.
