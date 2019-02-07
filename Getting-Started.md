@@ -191,7 +191,7 @@ Change:
 ```
 $ CXX = ++clang
 ```
-to 
+Into 
 
 ```
 $ CXX = ++wllvm
@@ -203,7 +203,7 @@ Change:
 $ set(CMAKE_C_COMPILER clang)
 $ set(CMAKE_CXX_COMPILER clang++)
 ```
-to 
+Into 
 ```
 $ set(CMAKE_C_COMPILER wllvm)
 $ set(CMAKE_CXX_COMPILER wllvm++)
