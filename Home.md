@@ -40,5 +40,5 @@ Please use the following bibtex entry to cite PhASAR:
  note = {To appear.}
 }
 ```
-A preprint of the paper can be found 
+A preprint of the paper can be found here: [Useful Literature.](https://github.com/secure-software-engineering/phasar/wiki/Useful-Literature)
 
