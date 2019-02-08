@@ -2,28 +2,31 @@
 
 This list of literature is intended to serve as an entry point for interested users. Before writing a data-flow analysis using solver X, the accompanying material may be read as required, depending on the user's background.
 
+### Papers on PhASAR
+
+* PhASAR: An Inter-Procedural Static Analysis Framework for C/C++
 
 ### IFDS/IDE
 
-* Precise interprocedural dataflow analysis via graph reachability
-* Precise interprocedural dataflow analysis with applications to constant propagation
-* Practical extensions to the IFDS algorithm
+* [Precise interprocedural dataflow analysis via graph reachability](https://research.cs.wisc.edu/wpis/papers/popl95.pdf)
+* [Precise interprocedural dataflow analysis with applications to constant propagation](http://research.cs.wisc.edu/wpis/papers/tapsoft95.pdf)
+* [Practical extensions to the IFDS algorithm](http://cormack.uwaterloo.ca/~olhotak/pubs/cc10.pdf)
 
 ### WPDS (currently under development in PhASAR)
 
-* Weighted Pushdown Systems and their Application to Interprocedural Dataflow Analysis
-* Improving Pushdown Systems Model Checking
-* Extended Weighted Pushdown Systems
+* [Weighted Pushdown Systems and their Application to Interprocedural Dataflow Analysis](http://pages.cs.wisc.edu/~jha/jha-papers/model-checking/SAS_2003.pdf)
+* [Improving Pushdown Systems Model Checking](http://research.cs.wisc.edu/wpis/papers/cav06-fwpds.pdf)
+* [Extended Weighted Pushdown Systems](http://research.cs.wisc.edu/wpis/papers/cav05-ewpds.pdf)
 
 ### Monotone Framework
 
-* Monotone data flow analysis frameworks
+* [Monotone data flow analysis frameworks](https://www.cs.indiana.edu/~achauhan/Teaching/B629/2006-Fall/CourseMaterial/1977-acta-kam-monotone.pdf)
 
 ### Call-string versus summary-based approach (for inter-procedural analysis)
 
-* Two approaches to interprocedural data flow analysis
+* [Two approaches to interprocedural data flow analysis](https://www.cmi.ac.in/~madhavan/courses/program-analysis-2011/papers/sharir-pnueli-interproc-analysis-1981.pdf)
 
 ### Text books on program/data-flow analysis
 
-* Principles of program analysis
-* Data Flow Analysis: Theory and Practice
+* [Principles of program analysis](https://www.springer.com/de/book/9783540654100)
+* [Data Flow Analysis: Theory and Practice](https://www.crcpress.com/Data-Flow-Analysis-Theory-and-Practice/Khedker-Sanyal-Sathe/p/book/9780849328800)
