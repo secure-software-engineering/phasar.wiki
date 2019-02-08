@@ -26,3 +26,19 @@ PhASAR has been developed with the goal to make static analysis easier, more acc
 Furthermore, it tries to establish a novel platform to evaluate new concepts and ideas
 in the area of program analysis.
 
+### How to cite PhASAR?
+
+Please use the following bibtex entry to cite PhASAR:
+```
+@inproceedings{ tacas19phasar,
+ author = {Philipp D. Schubert and Ben Hermann and Eric Bodden},
+ title = {{PhASAR: An Inter-Procedural Static Analysis Framework for C/C++}},
+ booktitle = {International Conference on Tools and Algorithms for the Construction and Analysis of Systems (TACAS)},
+ year = {2019},
+ awarded = {Artifact Evaluation Award},
+ keywords = {ITSECWEBSITE},
+ note = {To appear.}
+}
+```
+A preprint of the paper can be found 
+
