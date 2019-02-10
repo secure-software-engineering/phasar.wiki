@@ -12,10 +12,6 @@ Installation guides for the libraries can be found here:
 
 [BOOST](http://www.boost.org/doc/libs/1_66_0/more/getting_started/unix-variants.html)
 
-[SQLITE3](https://www.sqlite.org/download.html)
-
-[MySQL](https://www.mysql.com/)
-
 [BEAR](https://github.com/rizsotto/Bear)
 
 [PYTHON](https://www.python.org/)
@@ -49,19 +45,6 @@ LIBCURSES can just be installed from the Ubuntu sources:
 `$ sudo apt-get install libncurses5-dev`
 
 Done!
-
-
-#### Installing SQLITE3
-SQLITE3 can just be installed from the Ubuntu sources:
-
-`$ sudo apt-get install sqlite3 libsqlite3-dev`
-
-That's it - done.
-
-#### Installing MySQL
-MySQL can be installed from the Ubuntu sources using:
-
-`$ sudo apt-get install libmysqlcppconn-dev`
 
 #### Installing BEAR
 BEAR can just be installed from the Ubuntu sources:
