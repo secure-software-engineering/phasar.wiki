@@ -8,6 +8,8 @@ The installation of PhASAR is not trivial, since it has some library dependencie
 In the following the authors assume that a Unix-like system is used.
 Installation guides for the libraries can be found here:
 
+[SQLITE3](https://www.sqlite.org/download.html)
+
 [LLVM / Clang](http://apt.llvm.org/)
 
 [BOOST](http://www.boost.org/doc/libs/1_66_0/more/getting_started/unix-variants.html)
@@ -45,6 +47,13 @@ LIBCURSES can just be installed from the Ubuntu sources:
 `$ sudo apt-get install libncurses5-dev`
 
 Done!
+
+#### Installing SQLITE3
+SQLITE3 can just be installed from the Ubuntu sources:
+
+`$ sudo apt-get install sqlite3 libsqlite3-dev`
+
+That's it - done.
 
 #### Installing BEAR
 BEAR can just be installed from the Ubuntu sources:
