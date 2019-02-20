@@ -4,7 +4,7 @@ This list of literature is intended to serve as an entry point for interested us
 
 ### Papers on PhASAR
 
-* PhASAR: An Inter-Procedural Static Analysis Framework for C/C++
+* [PhASAR: An Inter-Procedural Static Analysis Framework for C/C++](http://www.thewhitespace.de/publications/shb19-phasar.pdf)
 
 ### IFDS/IDE
 
