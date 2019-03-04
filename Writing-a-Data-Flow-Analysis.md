@@ -100,8 +100,8 @@ This analysis can be used when inter-procedural data-flow problems must be solve
 
 #### Writing an IFDS analaysis
 When you would like to write your own data-flow analysis using IFDS you basically just have
-to implement a single class. Is is a good idea to create a new directory for your new analysis
-that lives below 'ifds_ide_problems' and is name after the naming conventions that you will find
+to implement a single class. It is a good idea to create a new directory for your new analysis
+that lives below 'ifdside_problems' and is name after the naming conventions that you will find
 there and contains the name of the analysis in one form or another.
 
 To make your class an analysis problem our solver is able to solve, you let your class inherit from
@@ -215,4 +215,63 @@ Please also refer to the IDE analysis IDELinearConstantAnalysis.
 
 #### Writing a WPDS analysis
 
-TBA
+WPDS is the latest solver of distributive data-flow problems that has been implemented recently in PhASAR . WPDS is similar to IDE. We obtain WPDS by adding weights to PDS. The weights in WPDS corresponds to distributive summary functions in IDE.  
+In our implementation of WPDS, firstly we construct an exploded super graph, using IDESolver, afterwards we use the [*WALi library*](https://github.com/WaliDev/WALi-OpenNWA) to generated rule sets from the constructed ESG.  The following variants of WPDS can be created in our implementation, using [*WALi library*](https://github.com/WaliDev/WALi-OpenNWA), :
+* WPDS
+* EWPDS
+* FWPDS
+* SWPDS
+
+In order to write a WPDS analysis you need to write an IDE analysis, so the class that you need to implement is similar to when you write an IDE analysis. Your analysis class has to inherit from 'DefaultIDETabulationProblem'. 
+
+The member functions that you have to provide some implementations for are:
+
+* getNormalFlowFunction()
+    - See Writing an IFDS analysis
+
+* getCallFlowFuntion()
+    - See writing an IFDS analysis
+
+* getRetFlowFunction()
+    - See writing an IFDS analysis
+
+* getCallToRetFlowFunction()
+    - See writing an IFDS analysis
+
+* Optional: getSummaryFlowFunction()
+    - see writing an IFDS analysis
+
+* initialSeeds()
+    - See writing an IFDS analysis
+
+* topElement()
+    - see writing an IDE analysis
+
+* bottomElement()
+    - see writing an IDE analysis
+
+* join()
+    - see writing an IDE analysis
+
+* allTopFunction()
+    - see writing an IDE analysis
+
+* getNormalEdgeFunction()
+    - see writing an IDE analysis
+   
+* getCallEdgeFunction()
+    - see writing an IDE analysis
+
+* getReturnEdgeFunction()
+    - see writing an IDE analysis
+  
+* getCallToReturnEdgeFunction()
+    - see writing an IDE analysis
+      
+* getSummaryEdgeFunction()
+    - see writing an IDE analysis
+
+* Constructor
+    - See Constructor of Writing an IFDS analysis
+
+Similar to IDE analysis you can refer to WPDSLinearConstantAnalysis.
