@@ -8,3 +8,5 @@ Second version "**v1018**" which contains a minor update including bug fixes, im
 Released on Nov 3rd 2018 .
 
 "**v1218**" contains some minor bugfixed and improvements. `isFieldLoad()` and `isFieldStore()` functionalities have been added to the control-flow infrastructure. These functions will be of use in the near future in order to implement more precise points-to analyses. Additionally, backward-control-flow capabilities have been added allowing for backward analysis (additional unit tests have to be written, still). In order to distinguish C++'s special member functions, `isSpecialMemberFunction()` has been introduced. This function allows to check if a function is a constructor, destructor, etc.
+
+"**v0319**" contains a first implementation of a solver that uses weighted push-down systems to solve inter-procedural data-flow problems. The constructors of the LLVM-based problem descriptions have been adjusted such that a user's analysis code has easier access (in addition to the inter-procedural control-flow graph) to the type hierarchy and function-wise points-to graphs that can be retrieved through the ProjectIRDB reference.
