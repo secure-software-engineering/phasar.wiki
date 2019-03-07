@@ -34,7 +34,7 @@ int main() {
     int j = i+1;
 }
 ```
-The shell instalation of LLVM can be find here => [LLVM instalation.](https://phasar.org/download/).
+A shell script for an easy installation of LLVM can be found here => [LLVM instalation.](https://phasar.org/download/).
 
 you can refer to the following mentioned links for more information:
 
