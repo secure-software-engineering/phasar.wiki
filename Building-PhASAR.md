@@ -111,7 +111,7 @@ Done!
 
 #### Installing LLVM
 It is recommended to install LLVM using the installer script `install-llvm-*.sh`, which can be found in PhASAR project directory [/utils](https://github.com/secure-software-engineering/phasar/tree/master/utils). 
-Parameterize it with the number of cores, that shall be used for compilation (more is better), and specify the path in which you want to downloaded and build LLVM. E.g. use
+Parametrize it with the number of cores, that shall be used for compilation (more is better), and specify the path in which you want to downloaded and build LLVM. E.g. use
 
 `$ ./install-llvm-5.0.1.sh 4 ~/`
 
@@ -179,9 +179,9 @@ C++'s long compile time is always a pain. As shown in the above, when using __cm
 
 ### Installation instruction for a MacOS system
 Mac OS 10.13.1 or higher only !
-To install the framework on a Mac we rely on [Homebrew](https://brew.sh/).
+To install the framework on a Mac, we rely on [Homebrew](https://brew.sh/).
 
-The needed packages are
+The needed packages are:
 ```
 $ brew install boost
 $ brew install python3
