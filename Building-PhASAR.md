@@ -1,59 +1,56 @@
-### Installing 
+## Installing 
 
-If you would like to compile PhASAR yourself rather than working with one of the pre-built versions of PhASAR, please check the following content for installing the prerequisites and compilation. It is recommended to compile PhASAR yourself in order to get the full C++ experience and to have full control over the build mode.
+The bellow steps help you to compile PhASAR on your own, rather than working with one of the pre-built versions of PhASAR. It is recommended to compile it by yourself in order to get more familiar with building process of PhASAR.
 
-The installation of PhASAR is not trivial, since it has some library dependencies. The libraries needed in order to be able to compile and run PhASAR successfully are the following.
+In order to install PhASAR, first you require to install its prerequisites and library dependencies. The required libraries and their installation guidance are mentioned in the following.
 
+### Prerequisite libraries
 
-In the following the authors assume that a Unix-like system is used.
-Installation guides for the libraries can be found here:
+[ZLIB](https://zlib.net/) 
+
+[LIBCURSES](http://www.gnu.org/software/ncurses/ncurses.html) 
 
 [SQLITE3](https://www.sqlite.org/download.html)
-
-[LLVM / Clang](http://apt.llvm.org/)
-
-[BOOST](http://www.boost.org/doc/libs/1_66_0/more/getting_started/unix-variants.html)
 
 [BEAR](https://github.com/rizsotto/Bear)
 
 [PYTHON](https://www.python.org/)
 
-[ZLIB](https://zlib.net/) - a lossless data-compresion library
-
-[LIBCURSES](http://www.gnu.org/software/ncurses/ncurses.html) - a terminal control library for constructing text user interfaces.
-
 [Doxygen](www.doxygen.org) 
 
 [Graphviz](www.graphviz.org)
 
+[BOOST](http://www.boost.org/doc/libs/1_66_0/more/getting_started/unix-variants.html)
 
-### Brief example using an Ubuntu system
-In the following we would like to give an complete example of how to install 
-PhASAR using an Ubuntu (16.04) or Unix-like system. It that case most dependencies
-can be installed using the apt package management system.
+[LLVM/Clang](http://apt.llvm.org/)
+
+
+### Installation instruction for an Ubuntu system
+In the following, you find a complete guide of PhASAR installation on Ubuntu (16.04) or an Unix-like system.
+Most of the required dependencies can be installed using the apt package management system.
 
 
 #### Installing ZLIB
-ZLIB can just be installed from the Ubuntu sources:
+ZLIB, a lossless data-compresion library:
 
 `$ sudo apt-get install zlib1g-dev`
 
-That's it - done.
+Done!
 
 
 #### Installing LIBCURSES
-LIBCURSES can just be installed from the Ubuntu sources:
+LIBCURSES, a terminal control library for constructing text user interfaces:
 
 `$ sudo apt-get install libncurses5-dev`
 
 Done!
 
 #### Installing SQLITE3
-SQLITE3 can just be installed from the Ubuntu sources:
+SQLITE3, a relational database management system:
 
 `$ sudo apt-get install sqlite3 libsqlite3-dev`
 
-That's it - done.
+Done!
 
 #### Installing BEAR
 BEAR can just be installed from the Ubuntu sources:
@@ -63,18 +60,17 @@ BEAR can just be installed from the Ubuntu sources:
 Done!
 
 #### Installing PYTHON3
-Python3 can be installed using the Ubuntu sources as well. Just use
-the command:
+Python3 can be installed using the Ubuntu sources as well:
 
 `$ sudo apt-get install python3`
 
-and you are done.
+Done!
 
 
 #### Installing DOXYGEN and GRAPHVIZ (Required for generating the documentation)
-If you want to generate the documentation running 'make doc' you have to install 
-[Doxygen](www.doxygen.org) and [Graphviz](www.graphviz.org).
-To install them just use the command:
+[Doxygen](www.doxygen.org) has built-in support to generate inheritance diagrams for C++ classes. [Graphviz](www.graphviz.org), is open source graph visualization software. 
+
+In order to generate the documentation, by running 'make doc', you need to install DOXYGEN and GRAPHVIZ using bellow command:
   
   `$ sudo apt-get install doxygen graphviz`
 
@@ -82,52 +78,49 @@ Done!
 
 
 #### Installing BOOST
-First you have to download the BOOST source files. This can be achieved by:
+First you require to download the BOOST source files:
 
 `$ wget https://dl.bintray.com/boostorg/release/1.66.0/source/boost_1_66_0.tar.gz`
 
-Next the archive file must be extracted by using:
+Next the archived file need to be extracted by using:
 
 `$ tar xvf boost_1_66_0.tar.gz`
 
-Jump into the directory!
+Navigate into the directory!
 
 `$ cd boost_1_66_0/`
 
-The next command which prepares the compilation process assumes that you have
-write permission in your system's /usr/local/ directory.
+The next command, which prepares the compilation process, requires
+write permission in your system's `/usr/local/` directory:
 
 `$ ./bootstrap.sh`
 
-If no errors occur boost can now be installed using admin permission:
+At the end, the following command install boost in your system:
 
 `$ sudo ./b2 install`
 
-You should be able to find the boost installation on your system now.
+The bellow address now should contain library files prefixed with 'libboost_':
 
 `$ ls /usr/local/lib`
 
-Should output a lot of library files prefixed with 'libboost_'.
-The result of the command
+Boost directory can be found in the following path:
 
 `$ ls /usr/local/include`
 
-should contain one directory which is called 'boost'. Congratulations, now you
-have installed boost.
+Done!
 
 #### Installing LLVM
-When installing LLVM your best bet is probably to install it by using the installer script
-install-llvm-*.sh that can be found in PhASAR project directory utils/. Parameterize it with the number of cores that
-shall be used for compilation (more is better) and tell it where you would like LLVM to
-be downloaded and build. E.g. use
+It is recommended to install LLVM using the installer script `install-llvm-*.sh`, which can be found in PhASAR project directory [/utils](https://github.com/secure-software-engineering/phasar/tree/master/utils). 
+Parameterize it with the number of cores, that shall be used for compilation (more is better), and specify the path in which you want to downloaded and build LLVM. E.g. use
 
 `$ ./install-llvm-5.0.1.sh 4 ~/`
 
 to build llvm-5.0.1 using 4 cores in your home directory.
 
+Now, you are done with installing all the dependencies. Last step is PhASAR installation. 
 
-### Compile PhASAR 
-Navigate into the PhASAR directory. The following commands will do the job and compile the PhASAR framework:
+#### Compile PhASAR 
+Navigate into the `phasar/` directory. The following commands will do the job and compile the PhASAR framework:
 
 ```
 $ mkdir build
@@ -136,21 +129,38 @@ $ cmake -DCMAKE_BUILD_TYPE=Release ..
 $ make -j $(nproc) # or use a different number of cores to compile it
 ```
 
-After compilation using cmake the following two binaries can be found in the build/ directory:
+After compilation using __cmake__, the following two binaries can be found in the `build/` directory:
 
 + phasar - the actual Phasar command-line tool
-+ myphasartool - an example tool that shows how tools can be build on top of PhASAR
-Use the command:
++ myphasartool - an example tool that shows how tools can be built on top of PhASAR.
 
-`$ ./phasar --help`
-
-in order to display the manual and help message.
+Please be careful and check if errors occur during the compilation. After having a successful compilation run:
 
 `$ sudo make install`
 
-Please be careful and check if errors occur during the compilation.
+You may need to follow the bellow instructions, in the case of not having a successful compilation:
 
-When using CMake to compile PhASAR the following optional parameters can be used:
+First Navigate to `external/` directory:
+
+`$ cd /phasar/external`
+
+Next remove all the files contained in the `external/` directory: 
+
+`rm -rf *`
+
+Then, navigate to `phasar/` directory and run the following commands. At the end, run the commands, mentioned above in __Compile PhASAR__ section:
+
+```
+cd ..
+git submodule init
+git submodule update
+```
+
+The bellow command displays PhASAR manual:
+
+`$ ./phasar --help`
+
+You can use the following optional parameters along with __cmake__ when compiling PhASAR:
 
 | Parameter : Type|  Effect |
 |-----------|--------|
@@ -165,11 +175,11 @@ When using CMake to compile PhASAR the following optional parameters can be used
 
 
 #### A remark on compile time
-C++'s long compile times are always a pain. As shown in the above, when using cmake the compilation can easily be run in parallel, resulting in shorter compilation times. Make use of it!
+C++'s long compile time is always a pain. As shown in the above, when using __cmake__ the compilation can easily be run in parallel, resulting in shorter compilation times. Make use of it!
 
-### Brief example using a MacOS system
+### Installation instruction for a MacOS system
 Mac OS 10.13.1 or higher only !
-To install the framework on a Mac we will rely on Homebrew. (https://brew.sh/)
+To install the framework on a Mac we rely on [Homebrew](https://brew.sh/).
 
 The needed packages are
 ```
@@ -179,10 +189,9 @@ $ brew install python3
 
 **To be continued.**
 
-
 ##### Running a test solver
-To test if everything works as expected please run the following command:
+In order to examine the preciseness of installation, please run the bellow command:
 
 `$ phasar --module test/build_systems_tests/installation_tests/module.ll -D ifds_solvertest`
 
-If you obtain output other than a segmentation fault or an exception terminating the program abnormally everything works as expected.
+When you obtain the output, rather than a segmentation fault or an exception terminating the program abnormally, everything works as expected!
