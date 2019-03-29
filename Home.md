@@ -11,9 +11,9 @@ what matters.
 ### How do I get started with PhASAR ?
 
 Moreover than the documentation on PhASAR wiki page, you probably would like to read 
-this README and then have a look on the material provided on https://phasar.org/
+this [README](https://github.com/secure-software-engineering/phasar/blob/master/README.md) and then have a look on the material provided on https://phasar.org/
 as well. Please also have a look on PhASAR's project directory and notice the project directory
-examples/ as well as the custom tool tools/myphasartool.cpp.
+`examples/` as well as the custom tool `tools/myphasartool.cpp`.
 
 ### How can I get help?
 
