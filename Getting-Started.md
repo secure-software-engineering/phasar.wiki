@@ -79,27 +79,27 @@ Configuration file options:
 ```
 
 ### Running an analysis
-The analysis on PhASAR runs on LLVM IR code rather than the c++ code. In order to run some analysis on your code, you need to translate it into LLVM IR code.
+The analysis on PhASAR runs on LLVM IR code rather than the source code. In order to run some analysis on your code, you need to translate it into LLVM IR code.
 
-In order to translate small C/C++ code into the LLVM IR, you can use the LLVM compiler tool chain. The following command calls the clang compiler to emit the LLVM IR code from c++ code.
+In order to translate a short C/C++ code into the LLVM IR, you can use the LLVM compiler tool chain. The following command calls the clang compiler to emit the LLVM IR code from c++ code.
 
 `$ clang++ -emit-llvm -S main.cpp`
 
 After running this command a file named main.ll can be found within the current directory.
 
-The file to be analyzed by our framework can be specified using the -m flag. PhaSAR starts the analysis at the very first instruction of the main() function by default.
+The file to be analyzed by our framework can be specified using the -m flag. PhASAR starts the analysis at the very first instruction of the main() function by default.
 
-An example call would be:
+An example call to an analysis is:
 
 `$ phasar -m path/to/your/main.ll -D ifds-solvertest`
 
-In the case of analyzing a complex project you can use WLLVM tool that is explained in __Analyzing a complex project__ section.  
+In the case of analyzing a complex project you can use WLLVM tool that is explained in "Analyzing a complex project" section.  
 
 You can find some concrete examples of the whole process of running some analysis on some code, in more details, [here](https://github.com/secure-software-engineering/phasar/wiki/Example-uses).
 
 ### Analyzing a complex project
-In PhASAR tool, analysis is done on LLVM bitcode files. In order to produce LLVM bitcode, firstly the project should be compiled. For more complex C/C++ project WLLVM tool, which provides tools for building whole-program LLVM bitcode files, can be used. 
-In this tool a python-based compiler wrappers, at first invoke the compiler. Then, a bitcode compiler is called to produce LLVM bitcode file, which is stored in the object file allocated segment, for each object file. After linking the object files, their contents are appended. After completion of the build process, WLLVM utility can be used to link all the bitcodes into one whole-program bitcode file.  
+In PhASAR tool, analysis is done on LLVM bitcode files (It is created from human readable ``.ll`` code). In order to produce LLVM bitcode, firstly the project should be compiled. For more complex C/C++ project WLLVM tool, which provides tools for building whole-program LLVM bitcode files, can be used. 
+In this tool a python-based compiler wrappers, at first invoke the compiler. Then, a bitcode compiler is called to produce LLVM bitcode file for each object file, which is stored in the object file allocated segment. After linking the object files, their contents are appended. After completion of the build process, WLLVM utility can be used to link all the bitcodes into one whole-program bitcode file.  
 
 #### Install WLLVM
 
@@ -145,7 +145,7 @@ In CMakeLists.txt file of simple_cmake_project.
 
 The modification in any project should be done in the highest level of CMakeLists and Makefile files.
 
-After compiling each project run the ``extract-bc`` on `.exe` files of them:
+After compiling each project, run the ``extract-bc`` on `.exe` files of them:
 
 ``extract-bc main`` for simple_makefile_project and ``extract-bc myprogram`` for simple_cmakefile_project.
 
