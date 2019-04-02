@@ -1,6 +1,6 @@
 ### How to use this material
 
-This list of literature is intended to serve as an entry point for interested users. Before writing a data-flow analysis using solver X, the accompanying material may be read as required, depending on the user's background.
+This list of literature is intended to serve as an entry point for interested users. Before writing a data-flow analysis using solver X, one may require to read the accompanying material, depending on the one's background.
 
 ### Papers on PhASAR
 
