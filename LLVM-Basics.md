@@ -6,7 +6,7 @@ LLVM is mostly used as a common infrastructure to implement a broad variety of s
 
 Intermediate Representation (IR) is the most important aspect of LLVM framework, which is the basis for all LLVM optimization passes. LLVM IR is designed to host mid-level analyses and transformations that you find in the optimizer section of the compiler. IR exists in three equivalent representations, in-memory C++ data structures, binary files or LLVM bitcode (file extension: .bc) and human readable assembly like form (file extension: .ll).
 
-Here is a simple example of a .ll :
+Here is a simple example of a human readable representation of IR (file with .ll extension):
 
 ```C++
 ; ModuleID = 'main.cpp'
