@@ -45,5 +45,5 @@ Please use the following bibtex entry to cite PhASAR:
 	isbn="978-3-030-17465-1"
 }
 ```
-A preprint of the paper can be found here: [Useful Literature.](https://github.com/secure-software-engineering/phasar/wiki/Useful-Literature)
+The paper can be found here: [Useful Literature.](https://github.com/secure-software-engineering/phasar/wiki/Useful-Literature)
 
