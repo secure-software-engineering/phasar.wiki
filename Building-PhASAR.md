@@ -25,6 +25,29 @@ In order to install PhASAR, first you require to install its prerequisites and l
 [LLVM/Clang](http://apt.llvm.org/)
 
 
+
+## Visualization Installation
+To run PhASAR from the web interface additional libraries are required, which need to be installed **manually**.
+In the following you can find the required libraries and their installation guide:
+
+### PhASAR visualization prerequisite libraries
+
+[cURL](https://curl.haxx.se/download.html)
+
+[Node.js](https://nodejs.org/en/download/package-manager/)
+
+[Yarn](https://yarnpkg.com/en/docs/getting-started)
+
+[MongoDB Community Edition](https://docs.mongodb.com/manual/administration/install-community/)
+
+All remaining dependencies are managed by the Yarn dependency manager. Resolved dependencies are stored
+in the `yarn.lock` file. To install the dependencies run
+
+`$ yarn install` 
+
+from within the `vis/` directory.
+
+
 ### Installation instruction for an Ubuntu system
 In the following, you find a complete guide of PhASAR installation on Ubuntu (16.04) or an Unix-like system.
 Most of the required dependencies can be installed using the apt package management system.
@@ -66,7 +89,6 @@ Python3 can be installed using the Ubuntu sources as well:
 
 Done!
 
-
 #### Installing DOXYGEN and GRAPHVIZ (Required for generating the documentation)
 [Doxygen](www.doxygen.org) has built-in support to generate inheritance diagrams for C++ classes. [Graphviz](www.graphviz.org), is open source graph visualization software. 
 
@@ -75,7 +97,6 @@ In order to generate the documentation, by running 'make doc', you need to insta
   `$ sudo apt-get install doxygen graphviz`
 
 Done!
-
 
 #### Installing BOOST
 First you require to download the BOOST source files:
@@ -116,6 +137,51 @@ Parametrize it with the number of cores, that shall be used for compilation (mor
 `$ ./install-llvm-5.0.1.sh 4 ~/`
 
 to build llvm-5.0.1 using 4 cores in your home directory.
+
+
+#### Installing cURL
+cURL can be installed from the Ubuntu sources using:
+
+`$ sudo apt-get install curl`
+
+Done!
+
+#### Installing Node.js
+To install Node.js 10 on Debian and Ubuntu based Linux distributions, use the following commands:
+```
+$ curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+$ sudo apt-get install -y nodejs
+```
+
+Done!
+
+#### Installing Yarn
+Yarn can be installed using their Debian package repository. First, configure the repository:
+```
+$ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+$ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+```
+
+Then:
+
+`$ sudo apt-get update && sudo apt-get install yarn`
+
+Done!
+
+#### Installing MongoDB
+The bellow command help you to install MongoDB using `.deb` packages, you have to import the public key used by the package management system:
+
+`$ sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 9DA31620334BD75D9DCB49F368818C72E52529D4`
+
+Create a list file for MongoDB (on Ubuntu 16.04):
+
+`$ echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/4.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.0.list`
+
+Then you can simply:
+
+`$ sudo apt-get update && sudo apt-get install mongodb-org`
+
+Done!
 
 Now, you are done with installing all the dependencies. Last step is PhASAR installation. 
 
