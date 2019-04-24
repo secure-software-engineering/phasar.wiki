@@ -122,12 +122,12 @@ First, download two example projects from [PhASAR website](https://phasar.org/do
 
 Change: 
 ```
-$ CXX = ++clang
+$ CXX = clang++
 ```
 Into 
 
 ```
-$ CXX = ++wllvm
+$ CXX = wllvm++
 ```
 In Makefile of simple_makefile_project.
 
