@@ -19,19 +19,20 @@ Currently the following built-in analyses are available in PhASAR:
 
 | DataFlowAnalysisType | Parameter |
 |----------------------|-----------|
-|DataFlowAnalysisType::IFDS_UninitializedVariables | "ifds-uninit"|
 |DataFlowAnalysisType::IFDS_ConstAnalysis | "ifds-const"|
+|DataFlowAnalysisType::IFDS_LinearConstantAnalysis | "ifds-lca"|
+|DataFlowAnalysisType::IFDS_SolverTest | "ifds-solvertest"|
 |DataFlowAnalysisType::IFDS_TaintAnalysis | "ifds-taint"|
 |DataFlowAnalysisType::IFDS_TypeAnalysis | "ifds-type"|
+|DataFlowAnalysisType::IFDS_UninitializedVariables | "ifds-uninit"|
+|DataFlowAnalysisType::IDE_LinearConstantAnalysis | "ide-lca"|
+|DataFlowAnalysisType::IDE_SolverTest | "ide-solvertest"|
 |DataFlowAnalysisType::IDE_TaintAnalysis | "ide-taint"|
 |DataFlowAnalysisType::IDE_TypeStateAnalysis | "ide-typestate"|
-|DataFlowAnalysisType::IFDS_LinearConstantAnalysis | "ifds-lca"|
-|DataFlowAnalysisType::IDE_LinearConstantAnalysis | "ide-lca"|
-|DataFlowAnalysisType::IFDS_SolverTest | "ifds-solvertest"|
-|DataFlowAnalysisType::IDE_SolverTest | "ide-solvertest"|
-|DataFlowAnalysisType::MONO_Intra_FullConstantPropagation | "mono-intra-fullconstpropagation"|
-|DataFlowAnalysisType::MONO_Intra_SolverTest | "mono-intra-solvertest"|
-|DataFlowAnalysisType::MONO_Inter_SolverTest | "mono-inter-solvertest"|
+|DataFlowAnalysisType::Intra_Mono_FullConstantPropagation | "intra-mono-fullconstpropagation"|
+|DataFlowAnalysisType::Intra_Mono_SolverTest | "intra-mono-solvertest"|
+|DataFlowAnalysisType::Inter_Mono_SolverTest | "inter-mono-solvertest"|
+|DataFlowAnalysisType::Inter_Mono_TaintAnalysis | "inter-mono-taint"|
 |DataFlowAnalysisType::Plugin | "plugin"|
 |DataFlowAnalysisType::None | "none"|
 
