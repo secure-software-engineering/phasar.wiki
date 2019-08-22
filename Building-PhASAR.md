@@ -136,9 +136,9 @@ Done!
 It is recommended to install LLVM using the installer script `install-llvm-*.sh`, which can be found in PhASAR project directory [/utils](https://github.com/secure-software-engineering/phasar/tree/master/utils). 
 Parametrize it with the number of cores, that shall be used for compilation (more is better), and specify the path in which you want to downloaded and build LLVM. E.g. use
 
-`$ ./install-llvm-5.0.1.sh 4 ~/`
+`$ ./install-llvm-8.0.0.sh 4 ~/`
 
-to build llvm-5.0.1 using 4 cores in your home directory.
+to build llvm-8.0.0 using 4 cores in your home directory.
 
 
 #### Installing cURL
