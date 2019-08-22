@@ -2,6 +2,8 @@
 
 The bellow steps help you to compile PhASAR on your own, rather than working with one of the pre-built versions of PhASAR. It is recommended to compile it by yourself in order to get more familiar with building process of PhASAR.
 
+You might want to use our installation script `bootstrap.sh`, which automatically performs the following installation steps (without visualization installation).
+
 In order to install PhASAR, first you require to install its prerequisites and library dependencies. The required libraries and their installation guidance are mentioned in the following.
 
 ### Prerequisite libraries
