@@ -19,22 +19,22 @@ Currently the following built-in analyses are available in PhASAR:
 
 | DataFlowAnalysisType | Parameter |
 |----------------------|-----------|
-|DataFlowAnalysisType::IFDS_ConstAnalysis | "ifds-const"|
-|DataFlowAnalysisType::IFDS_LinearConstantAnalysis | "ifds-lca"|
-|DataFlowAnalysisType::IFDS_SolverTest | "ifds-solvertest"|
-|DataFlowAnalysisType::IFDS_TaintAnalysis | "ifds-taint"|
-|DataFlowAnalysisType::IFDS_TypeAnalysis | "ifds-type"|
-|DataFlowAnalysisType::IFDS_UninitializedVariables | "ifds-uninit"|
-|DataFlowAnalysisType::IDE_LinearConstantAnalysis | "ide-lca"|
-|DataFlowAnalysisType::IDE_SolverTest | "ide-solvertest"|
-|DataFlowAnalysisType::IDE_TaintAnalysis | "ide-taint"|
-|DataFlowAnalysisType::IDE_TypeStateAnalysis | "ide-typestate"|
-|DataFlowAnalysisType::Intra_Mono_FullConstantPropagation | "intra-mono-fullconstpropagation"|
-|DataFlowAnalysisType::Intra_Mono_SolverTest | "intra-mono-solvertest"|
-|DataFlowAnalysisType::Inter_Mono_SolverTest | "inter-mono-solvertest"|
-|DataFlowAnalysisType::Inter_Mono_TaintAnalysis | "inter-mono-taint"|
-|DataFlowAnalysisType::Plugin | "plugin"|
-|DataFlowAnalysisType::None | "none"|
+|DataFlowAnalysisType::IFDS_ConstAnalysis | "IFDS_ConstAnalysis"|
+|DataFlowAnalysisType::IFDS_LinearConstantAnalysis | "IFDS_LinearConstantAnalysis"|
+|DataFlowAnalysisType::IFDS_SolverTest | "IFDS_SolverTest"|
+|DataFlowAnalysisType::IFDS_TaintAnalysis | "IFDS_TaintAnalysis"|
+|DataFlowAnalysisType::IFDS_TypeAnalysis | "IFDS_TypeAnalysis"|
+|DataFlowAnalysisType::IFDS_UninitializedVariables | "IFDS_UninitializedVariables"|
+|DataFlowAnalysisType::IDE_LinearConstantAnalysis | "IDE_LinearConstantAnalysis"|
+|DataFlowAnalysisType::IDE_SolverTest | "IDE_SolverTest"|
+|DataFlowAnalysisType::IDE_TaintAnalysis | "IDE_TaintAnalysis"|
+|DataFlowAnalysisType::IDE_TypeStateAnalysis | "IDE_TypeStateAnalysis"|
+|DataFlowAnalysisType::Intra_Mono_FullConstantPropagation | "Intra_Mono_FullConstantPropagation"|
+|DataFlowAnalysisType::Intra_Mono_SolverTest | "Intra_Mono_SolverTest"|
+|DataFlowAnalysisType::Inter_Mono_SolverTest | "Inter_Mono_SolverTest"|
+|DataFlowAnalysisType::Inter_Mono_TaintAnalysis | "Inter_Mono_TaintAnalysis"|
+|DataFlowAnalysisType::Plugin | "Plugin"|
+|DataFlowAnalysisType::None | "None"|
 
 
 ### Command line interface
