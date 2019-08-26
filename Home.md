@@ -8,14 +8,14 @@ fully-automated manner on the specified LLVM IR target code. Computing points-to
 information, call-graph(s), etc. is done by the framework, thus you can focus on
 what matters.
 
-### How do I get started with PhASAR ?
+### How do I get started with PhASAR?
 
 Moreover than the documentation on PhASAR wiki page, you probably would like to read 
 this [README](https://github.com/secure-software-engineering/phasar/blob/master/README.md) and then have a look on the material provided on https://phasar.org/
 as well. Please also have a look on PhASAR's project directory and notice the project directory
 `examples/` as well as the custom tool `tools/myphasartool.cpp`.
 
-### How can I get help?
+### How can I get help? Wiki and Slack
 
 If you already read the documentation on PhASAR's wiki page(s) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, there is a **slack channel** where you can get help from other PhASARists. Please send a brief email to info@phasar.org and we will add you to the PhASAR slack channel.
 
