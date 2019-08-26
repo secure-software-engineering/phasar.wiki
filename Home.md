@@ -17,7 +17,7 @@ as well. Please also have a look on PhASAR's project directory and notice the pr
 
 ### How can I get help? Wiki and Slack
 
-If you already read the documentation on PhASAR's wiki page(s) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, there is a **slack channel** where you can get help from other PhASARists. Please send a brief email to info@phasar.org and we will add you to the PhASAR slack channel.
+If you already read the documentation on PhASAR's wiki page(s) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, there is a **slack channel** [phasar.slack.com](https://phasar.slack.com/) where you can get help from other PhASARists. Please send a brief email to info@phasar.org and we will add you to the PhASAR slack channel.
 
 ### Purpose of this tool
 
