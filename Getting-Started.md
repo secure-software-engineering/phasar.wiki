@@ -11,7 +11,7 @@ $ phasar -m module.ll -D IFDS_UninitializedVariables
 ```
 
 If no analysis is selected only the call-graph and other supported data structures are created. 
-If a call using "-D none" fails, there is definitely an error within the code or project under 
+If a call using "-D None" fails, there is definitely an error within the code or project under 
 analysis or within the PhASAR framework (which is obviously worse). In either way please report the errors
 with the target code that triggers those errors.
 
@@ -92,7 +92,7 @@ The file to be analyzed by our framework can be specified using the -m flag. PhA
 
 An example call to an analysis is:
 
-`$ phasar -m path/to/your/main.ll -D ifds-solvertest`
+`$ phasar -m path/to/your/main.ll -D IFDS_SolverTest`
 
 In the case of analyzing a complex project you can use WLLVM tool that is explained in "Analyzing a complex project" section.  
 
