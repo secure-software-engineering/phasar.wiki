@@ -56,7 +56,7 @@ The file to be analyzed by our framework can be specified using the -m flag. PhA
 
 An example call to an analysis is:
 
-`$ phasar -m path/to/your/main.ll -D ifds-solvertest`
+`$ phasar -m path/to/your/main.ll -D IFDS_SolverTest`
 
 The above command runs an IFDS solver test on the IR code contained in main.ll.
 
@@ -146,7 +146,7 @@ attributes #1 = { noinline norecurse nounwind optnone uwtable "correctly-rounded
 !1 = !{!"clang version 5.0.1 (tags/RELEASE_501/final 332326)"}
 ```
 
-Running the `ifds_solvertest` analysis on the non-mem2reg transformed code produces the following IFDS/IDE results (which are quite different from the intra/inter monotone framework results that are completely self-explaining. For that reason, we omit their explanation here.):
+Running the `IFDS_SolverTest` analysis on the non-mem2reg transformed code produces the following IFDS/IDE results (which are quite different from the intra/inter monotone framework results that are completely self-explaining. For that reason, we omit their explanation here.):
 
 ```C++
 ### DUMP LLVMIFDSSolver results
