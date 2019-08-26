@@ -6,8 +6,8 @@ PhASAR's built-in analyses can be selected using the -D or --analysis command-li
 Note: more than one analysis can be selected to be executed on the code under analysis. Example:
 
 ```
-$ phasar -m module.ll -D ifds-solvertest
-$ phasar -m module.ll -D ifds-uninit
+$ phasar -m module.ll -D IFDS_SolverTest 
+$ phasar -m module.ll -D IFDS_UninitializedVariables
 ```
 
 If no analysis is selected only the call-graph and other supported data structures are created. 
