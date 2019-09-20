@@ -12,7 +12,7 @@ $ ulimit -a
 ```
 In case you would like to analyze larger programs adjust the stack size limit to your needs e.g. set the limit to 16 MB:
 ```
-$ ulimit -s 16777216s
+$ ulimit -s 16777216
 ```
 
 ### Problems When Statically Linking Against LLVM
