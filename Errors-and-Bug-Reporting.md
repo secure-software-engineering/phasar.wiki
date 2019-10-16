@@ -23,3 +23,21 @@ When statically linking Phasar against LLVM users will encounter a runtime error
 LLVM ERROR: inconsistency in registered CommandLine options
 ```
 The bug can be fixed by dynamically linking against the LLVM libraries. When installing Phasar using the `bootstrap.sh` script on Unix/Linus systems, LLVM will be automatically build in a shared library configuration. We are currently in the process of improving Phasar's library dependencies such that we will eventually support linking statically, too.
+
+### Error while installing: 
+While installing phasar, you may encounter an error as following:
+```
+CMake Error at tools/llvm-shlib/CMakeLists.txt:44 (list):
+  list sub-command REMOVE_DUPLICATES requires list to be present.
+```
+The bug can be fixed by doing the following:
+In the phasar project directory, edit the `CMakeLists.txt` file using:  
+```
+nano llvm-project/llvm/tools/llvm-shlib/CMakeLists.txt
+```
+Change `list(REMOVE_DUPLICATES LIB_NAMES)` to 
+```
+if(LIB_NAMES)
+list(REMOVE_DUPLICATES LIB_NAMES)
+endif()
+```
