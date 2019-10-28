@@ -9,8 +9,9 @@ Phasar using an Ubuntu or Unix-like system.
 Therefore, we provide an installation script. To install Phasar, just navigate to the top-level
 directory of PhASAR and use the following command:
 ```
-$ sudo ./bootstrap.sh
+$ ./bootstrap.sh
 ```
+Note, that you need superuser permissions for this.
 
 Done!
 
