@@ -6,7 +6,13 @@ For more information about docker see the [documentation](https://docs.docker.co
 In the following you can find guides on how to use phasar from a container and how to build it.
 
 # Fetch a prebuild Docker image
-_A prebuild docker image will be uploaded soon._
+A prebuild docker image can be found at [https://hub.docker.com/r/pdschbrt/phasar](https://hub.docker.com/r/pdschbrt/phasar).
+
+Pull the docker image using:
+```bash
+docker pull pdschbrt/phasar
+```
+_We are currently setting up an automated pipeline such that a new docker image is build for each push made to PhASAR's repository._
 
 # Build a Docker Image
 When you don't want to use a prebuild docker image, you can also build it yourself.
