@@ -64,3 +64,11 @@ When you have large/many source files, it may be very cumbersome to copy each fi
 ```
 docker run --mount type=bind,source=<your-source-folder-on-host>,target=<mount-point-in-container> phasar <args>
 ```
+
+### Example
+Consider now the example of a linear constant analysis from above.
+Assume for now, that the source-file `simple.ll` is located on the host system in the current folder `./`. 
+Then you can use the following command to run the analysis on this file and write back the results to `./results.json` on the host system:
+```
+docker run --mount type=bind,source=$(pwd)/,target=/usr/src/example/ phasar -m /usr/src/example/simple.ll -O /usr/src/example/results.json -D IDE_LinearConstantAnalysis
+```
