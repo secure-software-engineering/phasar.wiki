@@ -25,7 +25,7 @@ LLVM ERROR: inconsistency in registered CommandLine options
 The bug can be fixed by dynamically linking against the LLVM libraries. When installing Phasar using the `bootstrap.sh` script on Unix/Linus systems, LLVM will be automatically build in a shared library configuration. We are currently in the process of improving Phasar's library dependencies such that we will eventually support linking statically, too.
 
 ### Error While Installing: 
-While installing phasar, you may encounter an error as following:
+- While installing phasar, you may encounter an error as following:
 ```
 CMake Error at tools/llvm-shlib/CMakeLists.txt:44 (list):
   list sub-command REMOVE_DUPLICATES requires list to be present.
@@ -41,3 +41,12 @@ if(LIB_NAMES)
 list(REMOVE_DUPLICATES LIB_NAMES)
 endif()
 ```
+- CMake Error:
+Target requires the language dialect "CXX17", but CMake does not know the compile flags to use to enable it.  
+Solution: Install CMake>3.8
+
+- print_graph(): requires 2 argument, but 3 were given.  
+Solution: Install boost>=1.63
+
+- errors related to gcc/g++:  
+Try installing gcc-7 and g++-7
