@@ -94,6 +94,6 @@ An example call to an analysis is:
 
 `$ phasar -m path/to/your/main.ll -D IFDS_SolverTest`
 
-In the case of analyzing a complex project you can use WLLVM tool that is explained on the "Whole Program Analysis (using WLLVM)" page.
+In the case of analyzing a complex project you can use WLLVM tool that is explained on the [Whole Program Analysis (using WLLVM)](https://github.com/secure-software-engineering/phasar/wiki/Whole-Program-Analysis-(using-WLLVM)) page.
 
 You can find some concrete examples of the whole process of running some analysis on some code, in more details, [here](https://github.com/secure-software-engineering/phasar/wiki/Example-uses).
