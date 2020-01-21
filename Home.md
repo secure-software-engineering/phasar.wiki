@@ -13,7 +13,7 @@ what matters.
 Moreover than the documentation on PhASAR wiki page, you probably would like to read 
 this [README](https://github.com/secure-software-engineering/phasar/blob/master/README.md) and then have a look on the material provided on https://phasar.org/
 as well. Please also have a look on PhASAR's project directory and notice the project directory
-`examples/` as well as the custom tool `tools/myphasartool.cpp`.
+`examples/` as well as the custom tool `tools/example-tool/myphasartool.cpp`.
 
 ### How can I get help? Wiki and Slack
 
