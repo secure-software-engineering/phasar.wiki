@@ -6,8 +6,8 @@ PhASAR's built-in analyses can be selected using the -D or --analysis command-li
 Note: more than one analysis can be selected to be executed on the code under analysis. Example:
 
 ```
-$ phasar -m module.ll -D IFDSSolverTest 
-$ phasar -m module.ll -D IFDSUninitializedVariables
+$ phasar-llvm -m module.ll -D IFDSSolverTest 
+$ phasar-llvm -m module.ll -D IFDSUninitializedVariables
 ```
 
 If no analysis is selected only the call-graph and other supported data structures are created. 
@@ -40,7 +40,7 @@ Currently the following built-in analyses are available in PhASAR:
 ### Command line interface
 PhASAR provides a stable command line interface (CLI). The help command displays all the parameters supported by PhASAR.
 ```
-$ ./phasar --help 
+$ phasar-llvm --help 
 ```
 outputs: 
 ```
@@ -117,7 +117,7 @@ The file to be analyzed by our framework can be specified using the -m flag. PhA
 
 An example call to an analysis is:
 
-`$ phasar -m path/to/your/main.ll -D IFDSSolverTest`
+`$ phasar-llvm -m path/to/your/main.ll -D IFDSSolverTest`
 
 In the case of analyzing a complex project you can use WLLVM tool that is explained on the [Whole Program Analysis (using WLLVM)](https://github.com/secure-software-engineering/phasar/wiki/Whole-Program-Analysis-(using-WLLVM)) page.
 
