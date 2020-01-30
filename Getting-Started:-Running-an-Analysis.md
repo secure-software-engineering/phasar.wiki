@@ -6,8 +6,8 @@ PhASAR's built-in analyses can be selected using the -D or --analysis command-li
 Note: more than one analysis can be selected to be executed on the code under analysis. Example:
 
 ```
-$ phasar -m module.ll -D IFDS_SolverTest 
-$ phasar -m module.ll -D IFDS_UninitializedVariables
+$ phasar -m module.ll -D IFDSSolverTest 
+$ phasar -m module.ll -D IFDSUninitializedVariables
 ```
 
 If no analysis is selected only the call-graph and other supported data structures are created. 
@@ -19,20 +19,20 @@ Currently the following built-in analyses are available in PhASAR:
 
 | DataFlowAnalysisType | Parameter |
 |----------------------|-----------|
-|DataFlowAnalysisType::IFDS_ConstAnalysis | "IFDS_ConstAnalysis"|
-|DataFlowAnalysisType::IFDS_LinearConstantAnalysis | "IFDS_LinearConstantAnalysis"|
-|DataFlowAnalysisType::IFDS_SolverTest | "IFDS_SolverTest"|
-|DataFlowAnalysisType::IFDS_TaintAnalysis | "IFDS_TaintAnalysis"|
-|DataFlowAnalysisType::IFDS_TypeAnalysis | "IFDS_TypeAnalysis"|
-|DataFlowAnalysisType::IFDS_UninitializedVariables | "IFDS_UninitializedVariables"|
-|DataFlowAnalysisType::IDE_LinearConstantAnalysis | "IDE_LinearConstantAnalysis"|
-|DataFlowAnalysisType::IDE_SolverTest | "IDE_SolverTest"|
-|DataFlowAnalysisType::IDE_TaintAnalysis | "IDE_TaintAnalysis"|
-|DataFlowAnalysisType::IDE_TypeStateAnalysis | "IDE_TypeStateAnalysis"|
-|DataFlowAnalysisType::Intra_Mono_FullConstantPropagation | "Intra_Mono_FullConstantPropagation"|
-|DataFlowAnalysisType::Intra_Mono_SolverTest | "Intra_Mono_SolverTest"|
-|DataFlowAnalysisType::Inter_Mono_SolverTest | "Inter_Mono_SolverTest"|
-|DataFlowAnalysisType::Inter_Mono_TaintAnalysis | "Inter_Mono_TaintAnalysis"|
+|DataFlowAnalysisType::IFDSConstAnalysis | "IFDSConstAnalysis"|
+|DataFlowAnalysisType::IFDSLinearConstantAnalysis | "IFDSLinearConstantAnalysis"|
+|DataFlowAnalysisType::IFDSSolverTest | "IFDSSolverTest"|
+|DataFlowAnalysisType::IFDSTaintAnalysis | "IFDSTaintAnalysis"|
+|DataFlowAnalysisType::IFDSTypeAnalysis | "IFDSTypeAnalysis"|
+|DataFlowAnalysisType::IFDSUninitializedVariables | "IFDSUninitializedVariables"|
+|DataFlowAnalysisType::IDELinearConstantAnalysis | "IDELinearConstantAnalysis"|
+|DataFlowAnalysisType::IDESolverTest | "IDESolverTest"|
+|DataFlowAnalysisType::IDETaintAnalysis | "IDETaintAnalysis"|
+|DataFlowAnalysisType::IDETypeStateAnalysis | "IDETypeStateAnalysis"|
+|DataFlowAnalysisType::IntraMonoFullConstantPropagation | "IntraMonoFullConstantPropagation"|
+|DataFlowAnalysisType::IntraMonoSolverTest | "IntraMonoSolverTest"|
+|DataFlowAnalysisType::InterMonoSolverTest | "InterMonoSolverTest"|
+|DataFlowAnalysisType::InterMonoTaintAnalysis | "InterMonoTaintAnalysis"|
 |DataFlowAnalysisType::Plugin | "Plugin"|
 |DataFlowAnalysisType::None | "None"|
 
@@ -44,39 +44,64 @@ $ ./phasar --help
 ```
 outputs: 
 ```
+PhASAR v0120
+A LLVM-based static analysis framework
+
+Allowed options:
+
 Command-line options:
-  -h [ --help ]                        Print help message
-  --more_help                          Print more help
-  --config arg                         Path to the configuration file, options
-                                       can be specified as 'parameter = option'
-  --silent                             Suppress any non-result output
+  -v [ --version ]                      Print PhASAR version
+  -h [ --help ]                         Print help message
+  --more-help                           Print more help
+  -c [ --config ] arg                   Path to the configuration file, options
+                                        can be specified as 'parameter = 
+                                        option'
+  -s [ --silent ]                       Suppress any non-result output
 
 Configuration file options:
-  -f [ --function ] arg                Function under analysis (a mangled
-                                       function name)
-  -m [ --module ] arg                  Path to the module(s) under analysis
-  -p [ --project ] arg                 Path to the project under analysis
-  -E [ --entry_points ] arg            Set the entry point(s) to be used
-  -O [ --output ] arg (=results.json)  Filename for the results
-  -D [ --data_flow_analysis ] arg      Set the analysis to be run
-  -P [ --pointer_analysis ] arg        Set the points-to analysis to be used
-                                       (CFLSteens, CFLAnders)
-  -C [ --callgraph_analysis ] arg      Set the call-graph algorithm to be used
-                                       (CHA, RTA, DTA, VTA, OTF)
-  -H [ --classhierachy_analysis ] arg  Class-hierarchy analysis
-  -V [ --vtable_analysis ] arg         Virtual function table analysis
-  -S [ --statistical_analysis ] arg    Statistics
-  -W [ --wpa ] arg (=1)                Whole-program analysis mode (1 or 0)
-  -M [ --mem2reg ] arg (=1)            Promote memory to register pass (1 or 0)
-  -R [ --printedgerec ] arg (=0)       Print exploded-super-graph edge recorder
-                                       (1 or 0)
-  --analysis_plugin arg                Analysis plugin(s) (absolute path to the
-                                       shared object file(s))
-  --callgraph_plugin arg               ICFG plugin (absolute path to the shared
-                                       object file)
-  --project_id arg (=myphasarproject)  Project Id used for the database
-  --graph_id arg (=123456)             Graph Id used by the visualization
-                                       framework
+  -m [ --module ] arg                   Path to the module(s) under analysis
+  -E [ --entry-points ] arg             Set the entry point(s) to be used
+  -O [ --output ] arg (=results.json)   Filename for the results
+  -D [ --data-flow-analysis ] arg       Set the analysis to be run
+  --analysis-strategy arg (=WPA)
+  --analysis-config arg                 Set the analysis's configuration (if 
+                                        required)
+  -P [ --pointer-analysis ] arg (=CFLAnders)
+                                        Set the points-to analysis to be used 
+                                        (CFLSteens, CFLAnders)
+  -C [ --call-graph-analysis ] arg (=OTF)
+                                        Set the call-graph algorithm to be used
+                                        (NORESOLVE, CHA, RTA, DTA, VTA, OTF)
+  -H [ --classhierarchy-analysis ]      Class-hierarchy analysis
+  -S [ --statistical-analysis ]         Statistics
+  -M [ --mwa ]                          Enable Modulewise-program analysis mode
+  -R [ --printedgerec ]                 Print exploded-super-graph edge 
+                                        recorder
+  -L [ --log ]                          Enable logging
+  --emit-ir                             Emit preprocessed and annotated IR of 
+                                        analysis target
+  --emit-raw-results                    Emit unprocessed/raw solver results
+  --emit-text-report                    Emit textual report of solver results
+  --emit-graphical-report               Emit graphical report of solver results
+  --emit-esg-as-dot                     Emit the Exploded super-graph (ESG) as 
+                                        DOT graph
+  --emit-th-as-text                     Emit the type hierarchy as text
+  --emit-th-as-dot                      Emit the type hierarchy as DOT graph
+  --emit-cg-as-text                     Emit the call graph as text
+  --emit-cg-as-dot                      Emit the call graph as DOT graph
+  --emit-pta-as-text                    Emit the points-to information as text
+  --emit-pta-as-dot                     Emit the points-to information as DOT 
+                                        graph
+  --right-to-ludicrous-speed            Uses ludicrous speed (shared memory 
+                                        parallelism) whenever possible
+  --analysis-plugin arg                 Analysis plugin(s) (absolute path to 
+                                        the shared object file(s))
+  --callgraph-plugin arg                ICFG plugin (absolute path to the 
+                                        shared object file)
+  -I [ --project-id ] arg (=default-phasar-project)
+                                        Project Id used for the database
+  -A [ --pamm-out ] arg (=PAMM_data.json)
+                                        Filename for PAMM's gathered data
 ```
 
 ### Running an analysis
@@ -92,7 +117,7 @@ The file to be analyzed by our framework can be specified using the -m flag. PhA
 
 An example call to an analysis is:
 
-`$ phasar -m path/to/your/main.ll -D IFDS_SolverTest`
+`$ phasar -m path/to/your/main.ll -D IFDSSolverTest`
 
 In the case of analyzing a complex project you can use WLLVM tool that is explained on the [Whole Program Analysis (using WLLVM)](https://github.com/secure-software-engineering/phasar/wiki/Whole-Program-Analysis-(using-WLLVM)) page.
 
