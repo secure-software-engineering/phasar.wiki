@@ -70,5 +70,5 @@ Consider now the example of a linear constant analysis from above.
 Assume for now, that the source-file `simple.ll` is located on the host system in the current folder `./`. 
 Then you can use the following command to run the analysis on this file and write back the results to `./results.json` on the host system:
 ```
-docker run --mount type=bind,source=$(pwd)/,target=/usr/src/example/ phasar -m /usr/src/example/simple.ll -O /usr/src/example/results.json -D IDE_LinearConstantAnalysis
+docker run --mount type=bind,source=$(pwd)/,target=/usr/src/example/ phasar -m /usr/src/example/simple.ll -O /usr/src/example/results.json -D IDELinearConstantAnalysis
 ```
