@@ -56,7 +56,7 @@ The file to be analyzed by our framework can be specified using the -m flag. PhA
 
 An example call to an analysis is:
 
-`$ phasar -m path/to/your/main.ll -D IFDS_SolverTest`
+`$ phasar -m path/to/your/main.ll -D ifds-solvertest`
 
 The above command runs an IFDS solver test on the IR code contained in main.ll.
 
