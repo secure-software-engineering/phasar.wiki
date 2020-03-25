@@ -1,6 +1,10 @@
 # PhASAR v0220 Showcase Applications
 
-TBA
+We prepared a short demo to showcase some of PhASAR's applications with respect to data-flow analysis (based on PhASAR v0220).
+The v0220 release comes with lots of improvements, optimizations as well as simplifications.
+The demo specifically presents some IFDS and IDE data-flow analyses.
+However, the PhASAR framework can also be used for call-graph construction, computation of points-to information, and various other important tasks related to static analysis.
+[The PhASAR-v0220 demo slide set can be found here](https://docs.google.com/presentation/d/11_JXXCJ9wdvbOgeINv8gwHD_ahPPf3fs3uHzYfswxFg/edit?usp=sharing).
 
 # PLDI'18 Tutorial
 
