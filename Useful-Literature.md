@@ -2,6 +2,10 @@
 
 This list of literature is intended to serve as an entry point for interested users. Before writing a data-flow analysis using solver X, you may wish to read the accompanying material, depending on your background.
 
+### Talks on PhASAR
+
+* [Static Analysis with SOOT and PhASAR](http://phasar.org/wp-content/uploads/2020/06/20200615-SOAP-Phasar-and-Soot.pdf)
+
 ### Papers on PhASAR
 
 * [PhASAR: An Inter-Procedural Static Analysis Framework for C/C++ (online version)](https://link.springer.com/chapter/10.1007/978-3-030-17465-1_22)
