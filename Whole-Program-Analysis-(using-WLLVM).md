@@ -1,6 +1,6 @@
 ### Analyzing a complex project
-In PhASAR tool, analysis is done on LLVM bitcode files (It is created from human readable ``.ll`` code). In order to produce LLVM bitcode, firstly the project should be compiled. For more complex C/C++ project WLLVM tool, which provides tools for building whole-program LLVM bitcode files, can be used. 
-In this tool a python-based compiler wrappers, at first invoke the compiler. Then, a bitcode compiler is called to produce LLVM bitcode file for each object file, which is stored in the object file allocated segment. After linking the object files, their contents are appended. After completion of the build process, WLLVM utility can be used to link all the bitcodes into one whole-program bitcode file.  
+In the PhASAR tool, analysis is done on LLVM bitcode files (It is created from human readable ``.ll`` code). In order to produce LLVM bitcode, firstly the project should be compiled. For more complex C/C++ projects, the WLLVM tool, which provides tools for building whole-program LLVM bitcode files, can be used. 
+In this tool a python-based compiler wrappers, at first invokes the compiler. Then, a bitcode compiler is called to produce a LLVM bitcode file for each object file, which is stored in the object file allocated segment. After linking the object files, their contents are appended. After completion of the build process, WLLVM utility can be used to link all the bitcodes into one whole-program bitcode file.  
 
 #### Install WLLVM
 
