@@ -14,6 +14,10 @@
 - [Using PhASAR with Docker](./Using-PhASAR-with-Docker)
 - A few uses of PhASAR
   - [Writing a Data Flow Analysis](./Writing-a-Data-Flow-Analysis)
+    - [Writing an intra procedural monotone framework analysis](./Writing-an-intra-procedural-monotone-framework-analysis)
+    - [Writing an IFDS analysis](./Writing-an-IFDS-analysis)
+    - [Writing an IDE analysis](./Writing-an-IDE-analysis)
+    - [Writing a WPDS analysis](./Writing-a-WPDS-analysis)
   - [Whole Program Analysis (Using WLLVM)](./Whole-Program-Analysis-(using-WLLVM))
   - Using PhASAR as a library (TBA)
 - [Coding Conventions](./Coding-Conventions)
