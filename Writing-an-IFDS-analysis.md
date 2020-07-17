@@ -41,3 +41,7 @@ To make the class an analysis problem our solver is able to solve, you let your 
     DefaultIFDSTabulationProblem::zerovalue = createZeroValue();
   }
 ```
+
+### Memory Management ###
+
+Our IFDS interface functions use the custom type `FlowFunctionPtrType` as a return type. This type provides a very efficient and low overhead flow function implementation. It also includes a builtin way to let the framework do the memory management for all flow functions. To use this memory manager use `getFFMM().make_flow_function<FLOWFUNCTIONTYPE>(FLOWFUNCTIONPARAMS)` to construct a new flow function that is directly managed by the flow function memory manager. This is not necessary for the special singleton flow functions such as `Identity<d_t>`. For these, just use the static member function `getInstance()`.
