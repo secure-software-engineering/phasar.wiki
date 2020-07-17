@@ -16,7 +16,7 @@ The member functions you a user has to provide implementations for are:
     - See writing an IFDS analysis
 
 * Optional: `getSummaryFlowFunction()`
-    - see writing an IFDS analysis
+    - See writing an IFDS analysis
 
 * `initialSeeds()`
     - See writing an IFDS analysis
@@ -52,4 +52,14 @@ The member functions you a user has to provide implementations for are:
     - See Constructor of Writing an IFDS analysis
 
 Please also refer to the IDE analysis `IDELinearConstantAnalysis`.
+
+### Memory Management ###
+
+For Memory Management of flow functions please refer to ["Writing an IFDS Analysis"](./Writing-an-IFDS-analysis).
+
+Our IDE interface functions, that are used for edge function computation, use the custom type `EdgeFunctionPtrType` as a return type. This type provides a very efficient and low overhead edge function implementation. It also includes a builtin way to let the framework do the memory management for all edge functions. To use this memory manager use `getEFMM().make_edge_function<FLOWFUNCTIONTYPE>(FLOWFUNCTIONPARAMS)` to construct a new edge function that is directly managed by the edge function memory manager. This is not necessary for the special singleton edge functions such as `EdgeIdentity<l_t>`. For these, just use the static member function `getInstance()`.
+
+#### composeWith and joinwith ####
+
+The edge function member functions `composeWith` and `joinWith` have to be provided with a reference to the `EdgeFunctionManager`. This parameter is used to provide memory management for the results and temporary edge functions that are created in these two functions. The reference of the MemoryManager can be used exactly like the result of `getEFMM()`, which means the factory method `make_edge_function<FLOWFUNCTIONTYPE>(FLOWFUNCTIONPARAMS)` can also be used directly in custom edge functions.
 
