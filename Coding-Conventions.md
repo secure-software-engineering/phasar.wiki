@@ -1,11 +1,21 @@
 ### Coding Guidelines
 
-Code unification of PhASAR, in order to meet one unique standard in the framework, is done according to the LLVM coding guidelines, wherever is possible. The LLVM coding guidelines can be found here:
+PhASAR mostly adheres to the LLVM coding guidelines that can be found here:
 
-  https://llvm.org/docs/CodingStandards.html
+* https://llvm.org/docs/CodingStandards.html
 
-In addition, the pre-commit script in `githooks/` need to be copied into the `./git/hooks/` directory:
+In addition, we kindly ask you to make use of our code formatting and transformation scripts before you check-in some code to PhASAR.
 
-`$ cp githooks/pre-commit .git/hooks/`
+Please use the following script to format the source code based on the LLVM style.
+```
+$ cd PHASAR_ROOT
+$ utils/run-clang-format.py
+```
 
-The script runs some useful clang-tidy checks as well as clang-format over the entire code base just before your changes are committed in order to prevent the number of unnecessary merge conflicts and to unify the code base. 
+Use the following script to run some very useful clang-tidy checks (and automated fixes) on the entire code base. This script runs a lot of clang-tidy checks and may be potentially expensive. You may wish to run it only once in a while, but definitely before you check-in any code.
+```
+$ cd PHASAR_ROOT
+$ utils/run-phasar-checks.sh
+```
+
+Please make use of our scripts to help unifying PhASAR's code base and to reduce potential merge conflicts.
