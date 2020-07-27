@@ -25,7 +25,7 @@ The code for the data-flow solvers as well as the additional helper analyses is 
 * N | n_t
   * (Control-flow) Node --- Specifies the type of a node in the (inter-procedural) control-flow graph and can be though of as an individual statement or instruction of the program. When using analysis targeting LLVM IR it will always be ```llvm::Instruction *```.
 * F | f_t
-  * Function --- Specifies the type of functions. When using analysis targeting LLVM IR it will always be ```const llvm::Function *```.
+  * Function --- Specifies the type of functions. Represents a function in the analysed code. When using analysis targeting LLVM IR it will always be ```const llvm::Function *```.
 * T | t_t
   * (User-defined) type --- Specifies the type of a user-defined (i.e. struct or class) data type.
 * V | v_t
