@@ -21,19 +21,19 @@ It is also possible to provide a custom implementation of the `ICFG` interface i
 The code for the data-flow solvers as well as the additional helper analyses is written in a very generic way. For that reason we use a lot of template parameters and type aliases. In the following, we describe the most important template parameters and type alias names:
 
 * D | d_t
-  * Data-flow fact --- Specifies the type of an individual data-flow fact that is propagated through the program under analysis.
+  * Data-flow fact --- Specifies the type of an individual data-flow fact that is propagated through the program under analysis. While analysing LLVM IR, in most cases the type ```const llvm::Value *``` will suffice, for more specialised analysis, custom types may be required. An example for this can be found in the ```IDESecureHeapPropagation```. Additionally PhASAR provides the class ```ExtendedValue``` which extends the capabilities of the standard ```const llvm::Value *``` type. For details please refer to the implementation found in ```include/phasar/PhasarLLVM/Domain/ExtendedValue.h```
 * N | n_t
-  * (Control-flow) Node --- Specifies the type of a node in the (inter-procedural) control-flow graph and can be though of as an individual statement or instruction of the program.
+  * (Control-flow) Node --- Specifies the type of a node in the (inter-procedural) control-flow graph and can be though of as an individual statement or instruction of the program. When using analysis targeting LLVM IR it will always be ```llvm::Instruction *```.
 * F | f_t
-  * Function --- Specifies the type of functions.
+  * Function --- Specifies the type of functions. When using analysis targeting LLVM IR it will always be ```const llvm::Function *```.
 * T | t_t
   * (User-defined) type --- Specifies the type of a user-defined (i.e. struct or class) data type.
 * V | v_t
   * (Pointer) value --- Specifies the type of pointers.
 * C | c_t
-  * Intra-procedural control flow --- Specifies the type of the control-flow graph to be used.
+  * Intra-procedural control flow --- Specifies the type of the control-flow graph to be used. This is usually one of the included graphs that is located in the ```include/phasar/PhasarLLVM/ControlFlow``` folder which implements the CFG interface or a custom type that implements the same interface.
 * I | i_t
-  * Inter-procedural control flow --- Specifies the type of the inter-procedural control-flow graph to be used.
+  * Inter-procedural control flow --- Specifies the type of the inter-procedural control-flow graph to be used. This is usually one of the included graphs that is located in the ```include/phasar/PhasarLLVM/ControlFlow``` folder which implements the ICFG interface or a custom type that implements the same interface.
 * L | l_t
   * Lattice element --- Specifies the type of the underlying lattice; the value computation domain IDE's edge functions or WPDS's weights operate on. When using IFDS, one does not have to worry about this type, since it is automatically chosen for the analysis writer as:
 
