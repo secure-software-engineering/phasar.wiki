@@ -11,17 +11,18 @@ Here is a simple example of a human readable representation of IR (file with .ll
 ```C++
 ; ModuleID = 'main.cpp'
 source_filename = "main.cpp"
-target datalayout = "e-m:e-i64:64-f80:128-n8:16:32:64-S128"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
 
 ; Function Attrs: noinline norecurse nounwind optnone uwtable
-define i32 @main() #0 {
-  %1 = alloca i32, align 4
-  %2 = alloca i32, align 4
-  store i32 32, i32* %1, align 4
-  %3 = load i32, i32* %1, align 4
-  %4 = add nsw i32 %3, 1
-  store i32 %4, i32* %2, align 4
+define dso_local i32 @main() #0 {
+entry:
+  %i = alloca i32, align 4
+  %j = alloca i32, align 4
+  store i32 42, i32* %i, align 4
+  %0 = load i32, i32* %i, align 4
+  %add = add nsw i32 %0, 1
+  store i32 %add, i32* %j, align 4
   ret i32 0
 }
 ```
@@ -30,11 +31,11 @@ which corresponds to this simple code example:
 
 ```C++
 int main() {
-    int i = 32;
-    int j = i+1;
+    int i = 42;
+    int j = i + 1;
 }
 ```
-A shell script of LLVM installation can be found here => [LLVM instalation.](https://phasar.org/download/)
+A shell script of LLVM installation can be found here => [LLVM installation.](https://phasar.org/download/)
 
 In order to gain more information about LLVM you can follow the bellow links:
 
