@@ -16,6 +16,37 @@ The inter-procedural call-string approach and the IFDS/IDE/WPDS frameworks solve
 
 It is also possible to provide a custom implementation of the `ICFG` interface if necessary. In that case, a user just needs to provide another class for which they provide a reasonable name. The implementation must at least implement the interface that is defined by the `ICFG.h` interface.
 
+#### Important template parameters
+
+The code for the data-flow solvers as well as the additional helper analyses is written in a very generic way. For that reason we use a lot of template parameters and type aliases. In the following, we describe the most important template parameters and type alias names:
+
+* D | d_t
+  * Data-flow fact --- Specifies the type of an individual data-flow fact that is propagated through the program under analysis.
+* N | n_t
+  * (Control-flow) Node --- Specifies the type of a node in the (inter-procedural) control-flow graph and can be though of as an individual statement or instruction of the program.
+* F | f_t
+  * Function --- Specifies the type of functions.
+* T | t_t
+  * (User-defined) type --- Specifies the type of a user-defined (i.e. struct or class) data type.
+* V | v_t
+  * (Pointer) value --- Specifies the type of pointers.
+* C | c_t
+  * Intra-procedural control flow --- Specifies the type of the control-flow graph to be used.
+* I | i_t
+  * Inter-procedural control flow --- Specifies the type of the inter-procedural control-flow graph to be used.
+* L | l_t
+  * Lattice element --- Specifies the type of the underlying lattice; the value computation domain IDE's edge functions or WPDS's weights operate on. When using IFDS, one does not have to worry about this type, since it is automatically chosen for the analysis writer as:
+
+```C++
+enum class BinaryDomain {
+    BOTTOM = 0,
+    TOP = 1
+};
+```
+
+#### Type Parameter Bundles for Data-Flow Analysis
+To avoid having to specify lots of template parameters for a concrete client data-flow analysis, an `AnalysisDomain` type has been added that bundles all type parameters important to data-flow analysis. For a concrete analysis, one can specify a domain by declaring a new domain type that inherits from `AnalysisDomain` and overrides the type aliases (default is void). You can use `LLVMAnalysisDomainDefault` as an example.
+
 #### Useful shortcuts
 In the following section some useful coding shortcuts are presented which may come in handy when writing a new analysis within PhASAR.
 
@@ -61,30 +92,3 @@ shared_ptr<FlowFunction<const llvm::Value*>> getNormalFlowFunction(....) {
     }
 }
 ```
-
-
-#### Important template parameters
-
-The code for the data-flow solvers is written in a very generic way. For that reason we use a lot of template parameters. Here we describe the most important template parameters:
-
-* D
-    - The type of the data-flow facts of your data-flow domain D. When analyzing LLVM IR this will oftentimes be `const llvm::Value *`.
-* N
-    - The type of nodes in you intra-/inter-procedural control-flow graph (aka statements/instructions). When using analysis targeting LLVM IR it will always be `const llvm::Instruction *`.
-* M
-    - The type of functions/methods used by the framework. When using LLVM it will be `const llvm::Function *`.
-* I
-    - The type of the inter-procedural control-flow graph to be used. Usually it will be some reference to a type implementing the ICFG.h interface, e.g. `LLVMBasedICFG&`.
-* V/L
-    - This is the type for the second---value domain---of IDE problem. This type really depends on the concrete client analysis. When using IFDS you one does not have to worry about this type, since it is automatically chosen for the analysis writer as:
-
-```C++
-enum class BinaryDomain {
-    BOTTOM = 0,
-    TOP = 1
-};
-```
-
-
-
-
