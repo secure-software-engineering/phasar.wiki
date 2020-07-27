@@ -4,7 +4,8 @@ This list of literature is intended to serve as an entry point for interested us
 
 ### Talks on PhASAR
 
-* [Static Analysis with SOOT and PhASAR](http://phasar.org/wp-content/uploads/2020/06/20200615-SOAP-Phasar-and-Soot.pdf)
+* [Static Analysis with SOOT and PhASAR (pdf version)](http://phasar.org/wp-content/uploads/2020/06/20200615-SOAP-Phasar-and-Soot.pdf)
+* [Static Analysis with SOOT and PhASAR (YouTube)](https://www.youtube.com/watch?v=v2eRbKV_E1Y)
 
 ### Papers on PhASAR
 
