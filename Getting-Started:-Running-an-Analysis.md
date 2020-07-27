@@ -109,7 +109,7 @@ The analysis on PhASAR runs on LLVM IR code rather than the source code. In orde
 
 In order to translate a short C/C++ code into the LLVM IR, you can use the LLVM compiler tool chain. The following command calls the clang compiler to emit the LLVM IR code from c++ code.
 
-`$ clang++ -emit-llvm -S main.cpp`
+`$ clang++ -emit-llvm -S -fno-discard-value-names main.cpp`
 
 After running this command a file named main.ll can be found within the current directory.
 
