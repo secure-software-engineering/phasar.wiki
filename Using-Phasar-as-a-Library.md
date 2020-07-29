@@ -1,1 +1,0 @@
-This page will describe how PhASAR can be used as a library.
