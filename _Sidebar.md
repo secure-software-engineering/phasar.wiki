@@ -19,7 +19,7 @@
     - [Writing an IFDS Analysis](./Writing-an-IFDS-analysis)
     - [Writing an IDE Analysis](./Writing-an-IDE-analysis)
   - [Whole Program Analysis (Using WLLVM)](./Whole-Program-Analysis-(using-WLLVM))
-  - Using Phasar as a Library (Tba)
+  - [Using Phasar as a Library](./Using-Phasar-as-a-Library)
 - [Coding Conventions](./Coding-Conventions)
 - [Contributing to PhASAR](./Contributing-to-PhASAR)
 - [Errors and bug reporting](./Errors-and-Bug-Reporting)
