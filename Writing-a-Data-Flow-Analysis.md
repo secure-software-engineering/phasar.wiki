@@ -23,13 +23,13 @@ The code for the data-flow solvers as well as the additional helper analyses is 
 * D | d_t
   * Data-flow fact --- Specifies the type of an individual data-flow fact that is propagated through the program under analysis. While analysing LLVM IR, in most cases the type ```const llvm::Value *``` will suffice, for more specialised analysis, custom types may be required. An example for this can be found in the ```IDESecureHeapPropagation```. Additionally PhASAR provides the class ```ExtendedValue``` which extends the capabilities of the standard ```const llvm::Value *``` type. For details please refer to the implementation found in ```include/phasar/PhasarLLVM/Domain/ExtendedValue.h```
 * N | n_t
-  * (Control-flow) Node --- Specifies the type of a node in the (inter-procedural) control-flow graph and can be though of as an individual statement or instruction of the program. When using analysis targeting LLVM IR it will always be ```llvm::Instruction *```.
+  * (Control-flow) Node --- Specifies the type of a node in the (inter-procedural) control-flow graph and can be though of as an individual statement or instruction of the program. When using analysis targeting LLVM IR it will always be ```const llvm::Instruction *```.
 * F | f_t
   * Function --- Specifies the type of functions. Represents a function in the analysed code. When using analysis targeting LLVM IR it will always be ```const llvm::Function *```.
 * T | t_t
-  * (User-defined) type --- Specifies the type of a user-defined (i.e. struct or class) data type.
+  * (User-defined) type --- Specifies the type of a user-defined (i.e. struct or class) data type. This often corresponds with the ```const llvm::StructType*``` and is used by the TypeHierarchy.
 * V | v_t
-  * (Pointer) value --- Specifies the type of pointers.
+  * (Pointer) value --- Specifies the type of pointers. In most cases this will correspond to the ```const llvm::Value *``` type. This parameter is used by the Points-to-Analysis that generates Points-to-Information for our analysis.
 * C | c_t
   * Intra-procedural control flow --- Specifies the type of the control-flow graph to be used. This is usually one of the included graphs that is located in the ```include/phasar/PhasarLLVM/ControlFlow``` folder which implements the CFG interface or a custom type that implements the same interface.
 * I | i_t
@@ -45,7 +45,38 @@ enum class BinaryDomain {
 ```
 
 #### Type Parameter Bundles for Data-Flow Analysis
-To avoid having to specify lots of template parameters for a concrete client data-flow analysis, an `AnalysisDomain` type has been added that bundles all type parameters important to data-flow analysis. For a concrete analysis, one can specify a domain by declaring a new domain type that inherits from `AnalysisDomain` and overrides the type aliases (default is void). You can use `LLVMAnalysisDomainDefault` as an example.
+To avoid having to specify lots of template parameters for a concrete client data-flow analysis, an `AnalysisDomain` type has been added that bundles all type parameters important to data-flow analysis. For a concrete analysis, one can specify a domain by declaring a new domain type that inherits from `AnalysisDomain` and overrides the type aliases (default is void). 
+The bundle is then used as a template parameter to provide the problem description with your chosen configuration of the types mentioned above.
+Make sure to make your types usable in your analysis by including:
+
+```C++
+using ProblemType =
+      ProblemDescription<MyNewAnalysisDomain>;
+  using typename ProblemType::d_t;
+  using typename ProblemType::f_t;
+  using typename ProblemType::i_t;
+  using typename ProblemType::l_t;
+  using typename ProblemType::n_t;
+  using typename ProblemType::t_t;
+  using typename ProblemType::v_t;
+```
+Where ```ProblemDescription``` is replaced by the name of the actual abstract problem class e.g. ```IDETabulationProblem```.
+
+
+A standard set of template parameters is bundeled in the ```LLVMAnalysisDomainDefault``` struct which can be found in ```include/phasar/PhasarLLVM/Domain/AnalysisDomain.h``` together with the implementation of the ```AnalysisDomain```. For this struct of standard parameters the following types are used:
+
+```C++
+struct LLVMAnalysisDomainDefault : public AnalysisDomain {
+  using d_t = const llvm::Value *;
+  using n_t = const llvm::Instruction *;
+  using f_t = const llvm::Function *;
+  using t_t = const llvm::StructType *;
+  using v_t = const llvm::Value *;
+  using c_t = LLVMBasedCFG;
+  using i_t = LLVMBasedICFG;
+};
+```
+If these standard Parameters are relatively close to the parameters used in your analysis, just let your new Domain inherit from ```LLVMAnalysisDomainDefault``` and override some of the type aliases.
 
 #### Useful shortcuts
 In the following section some useful coding shortcuts are presented which may come in handy when writing a new analysis within PhASAR.
