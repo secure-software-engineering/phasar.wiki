@@ -8,17 +8,18 @@ In the following, we report on the major changes that we had to make to PhASAR t
 # Update From LLVM-10 to LLVM-11
 
 The most prominent API change involves the handling of call sites. Rather than analyzing call sites using the `llvm::ImmutableCallSite` type in code similar to what follows:
-```
-const llvm::Instruction *I = getMyInstruction();
+```cpp
+const llvm::Instruction *I = /* some instruction */;
 if (llvm::isa<llvm::CallInst>(I) || llvm::isa<llvm::InvokeInst>(I)) {
   llvm::ImmutableCallSite CS(I);
   // analyze CS
 }
 ```
 users now have to use the `llvm::CallBase` type instead:
-```
-const llvm::Instruction *I = getMyInstruction();
+```cpp
+const llvm::Instruction *I = /* some instruction */;
 if (const auto *CB = llvm::dyn_cast<llvm::CallBase>(I)) {
   // analyze CB
 }
 ```
+Please check [https://llvm.org/doxygen/classllvm_1_1CallBase.html](https://llvm.org/doxygen/classllvm_1_1CallBase.html) for details on `llvm::CallBase`.
