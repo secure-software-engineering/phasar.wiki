@@ -23,4 +23,5 @@
 - [Coding Conventions](./Coding-Conventions)
 - [Contributing to PhASAR](./Contributing-to-PhASAR)
 - [Errors and bug reporting](./Errors-and-Bug-Reporting)
+- [Update to Newer LLVM Versions](./Update-to-Newer-LLVM-Versions)
 - [OS Support](./OS-Support)
