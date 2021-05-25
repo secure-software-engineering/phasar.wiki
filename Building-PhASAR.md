@@ -78,12 +78,6 @@ $ sudo make install # if you wish to install Phasar system wide
 When you have used the `bootstrap.sh` script to install Phasar, the above steps are already done.
 Use them as a reference if you wish to modify Phasar and recompile it.
 
-Depending on your system, you may get some compiler errors from the json library. If this is the case please change the C++ standard in the top-level CMakeLists.txt:
-
-```
-set(CMAKE_CXX_STANDARD 14)
-```
-
 After compilation using cmake the following two binaries can be found in the build/ directory:
 
 + phasar - the actual Phasar command-line tool
