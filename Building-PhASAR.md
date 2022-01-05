@@ -115,6 +115,6 @@ C++'s long compile times are always a pain. As shown in the above, when using cm
 ### Running a test solver
 To test if everything works as expected please run the following command:
 
-`$ phasar-llvm --module test/build_systems_tests/installation_tests/module.ll -D IFDSSolverTest`
+`$ tools/phasar-llvm/phasar-llvm --module test/llvm_test_code/basic/module.ll -D IFDSSolverTest`
 
 If you obtain output other than a segmentation fault or an exception terminating the program abnormally everything works as expected.
