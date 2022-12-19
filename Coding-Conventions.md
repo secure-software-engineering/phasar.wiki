@@ -8,9 +8,12 @@ In addition, we have the following rules:
 
 ### Pre-Commit Hook
 
-We kindly ask you to make use of our code formatting and transformation pre-commit hook before you check-in your code to PhASAR.
+Our pull requests are automatically checked for coding style and correctness. If any of the checks fail, merging is blocked. 
+To enhance your code quality while development of new features and to prevent the style-checks from failing in the CI, we recommend you to make use of our pre-commit hook.
+The pre-commit hook runs the coding-style checks *before* committing and blocks the commit if any of these checks fail.
+In addition, it transforms your code to make these checks succeed in the next commit.
 
-To ensure that our pre-commit hook is automatically run before a commit is created, please install the hook by running the following commands in PhASAR's root directory:
+To ensure that the pre-commit hook is automatically run before a commit is created, please install the hook by running the following commands in PhASAR's root directory:
 ```
 $ pip install pre-commit
 $ pre-commit install
@@ -79,7 +82,7 @@ Each code file inside PhASAR starts with a header of the form:
 ```C++
 
 /******************************************************************************
- * Copyright (c) <year> Philipp Schubert.
+ * Copyright (c) <year> <owner>.
  * All rights reserved. This program and the accompanying materials are made
  * available under the terms of LICENSE.txt.
  *
@@ -88,7 +91,7 @@ Each code file inside PhASAR starts with a header of the form:
  *****************************************************************************/
 ```
 
-Here, `<year>` and `<authors>` are placeholders.
+Here, `<year>`, `<owner>` and `<authors>` are placeholders.
 
 This file header might be changed in the future.
 
