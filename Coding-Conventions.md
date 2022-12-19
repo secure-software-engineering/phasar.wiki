@@ -22,6 +22,16 @@ $ cd PHASAR_ROOT
 $ utils/run-phasar-checks.sh
 ```
 
+### Branches
+
+The PhASAR repository consists of different kinds of branches.
+
+* `master`: Here we push our releases. Code inside the master-branch is required to be complete and stable.
+* `development`: Tracks our latest improvements on PhASAR. This branch may not directly be pushed to. Instead we rely on peer-reviewed pull-requests. Code inside development is expected to be stable, but does not have to be complete.
+* feature branches: Our feature branches have a descriptive name in CamelCase prefixed by `f-`. Here, our main development happens. There are no requirements on the code-quality inside of feature branches. Feature branches are branched from `development` and eventually merged back to `development`. After merging a feature branch back to development, it gets deleted.
+
+We do not use force-push!
+
 ### Abstractions
 
 In general, we want PhASAR to be easy to use and high-performant at the same time. However, these requirements are oftentimes contradictory. For the APIs that external users of PhASAR see and use (including the APIs to implement custom dataflow analyses) we prefer usability and readability over performance. Inside the internals of PhASAR, we permit "more ugly" code that is high-performant as long as it is well documented, well abstracted and benchmarked.
