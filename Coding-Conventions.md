@@ -124,3 +124,16 @@ However, in the periphery of PhASAR's core, exceptions are permitted but not enc
 
 Move constructors, move assignment and destructors *must* be noexcept.
 
+### Trailing Return Types
+
+With C++17 functions can be defined or declared not only with leading- but also with trailing return types. 
+For better readability, we use trailing return types *only* to avoid explicitly qualifying the return type with its namespace- or parent-type name.
+
+So, for example we write:
+```C++
+// No extra qualification required for typename int => Leading return type
+int IDESolverTest::isZeroValue(d_t) const {...}
+// Trailing return type to avoid typing IDESolverTest::EdgeFunctionPtrType 
+auto IDESolverTest::getNormalEdgeFunction(...) -> EdgeFunctionPtrType {...}
+```
+
