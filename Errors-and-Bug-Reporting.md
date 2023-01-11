@@ -10,7 +10,7 @@ We experienced some segmentation faults caused by the OS's stack size limit when
 ```
 $ ulimit -a
 ```
-If you would like to analyze larger programs adjust the stack size limit to your needs e.g. set the limit to 16 MB:
+If you would like to analyze larger programs adjust the stack size limit to your needs e.g. set the limit to 16 GiB:
 ```
 $ ulimit -s 16777216
 ```
@@ -25,6 +25,8 @@ LLVM ERROR: inconsistency in registered CommandLine options
 The bug can be fixed by dynamically linking against the LLVM libraries. When installing Phasar using the `bootstrap.sh` script on Unix/Linus systems, LLVM will be automatically build in a shared library configuration. We are currently in the process of improving Phasar's library dependencies such that we will eventually support linking statically, too.
 
 ### Error While Installing: 
+**This issue should be obsolete with recent versions of LLVM**
+
 - While installing phasar, you may encounter an error as following:
 ```
 CMake Error at tools/llvm-shlib/CMakeLists.txt:44 (list):
