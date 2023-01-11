@@ -14,7 +14,7 @@ As a consequence, PhASAR analyses can no longer assume that we can invoke `getEl
 Some analyses such as the IfdsFieldSensTaintAnalysis and a number of utilities (e.g. the DataFlowUtils) *require* pointer element types. 
 These require larger transition within PhASAR which probably will result in breaking changes.
 
-## Update from LLVM-11 too 12 to 13 to 14
+## Update from LLVM-11 to 12 to 13 to 14
 
 There were no major changes
 
