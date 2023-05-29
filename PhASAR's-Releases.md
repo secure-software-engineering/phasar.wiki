@@ -2,13 +2,15 @@
 
 #### Version Format
 
-PHASAR uses the following version format:
+PhASAR uses the following version format:
 ```
 v<month><year>
 ```
 So, the version v1118 was released in November 2018.
 
 #### PhASAR released versions
+
+"**v0323**" March Release 2023. Probably the last one supporting LLVM 14. For more information, please see [v0323](https://github.com/secure-software-engineering/phasar/releases/tag/v0323).
 
 "**v1222**" Christmas Release 2022. See [v1222](https://github.com/secure-software-engineering/phasar/releases/tag/v1222) for details.
 
