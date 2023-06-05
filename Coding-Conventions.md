@@ -35,6 +35,26 @@ The PhASAR repository consists of different kinds of branches.
 
 We do not use force-push!
 
+### Source Tree
+
+PhASAR's source tree consists of several folders, many of them containing code.
+When contributing to PhASAR and adding files, please make sure to put your files into the correct folders:
+
+- `include/phasar/` -- All your header (.h) files
+- `lib/` -- The source (.cpp) files corresponding to your header. The sub-folder structure matches the one in `include/phasar/`.
+- `unittests` -- The unit-tests corresponding to your feature. The sub-folder structure matches the one in `include/phasar/`.
+- `test` -- The test-resources necessary to run your unit-tests
+- `tools` -- executable tools that make use of PhASAR.
+
+Within `include/phasar` and `lib/` we have a sub-solder structure that contains a sub-folder for each individual phasar library, e.g., `lib/DB/` contains the sources for the library `phasar_db`; the corresponding headers are in `include/phasar/DB/`.
+For each of these sub folders, `include/phasar` contains a header file that aggregates the headers of the sub-folder, e.g., `include/phasar/DB.h` aggregates all headers from `include/phasar/DB/`.
+
+Hence **when adding a new header, please make sure to add an entry to the corresponding aggregating header of the phasar-subfolder**.
+
+There are two sub-folders of PhASAR that require special attention: `PhasarLLVM` and `PhasarClang`.
+They mirror the rest of PhASAR's sub-folder structure and contain all elements that depend on `LLVMCore` and `libclang` respectively.
+So, for example while the `DB` subfolder contains the generic interface `ProjectIRDBBase`, `PhasarLLVM/DB` contains the implementation `LLVMProjectIRDB` that depends on LLVM's IR.
+
 ### Abstractions
 
 In general, we want PhASAR to be easy to use and high-performant at the same time. However, these requirements are oftentimes contradictory. For the APIs that external users of PhASAR see and use (including the APIs to implement custom dataflow analyses) we prefer usability and readability over performance. Inside the internals of PhASAR, we permit "more ugly" code that is high-performant as long as it is well documented, well abstracted and benchmarked.
@@ -47,7 +67,7 @@ We group the `#include`d headers into four groups which are placed in the follow
 3. Other non-STL and non-LibC headers
 4. STL- and LibC headers
 
-All except the STL- and LibC headers are included in Quoting Style; the STL and LibC headers are included in augular brackets.
+All except the STL- and LibC headers are included in Quoting Style; the STL and LibC headers are included in angular brackets.
 
 ### #include vs Forward Declaration
 
