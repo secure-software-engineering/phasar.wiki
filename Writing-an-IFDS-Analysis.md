@@ -1,7 +1,9 @@
 In order to solve a data-flow analysis using IFDS one basically only has to implement a single class. It is a good idea to create name the analysis using the naming conventions that can be found in the corresponding problem directories.
 
 To make the class an analysis problem our solver is able to solve, you let your class inherit from
-'DefaultIFDSTabulationProblem' or 'LLVMDefaultIFDSTabulationProblem' when analyzing LLVM IR. The concrete analysis is formulated by overwriting all abstract functions of the interface. The member functions a user has to override are:
+'IFDSTabulationProblem' interface.
+The concrete analysis is formulated by overwriting all abstract functions of the interface.
+The member functions you have to override are:
 
 * `getNormalFlowFunction()`
     - Returns flow functions that describe the intra-procedural flows.
@@ -29,17 +31,13 @@ To make the class an analysis problem our solver is able to solve, you let your 
     - This function must define what value the analysis should use as the special zero value.
 
 * Constructor
-    - The constructor of an analysis receives the `ICFG` that shall be used to solve the analysis. Furthermore, the constructor of the `DefaultIFDSTabulationProblem` that one
-      inherits from must be called AND the special zero value must be initialized in a suitable way.
+    - The constructor of an analysis receives the `ICFG` that shall be used to solve the analysis.
       Here is an example of how your constructor can looks like:
 
 ```C++
-  IFDSSolverTest::IFDSSolverTest(LLVMBasedICFG &I, vector<string> EntryPoints)
-    : DefaultIFDSTabulationProblem<const llvm::Instruction *,
-                                   const llvm::Value *, const llvm::Function *,
-                                   LLVMBasedICFG &>(I), EntryPoints(EntryPoints) {
-    DefaultIFDSTabulationProblem::zerovalue = createZeroValue();
-  }
+  IFDSSolverTest::IFDSSolverTest(const LLVMProjectIRDB *IRDB,
+                               std::vector<std::string> EntryPoints)
+    : IFDSTabulationProblem(IRDB, std::move(EntryPoints), createZeroValue()) {}
 ```
 
 ### Memory Management ###
