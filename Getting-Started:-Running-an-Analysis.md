@@ -63,3 +63,11 @@ In the case of analyzing a complex project you can use the [WLLVM](https://githu
 For details on whole-program analysis, consult [Whole-Program-Analysis-(using-WLLVM)](https://github.com/secure-software-engineering/phasar/wiki/Whole-Program-Analysis-(using-WLLVM)).
 
 You can find some concrete examples of the whole process of running some analysis on some code, in more details, [here](https://github.com/secure-software-engineering/phasar/wiki/Example-uses).
+
+### A Word on Debug Info
+
+PhASAR typically analyzes LLVM IR, mo matter whether it contains debug-info metadata, or not.
+Some analyses, however, make use of debug info in order to improve their results representation.
+So, for example the linear constant analysis (`ide-lca`) is able to associate constant values to concrete variables present in the source code if debug info is available.
+
+Hence, to improve your experience with PhASAR's analysis results, it may be useful to analyze LLVM IR with embedded debug info.
