@@ -7,14 +7,61 @@ We compiled a (incomplete) list of literature for you which you may consult befo
 Please have a look at [*Useful Literature*](https://github.com/secure-software-engineering/phasar/wiki/Useful-Literature).
 
 
+#### Choosing an Analysis Framework
+
+PhASAR provides several sophisticated mechanisms that allow you to write your own data-flow analysis:
+
+* IFDS
+* IDE
+* Inter-procedural Monotone Framework (with Call Strings)
+* Intra-procedural Monotone Framework
+
+Which analysis framework to use depends heavily on your analysis problem:
+
+##### Use IFDS, if 
+* your analysis is a plain reachability problem, that is, a data-flow fact can either hold, or not.
+* your analysis problem is distributive, that is, within a flow function the reachability of a successor fact may depend on at most *one* incoming fact.
+* your analysis problem is a may-analysis, since IFDS always uses set-union as merge operator
+
+All *bit-vector* problems fall into this category, including all classical gen-kill problems.
+Examples are taint analysis, uninitialized-variables analysis, constness analysis, etc.
+
+##### Use IDE, if
+* your analysis computes environments that associate the holding data-flow facts with an additional computed value
+* OR the set of holding data-flow facts is structured, i.e. some facts subsume other facts
+* OR your analysis is a must-analysis, since in contrast to IFDS the merge operator is customizable
+* your analysis problem is distributive, that is, within a flow function the reachability a of a successor fact as well as its associated value may depend on at most *one* incoming fact/value.
+
+Examples are linear constant-propagation, typestate analysis, type analysis, feature-taint analysis, etc.
+
+##### Use Inter-Mono, if
+* your analysis problem is non-distributive and you cannot modify it to make it distributive.
+* Literally, there is no other reason to use it.
+* Use IFDS/IDE instead
+
+An example is full-constant propagation.
+
+##### Use Intra-Mono, if
+* your analysis is very simple and does not need to take function-calls into account.
+
+Examples are live-variables analysis, reaching-definitions analysis, or other simple analyses you may find inside compilers
+
+Note: We strongly recommend to use IFDS or IDE as they are actively maintained and improved.
+
 ### Writing a Static Analysis
 
-PhASAR provides several sophisticated mechanisms that allow you to write your own data-flow analysis.
-In general, PhASAR is designed in such a way that analysis writers can choose from several possible interfaces which they can use to implement a concrete static analysis.
-Depending on a user's analysis problem, some interfaces might be more suitable than others.
-When having found the right interface for the problem, an analysis writer usually only has to provide a new class which implements the interface's missing functionality which serves as the problem description for the analysis.
-This concrete problem description is handed over to the corresponding solver, which solves the problem in a fully automated manner.
-In the following the possible data-flow solvers are ordered according to their expressiveness (and complexity).
+PhASAR is designed in a way that it provides an analysis-problem interface for each of the above mentionend algorithmic frameworks.
+In order to implement an analysis within a specifi framework, just provide an implementation of the corresponding interface.
+
+Analysis solving in PhASAR consists of several steps:
+1. Load the LLVM IR of the target program to analyze and compute the helper analyses. 
+  * In general use the `HelperAnalyses` class for this
+  * Alternatively, you may also want to instantiate `LLVMProjectIRDB`, some `TypeHierarchy`, some `AliasInfo` and some `ICFG` manually
+2. Create an instance of your analysis problem
+3. Create an instance of the corresponding analysis solver, e.g. `IFDSSolver`, `IDESolver`
+4. Use the solver to solve the problem in a fully automated manner
+5. Process the analysis' results
+
 
 #### Choosing a Control-Flow Graph
 
@@ -22,117 +69,31 @@ In general, all data-flow analyses are performed on a control-flow graph.
 When writing an analysis, a user has to choose a control-flow graph for their analysis.
 For that reason, all of our solvers work either on the [CFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/ControlFlow/CFGBase.h) (intra-procedural control-flow graph) or on the [ICFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/ControlFlow/ICFGBase.h) (inter-procedural control-flow graph) interface.
 
-For instance, when writing a simple intra-procedural data-flow analysis using the monotone framework, the user has to use one of `CFG`'s concrete implementations or provide their own implementation for that interface.
+For instance, when writing a simple intra-procedural data-flow analysis using the monotone framework, use one of `CFG`'s concrete implementations or provide your own implementation for that interface.
 The pre-implemented [LLVMBasedCFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/ControlFlow/LLVMBasedCFG.h) should usually do the job and can be used out-of-the-box.
 
-The inter-procedural call-string approach and the IFDS/IDE frameworks solve a concrete analysis based on an inter-procedural control-flow graph. Depending on the analysis's needs, a forward- or backward ICFG graph may be used. For instance, if a backward analysis is required, the [LLVMBasedBackwardICFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/ControlFlow/LLVMBasedBackwardICFG.h) has to be used.
+The inter-procedural call-string approach and the IFDS/IDE frameworks solve a concrete analysis based on an inter-procedural control-flow graph. 
+Depending on the analysis's needs, a forward- or backward ICFG graph may be used. 
+For instance, for a backward analysis, use the [LLVMBasedBackwardICFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/ControlFlow/LLVMBasedBackwardICFG.h).
 However, most of the time the [LLVMBasedICFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/ControlFlow/LLVMBasedICFG.h) should work just fine.
-
-It is also possible to provide a custom implementation of the `ICFG` interface if necessary.
-In that case, a user just needs to provide another class.
-The implementation must at least implement the interface that is defined by the ICFG interface.
-
-#### Important template parameters
-
-The code for the data-flow solvers as well as the additional helper analyses is written in a very generic way.
-For that reason we use a lot of template parameters and type aliases.
-In the following, we describe the most important template parameters and type alias names:
-
-* `D` | `d_t`: Data-flow fact --- Specifies the type of an individual data-flow fact that is propagated through the program under analysis. 
-  While analyzing LLVM IR, in most cases the type `const llvm::Value *` will suffice; for more specialized analyses, custom types may be required.
-  An example for this can be found in the `IDESecureHeapPropagation`.
-* `N` | `n_t`: (Control-flow) Node --- Specifies the type of a node in the (inter-procedural) control-flow graph and can be though of as an individual statement or instruction of the program.
-  When using an analysis targeting LLVM IR, it will always be `const llvm::Instruction *`.
-* `F` | `f_t`: Function --- Specifies the type of functions.
-  Represents a function in the code under analysis.
-  When using an analysis targeting LLVM IR it will always be `const llvm::Function *`.
-* `T` | `t_t`: (User-defined) type --- Specifies the type of a user-defined (i.e. struct or class) data type.
-  This often corresponds with the `const llvm::StructType*` and is used by the `LLVMTypeHierarchy`.
-* `V` | `v_t`: (Pointer) value --- Specifies the type of pointers.
-  In most cases this will correspond to the `const llvm::Value *` type.
-  This parameter is used by the Pointer Analysis that generates Points-to/Alias information for our analysis.
-* `C` | `c_t`: Intra-procedural control flow --- Specifies the type of the control-flow graph to be used.
-  This is usually one of the included graphs that is located in the `include/phasar/PhasarLLVM/ControlFlow` folder which implements the CFG interface or a custom type that implements the same interface.
-* `I` | `i_t`: Inter-procedural control flow --- Specifies the type of the inter-procedural control-flow graph to be used. This is usually one of the included graphs that is located in the `include/phasar/PhasarLLVM/ControlFlow` folder which implements the ICFG interface or a custom type that implements the same interface.
-* `db_t`: IRDB --- Specifies the type of IR database that provides access to the code under analysis. Usually `LLVMProjectIRDB`.
-* `L` | `l_t`: Lattice element --- Specifies the type of the value lattice for IDE problems.
-  This is the the value computation domain where IDE's edge functions operate on.
-  When using IFDS, one does not have to worry about this type, since it is automatically chosen for the analysis writer as:
-  ```C++
-  enum class BinaryDomain {
-      BOTTOM,
-      TOP
-  };
-  ```
-
-#### Type Parameter Bundles for Data-Flow Analysis
-
-To avoid having to specify lots of template parameters for a concrete client data-flow analysis, we use an `AnalysisDomain` type that bundles all type parameters that are important to data-flow analysis.
-For a concrete analysis, one can specify a domain by declaring a new domain type that inherits from `AnalysisDomain` and overrides the type aliases (default is void). 
-The bundle is then used as a template parameter to provide the problem description with your chosen configuration of the types mentioned above.
-Make sure to make your types usable in your analysis by including:
-
-```C++
-using ProblemType =
-      ProblemDescription<MyNewAnalysisDomain>;
-  using typename ProblemType::d_t;
-  using typename ProblemType::db_t;
-  using typename ProblemType::f_t;
-  using typename ProblemType::i_t;
-  using typename ProblemType::l_t;
-  using typename ProblemType::n_t;
-  using typename ProblemType::t_t;
-  using typename ProblemType::v_t;
-```
-Where `ProblemDescription` is a placeholder for the name of the actual abstract problem class e.g. `IDETabulationProblem`.
-
-A standard set of template parameters is bundeled in the [LLVMAnalysisDomainDefault](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/Domain/LLVMAnalysisDomain.h) struct.
-For this struct of standard parameters the following types are used:
-
-```C++
-struct LLVMAnalysisDomainDefault : public AnalysisDomain {
-  using d_t = const llvm::Value *;
-  using n_t = const llvm::Instruction *;
-  using f_t = const llvm::Function *;
-  using t_t = const llvm::StructType *;
-  using v_t = const llvm::Value *;
-  using c_t = LLVMBasedCFG;
-  using i_t = LLVMBasedICFG;
-  using db_t = LLVMProjectIRDB;
-};
-```
-
-If these standard Parameters are relatively close to the parameters used in your analysis, just let your new Domain inherit from `LLVMAnalysisDomainDefault` and override some of the type aliases.
 
 #### Useful shortcuts
 In the following section some useful coding shortcuts are presented which may come in handy when writing a new analysis within PhASAR.
 
-##### The `<algorithm>` Header
 
-When overriding the classes in order to describe the problems within the monotone framework, oftentimes set operations like set union, set intersect or set difference are required. Writing these functions yourself is tedious.
-Therefore it makes much sense to use the existing set operation functions which are defined in the `<algorithm>` header file such as:
-```C++
-    ...
-    std::includes /* subset */
-    std::set_difference
-    std::set_intersection
-    std::set_union
-    ...
-```
-The neat thing about these functions is that they are completely generic as they operate on iterators and provide several useful overloads.
-Thus, they work on all container types that follow the concept's required by these functions.
-You may use them as follows:
-```C++
-std::set<int> a = {1, 2, 3};
-std::set<int> b = {6, 4, 3, 2, 8, 1};
-std::set<int> c;
-std::set_union(a.begin(), a.end(),
-               b.begin(), b.end(),
-               inserter(c, c.begin()));
-bool isSubSet = std::includes(b.begin(), b.end(), a.begin(), a.end());
-```
+##### LLVM Utilities
 
-Note: When using the monotone framework, your also may want to checkout our [BitVectorSet](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/Utils/BitVectorSet.h) class that features several utilities that we have found useful for monotone-framework analyses.
+PhASAR tightly integrates with LLVM.
+Therefore PhASAR internally makes heavy use of LLVM's Support library that provides a lot of useful utilities, most of them performing *significantly* better than the ones from the STL.
+
+However, as a user of PhASAR you automatically also have access to the LLVMSupport library.
+So, you definitely want to take a look at the LLVM headers at `llvm/ADT/` and `llvm/Support`.
+For more information, check out [LLVM Programmer's Manual](https://www.llvm.org/docs/ProgrammersManual.html).
+Still for most detailed information, you may want to consult the LLVM source code.
+One very useful file to look at is [STLExtras](https://llvm.org/doxygen/STLExtras_8h_source.html).
+
+In addition, when writing an analysis within PhASAR, you will very likely have to instect LLVM IR based on LLVM's API.
+It may be useful to check whether a utility that you need is already implemented in [ValueTracking](https://llvm.org/doxygen/ValueTracking_8h.html).
 
 ##### Pre-defined Flow Function Templates
 
@@ -165,3 +126,28 @@ auto getNormalFlowFunction(...) -> FlowFunctionPtrType {
 
 }
 ```
+
+##### The `<algorithm>` Header
+
+When overriding the classes in order to describe the problems within the monotone framework, oftentimes set operations like set union, set intersect or set difference are required. Writing these functions yourself is tedious.
+Therefore it makes much sense to use the existing set operation functions which are defined in the `<algorithm>` header file such as:
+```C++
+    ...
+    std::includes /* subset */
+    std::set_difference
+    std::set_intersection
+    std::set_union
+    ...
+```
+The neat thing about these functions is that they are completely generic as they operate on iterators and provide several useful overloads.
+Thus, they work on all container types that follow the concept's required by these functions.
+You may use them as follows:
+```C++
+std::set<int> a = {1, 2, 3};
+std::set<int> b = {6, 4, 3, 2, 8, 1};
+std::set<int> c(a);
+c.insert(b.begin(), b.end());
+bool isSubSet = std::includes(b.begin(), b.end(), a.begin(), a.end());
+```
+
+Note: When using the monotone framework, your also may want to checkout our [BitVectorSet](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/Utils/BitVectorSet.h) class that features several utilities that we have found useful for monotone-framework analyses.
