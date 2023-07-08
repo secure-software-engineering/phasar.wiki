@@ -1,47 +1,72 @@
-In order to solve a data-flow analysis using IFDS one basically only has to implement a single class. It is a good idea to create name the analysis using the naming conventions that can be found in the corresponding problem directories.
+In order to solve a data-flow analysis using IFDS you have to create an instance of the `IFDSTabulationProblem` interface.
+For that you create a new class that inherits from `IFDSTabulationProblem`and implements all its virtual functions.
+A guide on how to implement these functions you can find below.
 
-To make the class an analysis problem our solver is able to solve, you let your class inherit from
-'IFDSTabulationProblem' interface.
-The concrete analysis is formulated by overwriting all abstract functions of the interface.
-The member functions you have to override are:
+### Analysis Domain
 
-* `getNormalFlowFunction()`
-    - Returns flow functions that describe the intra-procedural flows.
-
-* `getCallFlowFunction()`
-    - Express what the solver should do when it hits a call-site. This flow function factory usually returns a flow function that maps the actual parameters to the formal parameters of the called function.
-
-* `getRetFlowFunction()`
-    - Usually propagates the information at the end of the callee back to the caller.
-
-* `getCallToRetFlowFunction()`
-    - Every information that is not involved in the function call is handled here. Usually
-      just passes every information as identity, except for pointer parameters that may be changed in the callee.
-
-* Optional: `getSummaryFlowFunction()`
-    - Default: Implemented to return nullptr. But can be used to model `llvm.intrinsic` functions or `libc` function that one does not wish to follow (e.g if no implementation is available).
-
-* `initialSeeds()`
-    - The initial seeds are the starting points of an analysis. An analysis can start at one
-      or more points in the target program. The function must return start points as well as a set
-      of data-flow facts that hold at these program points. Unless the concrete analysis requires something special, one would usually treat the first instruction of the main function as a starting point and
-      use the special zero fact to hold at the analysis start.
-
-* `createZeroValue()`
-    - This function must define what value the analysis should use as the special zero value.
-
-* Constructor
-    - The constructor of an analysis receives the `ICFG` that shall be used to solve the analysis.
-      Here is an example of how your constructor can looks like:
-
+First, though we have to supply a `AnalysisDomain` as type parameter to the `IFDSTabulationProblem` template.
+The `AnalysisDomain` is struct that aggregates a number of type aliases that are used by the interface including the instruction-type `n_t` and the data-flow fact type `d_t`.
+In most cases, it is a good idea to use the pre-defined `LLVMIFDSAnalysisDomainDefault` that defines the type-aliases based on the most common use on LLVM IR (`n_t = const llvm::Instruction *` and `d_t = const llvm::Value *`.
+If you need to customize some of these types, just create a new struct inheriting from `LLVMIFDSAnalysisDomainDefault` that shadows the customized types.
+So, for example to customize `d_t`: 
 ```C++
-  IFDSSolverTest::IFDSSolverTest(const LLVMProjectIRDB *IRDB,
-                               std::vector<std::string> EntryPoints)
-    : IFDSTabulationProblem(IRDB, std::move(EntryPoints), createZeroValue()) {}
+struct MyAnalysisDomain : psr::LLVMIFDSAnalysisDomainDefault {
+  using d_t = MyDataflowFact;
+};
+
+class MyIFDSAnalysis : public psr::IFDSTabulationProblem<MyAnalysisDomain> {
+  ...
+};
 ```
 
-### Memory Management ###
+### Flow Functions
 
-Our IFDS interface functions use the custom type `FlowFunctionPtrType` as a return type.
+In IFDS, data-flow facts are propagated through the program in a point-wise manner.
+That is, the `IFDSSolver` repeatedly invokes the flow-functions per instruction for each incoming data-flow fact in isolation.
+Thus, a `FlowFunction` in PhASAR has the signature `d_t -> set<d_t>` computing the data-flow facts that should hold *after* the current statement if the analysis has already inferred that the incoming "source" data-flow fact holds *before* the current statement.
+Unconditionally generating data-flow facts is done by artificially generating them from the special zero fact.
+
+For the `IFDSSolver` to know, what flow function should be invoked for all incoming data-flow facts at an instruction, we have to override the so-called *flow-function factories* of the `IFDSTabulationProblem`.
+For each reached instruction exactly one flow-function factory is called exactly once (except for the summary flow-function factory -- see below).
+The resulting flow function is cached within the solver.
+
+There are the following flow-function factories:
+
+* `getNormalFlowFunction`: 
+  * Intra-procedural data flow. Gets invoked for each instruction that is neigher a function-call nor a return/resume.
+  * Use the flow-function templates from `FlowFunctions.h` to simplify the process. If none of the pre-defined helper functions fits your needs, you may want to use `lambdaFlow` and provide a C++-lambda expression as flow function.
+* `getCallToRetFlowFunction`: 
+  * Intra-procedural data flow at function calls. Gets invoked for each function call instruction and models all data flows that are not affected by the call.
+  * Consider using the helper function `mapFactsAlongsideCallSite`
+* `getCallFlowFunction`: 
+  * Inter-procedural data flow at function calls. Gets invoked for each callsite-callee pair and is responsible for mapping arguments at the callsite to the corresponding parameters within the callee. Additionally, globals are mapped to the callee context.
+  * Consider using the helper function `mapFactsToCallee`
+* `getRetFlowFunction`: 
+  * Inter-procedural data flow at function returns. Gets invoked for each `ret` and `resume` instruction and is responsible to mapping the return-value to the callsite and optionally mapping back parameters to their corresponding arguments at the callsite.
+  * Consider using the helper function `mapFactsToCaller`
+* `getSummaryFlowFunction` [optional]: 
+  * For special functions where you want to customize their effect on the analysis. Prevents the function's content being analyzed by the IFDS analysis.
+  * If this function returns non-nullptr, the `getCallFlowFunction` function will *not* be called.
+  * Useful for modeling the effects of intrinsics or standard library functions
+  * Defaults to unconditionally returning `nullptr`
+
+
+### Misc Functions
+
+In addition to the flow-function factories, you have to implement a number of miscellaneous functions:
+
+* `ctor`: For being able to create an instance of your IFDS analysis class, you (obviously) have to provide a constructor. As the base-class `IFDSTabulationProblem` does not provide a default-constructor, we have to explicitly initialize the base as well. In fact you have to provide the following arguments to the base:
+  * `IRDB`: An instance of `LLVMPRojectIRDB` that owns the LLVM IR to analyze
+  * `EntryPoints`: A vector of (mangled) function names that identify the functions within the `IRDB` where the analysis should start
+  * `ZeroValue`: A dummy data-flow fact that is assumed to hold at each instruction unconditionally. Usually `LLVMZeroValue::getInstance()`
+* `printNode`: Customizes, how an instruction (`n_t`) should be printed, usually making use of `llvmIRToString`.
+* `printDataFlowFact`: Customizes, how a data-flow fact (`d_t`) should be printed, usually making use of `llvmIRToString` or `llvmIRToShortString`.
+* `isZeroValue`: Checks whether the given data-flow fact is the special zero value. Usually returning `LLVMZeroValue::isLLVMZeroValue(...)`.
+* `initialSeeds`: Creates a map from instruction (`n_t`) to data-flow fact (`d_t`) that defines, what facts should hold unconditionally at the points where the analysis should start. Should be based on the `EntryPoints` ctor parameter. You may want to use the utilities `addSeedsForStartingPoints` or `forallStartingPoints` for this.
+* `emitTextReport` [optional]: Customizes, how the analysis results should be printed to the terminal.
+
+### Memory Management
+
+The flow-function factories use the custom type `FlowFunctionPtrType` as a return type.
 This type hides the memory management mechanism used from the actual analysis interface.
 Currently, `FlowFunctionPtrType` maps to `std::shared_ptr<FlowFunction<D>>`, but this may change in the future.
