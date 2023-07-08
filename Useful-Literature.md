@@ -13,6 +13,8 @@ This list of literature is intended to serve as an entry point for interested us
 * [PhASAR: An Inter-Procedural Static Analysis Framework for C/C++ (pdf version)](https://link.springer.com/content/pdf/10.1007%2F978-3-030-17465-1_22.pdf)
 * [Know Your Analysis: How Instrumentation Aids Understanding Static Analysis](https://dl.acm.org/citation.cfm?id=3329965)
 * [Know Your Analysis: How Instrumentation Aids Understanding Static Analysis (preprint)](http://it-schubert.com/wp-content/uploads/2019/05/slhb19-instrumenting-sa.pdf)
+* [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++ (online version)](https://ieeexplore.ieee.org/abstract/document/9610696)
+* [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++ (pdf version)](https://it-schubert.com/wp-content/uploads/2021/09/ssshb-21-globals.pdf)
 
 ### IFDS/IDE
 
