@@ -14,7 +14,7 @@ As a consequence, PhASAR analyses can no longer assume that we can invoke `getEl
 Some analyses such as the IfdsFieldSensTaintAnalysis and a number of utilities (e.g. the DataFlowUtils) *require* pointer element types. 
 These require larger transition within PhASAR which probably will result in breaking changes.
 
-As that wasn't bad enough, LLVM additionally removes the CFG-based alias analysis implementations that PhASAR heavily relies on.
+As that wasn't bad enough, LLVM additionally removes the CFL-based alias analysis implementations that PhASAR heavily relies on.
 We are already working on own standalone alias analyses within PhASAR in order to replace the `CFLAndersAA` and `CFLSteensAA` from LLVM.
 Consequently, we can only move to LLVM 15 or higher, once we have finished implementing that alias analysis.
 
