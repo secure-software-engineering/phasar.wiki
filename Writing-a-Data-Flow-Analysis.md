@@ -50,13 +50,13 @@ Note: We strongly recommend to use IFDS or IDE as they are actively maintained a
 
 ### Writing a Static Analysis
 
-PhASAR is designed in a way that it provides an analysis-problem interface for each of the above mentionend algorithmic frameworks.
-In order to implement an analysis within a specifi framework, just provide an implementation of the corresponding interface.
+PhASAR is designed in a way that it provides an analysis-problem interface for each of the above mentioned algorithmic frameworks.
+In order to implement an analysis within a specific framework, just provide an implementation of the corresponding interface.
 
 Analysis solving in PhASAR consists of several steps:
 1. Load the LLVM IR of the target program to analyze and compute the helper analyses. 
-  * In general use the `HelperAnalyses` class for this
-  * Alternatively, you may also want to instantiate `LLVMProjectIRDB`, some `TypeHierarchy`, some `AliasInfo` and some `ICFG` manually
+   * In general use the `HelperAnalyses` class for this
+   * Alternatively, you may also want to instantiate `LLVMProjectIRDB`, some `TypeHierarchy`, some `AliasInfo` and some `ICFG` manually
 2. Create an instance of your analysis problem
 3. Create an instance of the corresponding analysis solver, e.g. `IFDSSolver`, `IDESolver`
 4. Use the solver to solve the problem in a fully automated manner
@@ -66,13 +66,13 @@ Analysis solving in PhASAR consists of several steps:
 #### Choosing a Control-Flow Graph
 
 In general, all data-flow analyses are performed on a control-flow graph.
-When writing an analysis, a user has to choose a control-flow graph for their analysis.
+When writing an analysis, you have to choose a control-flow graph for your analysis.
 For that reason, all of our solvers work either on the [CFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/ControlFlow/CFGBase.h) (intra-procedural control-flow graph) or on the [ICFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/ControlFlow/ICFGBase.h) (inter-procedural control-flow graph) interface.
 
 For instance, when writing a simple intra-procedural data-flow analysis using the monotone framework, use one of `CFG`'s concrete implementations or provide your own implementation for that interface.
 The pre-implemented [LLVMBasedCFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/ControlFlow/LLVMBasedCFG.h) should usually do the job and can be used out-of-the-box.
 
-The inter-procedural call-string approach and the IFDS/IDE frameworks solve a concrete analysis based on an inter-procedural control-flow graph. 
+The inter-procedural call-strings approach and the IFDS/IDE frameworks solve a concrete analysis based on an inter-procedural control-flow graph. 
 Depending on the analysis's needs, a forward- or backward ICFG graph may be used. 
 For instance, for a backward analysis, use the [LLVMBasedBackwardICFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/ControlFlow/LLVMBasedBackwardICFG.h).
 However, most of the time the [LLVMBasedICFG](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/ControlFlow/LLVMBasedICFG.h) should work just fine.
@@ -86,22 +86,22 @@ In the following section some useful coding shortcuts are presented which may co
 PhASAR tightly integrates with LLVM.
 Therefore PhASAR internally makes heavy use of LLVM's Support library that provides a lot of useful utilities, most of them performing *significantly* better than the ones from the STL.
 
-However, as a user of PhASAR you automatically also have access to the LLVMSupport library.
+Hence, as a user of PhASAR you automatically have access to the LLVMSupport library as well.
 So, you definitely want to take a look at the LLVM headers at `llvm/ADT/` and `llvm/Support`.
-For more information, check out [LLVM Programmer's Manual](https://www.llvm.org/docs/ProgrammersManual.html).
+For more information, check out the [LLVM Programmer's Manual](https://www.llvm.org/docs/ProgrammersManual.html).
 Still for most detailed information, you may want to consult the LLVM source code.
-One very useful file to look at is [STLExtras](https://llvm.org/doxygen/STLExtras_8h_source.html).
+One very useful file to look at is [STLExtras.h](https://llvm.org/doxygen/STLExtras_8h_source.html).
 
-In addition, when writing an analysis within PhASAR, you will very likely have to instect LLVM IR based on LLVM's API.
-It may be useful to check whether a utility that you need is already implemented in [ValueTracking](https://llvm.org/doxygen/ValueTracking_8h.html).
+In addition, when writing an analysis within PhASAR, you will very likely have to inspect LLVM IR based on LLVM's API.
+It may be useful to check whether a utility that you need is already implemented in [ValueTracking.h](https://llvm.org/doxygen/ValueTracking_8h.html).
 
 ##### Pre-defined Flow Function Templates
 
 When defining flow functions in IFDS/IDE, oftentimes a certain flow function type occurs more than once.
 For instance, the `Kill` flow function that kills a specific data-flow fact is often needed many times.
 An analysis writer, you can find several useful pre-defined [flow functions](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/DataFlow/IfdsIde/FlowFunctions.h) and [edge functions](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/DataFlow/IfdsIde/EdgeFunctionUtils.h) that can be directly used.
-A very useful example of such a recurring flow function is the `identity` flow function.
-Some of the flow functions are also defined as a singleton in order to keep the amount of overhead as small as possible.
+A very useful example of such a recurring flow function are the `identity`, `generate` and `kill` flow functions.
+Some of the flow functions are also defined as a singleton in order to keep their overhead as small as possible.
 This is always possible if the flow function has no state.
 We also provide some LLVM specific flow functions that you can find [here](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/DataFlow/IfdsIde/LLVMFlowFunctions.h).
 
@@ -129,7 +129,8 @@ auto getNormalFlowFunction(...) -> FlowFunctionPtrType {
 
 ##### The `<algorithm>` Header
 
-When overriding the classes in order to describe the problems within the monotone framework, oftentimes set operations like set union, set intersect or set difference are required. Writing these functions yourself is tedious.
+When overriding implementing an interface in order to describe a problem within the monotone framework, you oftentimes require set operations like set union, set intersect or set difference.
+Writing these functions yourself is tedious.
 Therefore it makes much sense to use the existing set operation functions which are defined in the `<algorithm>` header file such as:
 ```C++
     ...
