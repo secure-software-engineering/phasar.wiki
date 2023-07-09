@@ -1,6 +1,7 @@
-In order to solve a data-flow analysis using IDE you have to create an instance of the `IDETabulationProblem` interface. For that you create a new class that inherits from `IDETabulationProblem` and implements all its virtual functions, similar to IFDS.
+In order to solve a data-flow analysis using IDE you have to create an instance of the `IDETabulationProblem` interface.
+For that you create a new class that inherits from `IDETabulationProblem` and implements all its pure-virtual functions, similar to IFDS.
 In fact the `IFDSTabulationProblem` inherits from `IDETabulationProblem` and defaults all the IDE-related parts.
-So, in this guide, we will focus on the additional API functions that were not necessary for IFDS.
+So, in this guide, we will focus on the additional API functions that were not necessary to implement for IFDS.
 If you haven't read [Writing an IFDS Analysis](https://github.com/secure-software-engineering/phasar/wiki/Writing-an-IFDS-analysis) yet, we recommend to complete it before starting with this page.
 
 In theory, IDE is a generalization of IFDS and adds more features to it, such as edge functions that are annotated to all computed data-flow edges.
@@ -8,7 +9,7 @@ These edge functions are used to solve an additional value-computation problem w
 
 ### Analysis Domain
 
-As, in contrast to IFDS, an IDE analysis solves an additional value-computation problem, in the analysis domain we have to specify the type `l_t` of edge-values to compute:
+As an IDE analysis -- in contrast to IFDS -- solves an additional value-computation problem, in the analysis domain we have to specify the type `l_t` of edge-values to compute:
 
 ```C++
 struct MyAnalysisDomain : psr::LLVMAnalysisDomainDefault {
@@ -26,7 +27,7 @@ class MyIDEAnalysis : public psr::IDETabulationProblem<MyAnalysisDomain> {
 Similar to IFDS flow functions, the `IDETabulationProblem` requires implementing factories to create edge functions.
 Each edge function is attached to a data-flow edge `(n_t, d_t) -> (n_t, d_t)`.
 As each edge-function factory receives such a data-flow edge as parameters, the usual task to perform within such a EF factory is to identify the edge and select the right edge-function to attach.
-You can find some pre-defined edge functions that in `EdgeFunctionUtils.h`.
+You can find some pre-defined edge functions in `EdgeFunctionUtils.h`.
 
 In the following, we will consider a simplified version of the `IDELinearConstantAnalysis` as example.
 The linear constant analysis computes integer values for variables that always have a constant value based on linear arithmetic operations (were always at most one operand has a non-literal value).
@@ -40,7 +41,7 @@ There are the following edge-function factories:
     ```C++
     ...
     if (llvm::isa<llvm::BinaryOperator>(Curr) // The source-instruction of the data-flow edge is a binary operation
-        && SuccNode == Curr                   // We have generated the SSA value produced by this instruction has data-flow fact
+        && SuccNode == Curr                   // We have generated the SSA value produced by this instruction as data-flow fact
         && CurrNode != SuccNode               // We have generated the new fact from an operand
         ) {
       unsigned Op = Curr->getOpcode();
@@ -52,13 +53,14 @@ There are the following edge-function factories:
         return AllBottom<l_t>{};
       }
   
-      return lca::BinOp(Op, Lop, Rop, CurrNode); // Attach the arithmetic transformer to this edge
+      // Attach the arithmetic transformer to this edge
+      return lca::BinOp{Op, llvm::dyn_cast<llvm::ConstantInt>(Lop), llvm::dyn_cast<llvm::ConstantInt>(rop)}; 
     }
     ...
     ```
 * `getCallToRetEdgeFunction`:
   * Returns edge functions for data-flow edges created by call-to-return flow-functions.
-  * Usually `EdgeIdentity`´
+  * Usually `EdgeIdentity`
 * `getCallEdgeFunction`:
   * Returns edge functions for data-flow edges created by call-flow-functions.
   * Usually `EdgeIdentity`, however, for facts that are generated from zero in the Call-FF we may need to attach something else.
@@ -98,7 +100,7 @@ There are the following edge-function factories:
 
 ### Misc Functions
 
-Similar to IFDS, for IDE we also have to implement some more miscellateous functions (in addition to the ones for IFDS):
+Similar to IFDS, for IDE we also have to implement some more miscellaneous functions (in addition to the ones for IFDS):
 
 * `printEdgeFact`: Customizes, how an edge-value(`l_t`) should be printed
 * `allTopFunction`: An edge function that always returns the top-value of the value-domain. Usually `AllTop<l_t>`.
@@ -114,9 +116,9 @@ Via `JoinLatticeTraits` you essentially implement the same functions, just tied 
 
 ### Edge Functions
 An edge function models a value transformation that is attached to a data-flow edge.
-The value transformation modeled as a function with the signature `l_t -> l_t`.
+The value transformation is represented as a function with the signature `l_t -> l_t`.
 However, an edge function additionally models a lattice and a bounded idempotent semiring (For a formal explanation, refer to Definition 5 within [Synchronized Pushdown Systems for Pointer and Data-Flow Analysis](https://johspaeth.github.io/publications/Dissertation.pdf).
-That is, we have to provide a few more functions to each edge function.
+That is, we have to provide a few more member-functions to each edge function.
 
 In the edge-function factories above, we have already seen the `lca::BinOp` edge function in action.
 Now, let's take a look at how it is implemented:
@@ -126,7 +128,7 @@ struct BinOp {
   using l_t = LatticeDomain<int64_t>;      // The type of the edge-values
 
   unsigned OpCode;                         // The kind of arithmetic operation we want to perform
-  llvm::ConstantInt LeftConst, RightConst; // Necessary data that we want to work on (see "Edge-Function Factories" above for reference)
+  llvm::ConstantInt *LeftConst, *RightConst; // Necessary data that we want to work on (see "Edge-Function Factories" above for reference)
 
   l_t computeTarget(l_t Source) const {...}
 
@@ -136,7 +138,7 @@ struct BinOp {
   bool isConstant() const noexcept{...}
 
   bool operator==(const BinOp &BOP) const noexcept {
-    return BOP.Op == Op && BOP.LeftConst== LeftConst && BOP.RightConst== RightConst;
+    return BOP.Op == Op && BOP.LeftConst == LeftConst && BOP.RightConst == RightConst;
   }
 
   friend llvm::raw_ostream &operator<<(llvm::raw_ostream &OS,
@@ -162,10 +164,12 @@ In PhASAR an edge function consists of the following member functions:
 
       // Now, perform the linear arithmetic.
       // First, we have to check, which of the both operands is the literal
-      if (RightConst) { // The Right operand is the literal
+      if (RightConst) { 
+        // The right operand is the literal, so we plug in the incoming value as left operand
         return executeBinOperation(Op, Source, RightConst->getSExtValue());
       }
-      if (LeftConst) { // The Left operand is the literal
+      if (LeftConst) { 
+        // The left operand is the literal, so we plug in the incoming value as right operand
         return executeBinOperation(Op, LeftConst->getSExtValue(), Source);
       }
 
@@ -174,8 +178,8 @@ In PhASAR an edge function consists of the following member functions:
     }
     ```
 * `compose`: 
-  * Function composition. Aothough PhASAR provides a pre-defined `EdgeFunctionComposer` it is recommend to immediately reduce edge-function composition to ensure `computeTarget` can be executed in constant time.
-  * To ensure semantical correctness, please make sure that `compose` really has the semantics of fuinction composition, that is: Given two edge functions `f` and `g`, for each edge-value `x: l_t` it must hold: `compose(f, g).computeTarget(x) == g.computeTarget(f.computeTarget(x))`.
+  * Function composition. Although PhASAR provides a pre-defined `EdgeFunctionComposer`, it is recommend to immediately reduce edge-function composition to ensure `computeTarget` can be executed in constant time.
+  * To ensure semantical correctness, please make sure that `compose` really has the semantics of function composition, that is: Given two edge functions `f` and `g`, for each edge-value `x: l_t` it must hold: `compose(f, g).computeTarget(x) == g.computeTarget(f.computeTarget(x))`.
   * Neutral element: `EdgeIdentity`
   * Annihilator: `ConstantEdgeFunction`
   * Example `lca::BinOp`:
@@ -196,7 +200,7 @@ In PhASAR an edge function consists of the following member functions:
     ```
 * `join`: 
   * Lattice join. Merge two edge functions together, going up the lattice (towards `AllBottom<l_t>`).
-  * To ensure semantical correnctness, please make sure that going up the lattice on the edge-function domain also means going-up the value-lattice on the computed edge-values, that is: Given two edge functions `f` and `g`, for each edge-value `x: l_t` it must hold (with `joinl` =  `JoinLatticeTraits<l_t>::join`): `joinl(join(f, g).computeTarget(x)), joinl(f.computeTarget(x), g.computeTarget(x))) == join(f, g).computeTarget(x)`
+  * To ensure semantical correctness, please make sure that going up the lattice on the edge-function domain also means going-up the value-lattice on the computed edge-values, that is: Given two edge functions `f` and `g`, for each edge-value `x: l_t` it must hold (with `joinl` =  `JoinLatticeTraits<l_t>::join`): `joinl(join(f, g).computeTarget(x)), joinl(f.computeTarget(x), g.computeTarget(x))) == join(f, g).computeTarget(x)`
   * Neutral element: `AllTop`
   * Annihilator: `AllBottom`
   * Example `lca::BinOp`:
@@ -215,7 +219,7 @@ In PhASAR an edge function consists of the following member functions:
     }
     ```
 * `isConstant` [optional]:
-  * Hint to the solver that this edge function alawys computes the same value, no matter the input
+  * Hint to the solver that this edge function always computes the same value, no matter the input
   * Defaults to unconditionally returning `false`
   * Example `lca::BinOp`:
   ```C++
@@ -238,6 +242,6 @@ For Memory Management of flow functions please refer to ["Writing an IFDS Analys
 
 Our edge-function factories use the custom type `EdgeFunction` as a return type.
 This type provides a very efficient and low overhead type-erasing mechanism for edge functions.
-All the builtin edge-function implementations as well as you own edge-function classes are implicitly convertible to `EdgeFunction<L>` as long as they provide implementations for all required API functions (see [Edge Functions](#Edge-Functions)).
+All the builtin edge-function implementations as well as you own edge-function classes are implicitly convertible to `EdgeFunction<l_t>` as long as they provide implementations for all required API functions (see [Edge Functions](#Edge-Functions)).
 The `EdgeFunction` class then takes care about lifetime and ownership of the respective edge function.
-If your edge function types are large (> `sizeof(void*)`) you may want to check out the `EdgeFunctionSingletonCache` for caching (otherwise we use small-object-optimization).
+If your edge function types are large (> `sizeof(void *)`) you may want to check out the `EdgeFunctionSingletonCache` for caching; otherwise we use small-object-optimization.
