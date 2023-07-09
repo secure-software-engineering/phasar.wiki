@@ -1,12 +1,12 @@
 In order to solve a data-flow analysis using IFDS you have to create an instance of the `IFDSTabulationProblem` interface.
-For that you create a new class that inherits from `IFDSTabulationProblem`and implements all its virtual functions.
+For that you create a new class that inherits from `IFDSTabulationProblem`and implements all its pure-virtual functions.
 A guide on how to implement these functions you can find below.
 
 ### Analysis Domain
 
-First, though we have to supply a `AnalysisDomain` as type parameter to the `IFDSTabulationProblem` template.
-The `AnalysisDomain` is struct that aggregates a number of type aliases that are used by the interface including the instruction-type `n_t` and the data-flow fact type `d_t`.
-In most cases, it is a good idea to use the pre-defined `LLVMIFDSAnalysisDomainDefault` that defines the type-aliases based on the most common use on LLVM IR (`n_t = const llvm::Instruction *` and `d_t = const llvm::Value *`.
+First, though, we have to supply an `AnalysisDomain` as type parameter to the `IFDSTabulationProblem` template.
+The `AnalysisDomain` is a struct that aggregates a number of type aliases that are used by the interface, including the instruction-type `n_t` and the data-flow fact type `d_t`.
+In most cases, it is a good idea to use the pre-defined `LLVMIFDSAnalysisDomainDefault` that defines the type-aliases based on the most common uses on LLVM IR (`n_t = const llvm::Instruction *` and `d_t = const llvm::Value *`.
 If you need to customize some of these types, just create a new struct inheriting from `LLVMIFDSAnalysisDomainDefault` that shadows the customized types.
 So, for example to customize `d_t`: 
 ```C++
@@ -23,17 +23,17 @@ class MyIFDSAnalysis : public psr::IFDSTabulationProblem<MyAnalysisDomain> {
 
 In IFDS, data-flow facts are propagated through the program in a point-wise manner.
 That is, the `IFDSSolver` repeatedly invokes the flow-functions per instruction for each incoming data-flow fact in isolation.
-Thus, a `FlowFunction` in PhASAR has the signature `d_t -> set<d_t>` computing the data-flow facts that should hold *after* the current statement if the analysis has already inferred that the incoming "source" data-flow fact holds *before* the current statement.
+Thus, a `FlowFunction` in PhASAR has the signature `d_t -> set<d_t>`, computing the data-flow facts that should hold *after* the current statement if the analysis has already inferred that the incoming "source" data-flow fact holds *before* the current statement.
 Unconditionally generating data-flow facts is done by artificially generating them from the special zero fact.
 
-For the `IFDSSolver` to know, what flow function should be invoked for all incoming data-flow facts at an instruction, we have to override the so-called *flow-function factories* of the `IFDSTabulationProblem`.
+For the `IFDSSolver` to know, what flow function should be invoked at a certain instruction, we have to override the so-called *flow-function factories* of the `IFDSTabulationProblem`.
 For each reached instruction exactly one flow-function factory is called exactly once (except for the summary flow-function factory -- see below).
 The resulting flow function is cached within the solver.
 
 There are the following flow-function factories:
 
 * `getNormalFlowFunction`: 
-  * Intra-procedural data flow. Gets invoked for each instruction that is neigher a function-call nor a return/resume.
+  * Intra-procedural data flow. Gets invoked for each instruction that is neither a function-call nor a return/resume.
   * Use the flow-function templates from `FlowFunctions.h` to simplify the process. If none of the pre-defined helper functions fits your needs, you may want to use `lambdaFlow` and provide a C++-lambda expression as flow function.
 * `getCallToRetFlowFunction`: 
   * Intra-procedural data flow at function calls. Gets invoked for each function call instruction and models all data flows that are not affected by the call.
@@ -42,12 +42,12 @@ There are the following flow-function factories:
   * Inter-procedural data flow at function calls. Gets invoked for each callsite-callee pair and is responsible for mapping arguments at the callsite to the corresponding parameters within the callee. Additionally, globals are mapped to the callee context.
   * Consider using the helper function `mapFactsToCallee`
 * `getRetFlowFunction`: 
-  * Inter-procedural data flow at function returns. Gets invoked for each `ret` and `resume` instruction and is responsible to mapping the return-value to the callsite and optionally mapping back parameters to their corresponding arguments at the callsite.
+  * Inter-procedural data flow at function returns. Gets invoked for each `ret` and `resume` instruction and is responsible for mapping the return-value to the callsite and optionally mapping back parameters to their corresponding arguments at the callsite.
   * Consider using the helper function `mapFactsToCaller`
 * `getSummaryFlowFunction` [optional]: 
-  * For special functions where you want to customize their effect on the analysis. Prevents the function's content being analyzed by the IFDS analysis.
+  * For special functions where you want to customize their effects on the analysis. Prevents the function's body being analyzed by the IFDS analysis.
   * If this function returns non-nullptr, the `getCallFlowFunction` function will *not* be called.
-  * Useful for modeling the effects of intrinsics or standard library functions
+  * Useful for modeling the effects of compiler-intrinsics or standard-library functions
   * Defaults to unconditionally returning `nullptr`
 
 
