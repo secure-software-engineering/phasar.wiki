@@ -102,8 +102,8 @@ There are the following edge-function factories:
 
 Similar to IFDS, for IDE we also have to implement some more miscellaneous functions (in addition to the ones for IFDS):
 
-* `printEdgeFact`: Customizes, how an edge-value(`l_t`) should be printed
-* `allTopFunction`: An edge function that always returns the top-value of the value-domain. Usually `AllTop<l_t>`.
+* `psr::LToString(l_t)` [optional]: Customizes, how an edge-value(`l_t`) should be printed. Defaults to `.str()`, `to_string(...)` or `operator<<` in decreasing priority.
+* `allTopFunction` [optional]: An edge function that always returns the top-value of the value-domain. Defaults to `AllTop<l_t>{}` in case `l_t` implements the `JoinLatticeTraits`.
 
 For the edge-values you have to either implement the `JoinLatticeTraits` (recommended) or implement three more functions on the analysis problem:
 
