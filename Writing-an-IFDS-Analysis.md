@@ -56,12 +56,14 @@ There are the following flow-function factories:
 In addition to the flow-function factories, you have to implement a number of miscellaneous functions:
 
 * `ctor`: For being able to create an instance of your IFDS analysis class, you (obviously) have to provide a constructor. As the base-class `IFDSTabulationProblem` does not provide a default-constructor, we have to explicitly initialize the base as well. In fact you have to provide the following arguments to the base:
-  * `IRDB`: An instance of `LLVMPRojectIRDB` that owns the LLVM IR to analyze
+  * `IRDB`: An instance of `LLVMProjectIRDB` that owns the LLVM IR to analyze
   * `EntryPoints`: A vector of (mangled) function names that identify the functions within the `IRDB` where the analysis should start
-  * `ZeroValue`: A dummy data-flow fact that is assumed to hold at each instruction unconditionally. Usually `LLVMZeroValue::getInstance()`
-* `printNode`: Customizes, how an instruction (`n_t`) should be printed, usually making use of `llvmIRToString`.
-* `printDataFlowFact`: Customizes, how a data-flow fact (`d_t`) should be printed, usually making use of `llvmIRToString` or `llvmIRToShortString`.
-* `isZeroValue`: Checks whether the given data-flow fact is the special zero value. Usually returning `LLVMZeroValue::isLLVMZeroValue(...)`.
+  * `ZeroValue` [optional]: A dummy data-flow fact that is assumed to hold at each instruction unconditionally. Usually `LLVMZeroValue::getInstance()`.
+    <br> **Important**: If not provided as ctor argument, you have to explicitly initialize the inherited `ZeroValue` data-member to a non-nullopt value in your ctor.
+* `psr::NToString(n_t)` [optional]: Customizes, how an instruction (`n_t`) should be printed, for LLVM values making use of `llvmIRToString`. For custom types defaults to `.str()`, `to_string(...)` or `operator<<` in decreasing priority. 
+* `psr::DToString(d_t)` [optional]: Customizes, how a data-flow fact (`d_t`) should be printed, for LLVM values making use of `llvmIRToString` or `llvmIRToShortString`. For custom types defaults to `.str()`, `to_string(...)` or `operator<<` in decreasing priority. 
+* `psr::FToString(d_t)` [optional]: Customizes, how a function (`d_t`) should be printed, for LLVM functions only printing the name. For custom types defaults to `.str()`, `to_string(...)` or `operator<<` in decreasing priority.
+* `isZeroValue` [optional]: Checks whether the given data-flow fact is the special zero value. Defaults to `==` comparison with `getZeroValue()`.
 * `initialSeeds`: Creates a map from instruction (`n_t`) to data-flow fact (`d_t`) that defines, what facts should hold unconditionally at the points where the analysis should start. Should be based on the `EntryPoints` ctor parameter. You may want to use the utilities `addSeedsForStartingPoints` or `forallStartingPoints` for this.
 * `emitTextReport` [optional]: Customizes, how the analysis results should be printed to the terminal.
 
