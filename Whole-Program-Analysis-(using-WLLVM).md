@@ -10,14 +10,14 @@ WLLVM takes care that all bitcode parts of the individual object files are corre
 
 WLLVM is a pip package. You can just install it by either of these commands: 
 
-```
-$ pip install wllvm
-$ sudo pip install wllvm
+```bash
+pip install wllvm
+sudo pip install wllvm
 ```
 
 Then set ``LLVM_COMPILER`` environment variable to ``clang`` by the following command: 
 
-```
+```bash
 export LLVM_COMPILER=clang
 ```
 
@@ -26,24 +26,24 @@ Two following examples show how WLLVM can be used to produce bitcode file for C+
 First, download two example projects from [PhASAR website](https://phasar.org/download/). Then, do the following. 
 
 In the `Makefile` of simple_makefile_project, change: 
-```
-$ CXX = clang++
+```Makefile
+CXX = clang++
 ```
 into 
 
-```
-$ CXX = wllvm++
+```Makefile
+CXX = wllvm++
 ```
 
 In `CMakeLists.txt` file of simple_cmake_project, change: 
 ```cmake
-$ set(CMAKE_C_COMPILER clang)
-$ set(CMAKE_CXX_COMPILER clang++)
+set(CMAKE_C_COMPILER clang)
+set(CMAKE_CXX_COMPILER clang++)
 ```
 into 
-```
-$ set(CMAKE_C_COMPILER wllvm)
-$ set(CMAKE_CXX_COMPILER wllvm++)
+```cmake
+set(CMAKE_C_COMPILER wllvm)
+set(CMAKE_CXX_COMPILER wllvm++)
 ```
 or set these variables when configuring the project with the `cmake` command.
 
