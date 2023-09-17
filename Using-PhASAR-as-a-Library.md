@@ -1,8 +1,8 @@
-To get started using PhASAR as a library build and install PhASAR as described in the section ["Building PhASAR"](./Building-PhASAR).
+Getting started using PhASAR as a library, first build and install PhASAR as described in the section ["Building PhASAR"](./Building-PhASAR).
 
-To use PhASAR as a library add
+To use PhASAR as a library, add
 
-```
+```cmake
 find_package(phasar COMPONENTS componentname REQUIRED)
 include_directories(${PHASAR_INCLUDE_DIR})
 link_directories(${PHASAR_LIBRARY_DIR})
