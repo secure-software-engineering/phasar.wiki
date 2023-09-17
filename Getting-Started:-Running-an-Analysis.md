@@ -20,7 +20,7 @@ Currently the following built-in analyses are available in PhASAR:
 
 | DataFlowAnalysisType | CLI Parameter | Description |
 |----------------------|---------------|-------------|
-| `DataFlowAnalysisType::IFDSConstAnalysis` | ifds-const |
+| `DataFlowAnalysisType::IFDSConstAnalysis` | ifds-const |Determine, which variables are mutated and therefore cannot be considered 'constant'|
 | `DataFlowAnalysisType::IFDSUninitializedVariables` | ifds-uninit| Find usages of uninitialized variables. |
 | `DataFlowAnalysisType::IFDSTaintAnalysis` | ifds-taint | Simple, alias-aware taint-analysis. Use with --analysis-config |
 | `DataFlowAnalysisType::IDEExtendedTaintAnalysis` | ide-xtaint | More advanced alias-aware taint analysis that provides limited field-sensitivity. Use with --analysis-config |
@@ -28,7 +28,7 @@ Currently the following built-in analyses are available in PhASAR:
 | `DataFlowAnalysisType::IDECSTDIOTypeStateAnalysis` | ide-stdio-ts | Find invalid usages of the libc file-io |
 | `DataFlowAnalysisType::IDEOpenSSLTypeStateAnalysis` | ide-openssl-ts | Find invalid usages of a subset of the OpenSSL EVP library |
 | `DataFlowAnalysisType::IFDSSolverTest` | ifds-solvertest | Empty analysis. Just to see that the IFDS solver works |
-| `DataFlowAnalysisType::IFDSFieldSensTaintAnalysis` | ifds-fstaint | Specialized taint analysis for tracing environment variables. |
+| `DataFlowAnalysisType::IFDSFieldSensTaintAnalysis` | ifds-fstaint | Specialized taint analysis for tracing environment variables (deprecated) |
 | `DataFlowAnalysisType::IDELinearConstantAnalysis` | ide-lca | Simple linear constant propagation |
 | `DataFlowAnalysisType::IDESolverTest` | ide-solvertest | Empty analysis. Just to see that the IDE solver works |
 | `DataFlowAnalysisType::IDEInstInteractionAnalysis` | ide-iia | Which instruction has influence on which other instructions? |
