@@ -84,7 +84,7 @@ We prefer using type aliases over complex or repeated type-expressions.
 
 We prefer keeping the dependencies of our header files low to reduce the number of re-compiled compilation units if a single header changes.
 This also leads to functions being only forward-declared in headers and implemented in the corresponding source files.
-However, to sometimes it might be appropriate to inline small functions into the header.
+However, sometimes it might be appropriate to inline small functions into the header.
 
 We permit this for one- or two-liners where the implementation does not require additional `#include`s or benchmarks show significant performance gains by inlining a function into the header.
 However, we refrain from inlining functions if their content is subject to frequent changes.
@@ -94,6 +94,8 @@ However, we refrain from inlining functions if their content is subject to frequ
 We aim to avoid global variables as they are especially bug-prone. 
 We allow `constexpr` globals.
 If you need to use a mutable global variable, consider using a getter-function with a `static` local variable instead. They do not suffer from undefined initialization-order.
+
+As an exception, we permit `static` globals within the source-file of command-line tools that make use of LLVM's command-line options parser.
 
 ### File Header
 
@@ -120,11 +122,13 @@ This file header might be changed in the future.
 As the time of this writing, PhASAR prefers include guards over `#pragma once` as the latter is a non-standard extension.
 This rule may change in the future.
 
-The include-guard macro contains the full path to the header file starting from PhASAR's `include/` folder. The macro is written in UPPER_CASE with directory separators (/) replaced by underscores (_). It ends with the `_H` suffix.
+The include-guard macro contains the full path to the header file starting from PhASAR's `include/` folder.
+The macro is written in UPPER_CASE with directory separators (/) replaced by underscores (_).
+It ends with the `_H` suffix.
 
 ### Enums
 
-We prefer type-safe `enum class` over C-style `enum`s. For enums with more than two variants, we prefer the macro-based generator pattern to not only generate the `enum class` itself, but the `to_string` function as well.
+We prefer the type-safe `enum class` over C-style `enum`s. For enums with more than two variants, we prefer the macro-based generator pattern to not only generate the `enum class` itself, but the `to_string` function as well.
 As an example, see [DataFlowAnalysisType.h](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/Utils/DataFlowAnalysisType.h).
 
 If you want to use enums as bit-flags, use the [EnumFlags](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/Utils/EnumFlags.h) header.
@@ -136,6 +140,11 @@ We *avoid* introducing new library dependencies as they add non-negligible overh
 ### Standard Library
 
 Many utilities that PhASAR uses are present in both the STL and LLVM. We don't have a preference which of these to prefer. This heavily depends on the situation. We aim to use the best fitting data-structure for the respective tasks and oftentimes this leads us to prefer LLVM's data-structures over the ones from the STL.  However, this stays an individual case decision.
+
+We prefer LLVM over the STL for the following:
+- `llvm::raw_ostream` over `std::ostream` -- we also follow LLVM's rule to [ban `<iostream>`](https://llvm.org/docs/CodingStandards.html#include-iostream-is-forbidden)
+- more to be added...
+
 
 ### Exceptions and Noexcept
 
