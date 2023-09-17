@@ -12,7 +12,8 @@ In the transition from 14 to 15, LLVM removes the default support for typed poin
 
 As a consequence, PhASAR analyses can no longer assume that we can invoke `getElementType()` on a `llvm::PointerType` and `getPointerElementType()` from `llvm::Type`. 
 Some analyses such as the IfdsFieldSensTaintAnalysis and a number of utilities (e.g. the DataFlowUtils) *require* pointer element types. 
-These require larger transition within PhASAR which probably will result in breaking changes.
+These require larger transition within PhASAR which probably will result in breaking changes that you can follow [here](https://github.com/secure-software-engineering/phasar/pull/533).
+
 
 As that wasn't bad enough, LLVM additionally removes the CFL-based alias analysis implementations that PhASAR heavily relies on.
 We are already working on own standalone alias analyses within PhASAR in order to replace the `CFLAndersAA` and `CFLSteensAA` from LLVM.
