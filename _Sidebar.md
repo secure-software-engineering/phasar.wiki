@@ -2,7 +2,6 @@
 - Reference Material
   - [LLVM Basics](./LLVM-Basics)
   - [Useful Literature](./Useful-Literature)
-  - [PhASAR Homepage](./Phasar.org)
   - [PhASAR’s Releases](./PhASAR's-Releases)
 - Getting Started:
   - [Tutorials and Showcase Applications](./Tutorials-and-Showcase-Applications)
