@@ -2,29 +2,25 @@
 
 ### What is PhASAR?
 
-PhASAR is a LLVM-based static analysis framework written in C++. It allows users
-to specify arbitrary data-flow problems which are then solved in a 
-fully-automated manner on the specified LLVM IR target code. Computing points-to
-information, call-graph(s), etc. is done by the framework, thus you can focus on
-what matters.
+PhASAR is a LLVM-based static analysis framework written in C++. 
+It allows users to specify arbitrary data-flow problems which are then solved in a fully-automated manner on the specified LLVM IR target code.
+Computing points-to information, call-graph(s), etc. is done by the framework, thus you can focus on what matters.
 
 ### How do I get started with PhASAR?
 
-Moreover than the documentation on PhASAR wiki page, you probably would like to read 
-this [README](https://github.com/secure-software-engineering/phasar/blob/master/README.md) and then have a look on the material provided on https://phasar.org/
-as well. Please also have a look on PhASAR's project directory and notice the project directory
-`examples/` as well as the custom tool `tools/example-tool/myphasartool.cpp`.
+In addition to the documentation on PhASAR's wiki page, you probably would like to read our [README](https://github.com/secure-software-engineering/phasar/blob/development/README.md).
+Please also have a look on PhASAR's project directory and notice the directory `examples/` as well as the custom tool `tools/example-tool/myphasartool.cpp`.
 
 ### How can I get help? Wiki and Slack
 
-If you already read the documentation on PhASAR's wiki page(s) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, there is a **slack channel** [phasar.slack.com](https://phasar.slack.com/) where you can get help from other PhASARists. Please send a brief email to info@phasar.org and we will add you to the PhASAR slack channel.
+If you have already read the documentation on PhASAR's wiki page(s) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, there is a **slack channel** [phasar.slack.com](https://phasar.slack.com/) where you can get help from other PhASARists.
+Please send a brief email to info@phasar.org and we will add you to the PhASAR slack channel.
 
 ### Purpose of this tool
 
 PhASAR provides a static analysis framework that has been implemented on top of LLVM.
-PhASAR has been developed with the goal to make static analysis easier, more accessible.
-Furthermore, it tries to establish a novel platform to evaluate new concepts and ideas
-in the area of program analysis.
+It is under active development with the goal to make static analysis easier and more accessible.
+Furthermore, it tries to establish a novel platform to evaluate new concepts and ideas in the area of program analysis.
 
 ### How to cite PhASAR?
 
