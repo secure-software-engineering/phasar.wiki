@@ -31,7 +31,7 @@ The PhASAR repository consists of different kinds of branches.
 
 * `master`: Here we push our releases. Code inside the master-branch is required to be complete and stable.
 * `development`: Tracks our latest improvements on PhASAR. This branch may not directly be pushed to. Instead we rely on peer-reviewed pull-requests. Code inside development is expected to be stable, but does not have to be complete.
-* feature branches: Our feature branches have a descriptive name in CamelCase prefixed by `f-`. Here, our main development happens. There are no requirements on the code-quality inside of feature branches. Feature branches are branched from `development` and eventually merged back to `development`. After merging a feature branch back to development, it gets deleted.
+* feature branches: Our feature branches have a descriptive name in CamelCase prefixed by `f-`. Here, our main development happens. There are no requirements on the code-quality inside of feature branches. Feature branches are branched from `development` and eventually merged back to `development`. After merging a feature branch back to development, it gets deleted. We use `squash` as merge strategy.
 
 We do not use force-push!
 
