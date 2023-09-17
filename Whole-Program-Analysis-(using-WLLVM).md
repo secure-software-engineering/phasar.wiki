@@ -47,11 +47,15 @@ $ set(CMAKE_CXX_COMPILER wllvm++)
 ```
 or set these variables when configuring the project with the `cmake` command.
 
-After compiling each project, run the `extract-bc` command on each `.exe` file:
+After compiling each project, run the `extract-bc` command on each executable binary:
 
 `extract-bc main` for simple_makefile_project and `extract-bc myprogram` for simple_cmakefile_project.
 
-Above commands produce LLVM bitcode files of the whole project. To create human readable `.ll` file of the produced `.bc` file, run the `llvm-dis main.bc` and `llvm-dis mypogram.bc` for simple_makefile_project and simple_cmakefile_project respectively. 
+Above commands produce LLVM bitcode files of the whole project.
+To create human readable `.ll` file of the produced `.bc` file, run the `llvm-dis main.bc` and `llvm-dis mypogram.bc` for simple_makefile_project and simple_cmakefile_project respectively.
+This step is optional as PhASAR can deal with both LLVM IR and LLVM Bitcode; however, using the bitcode directly may improve loading times.
 
-You can read more about WLLM on [WLLVM git](https://github.com/travitch/whole-program-llvm) and [WLLVM Project description](https://pypi.org/project/wllvm/). 
+You can read more about WLLM on [WLLVM git](https://github.com/travitch/whole-program-llvm) and [WLLVM Project description](https://pypi.org/project/wllvm/).
+
+If you feel that WLLVM is too slow for your use-cases, you may consider using [GLLVM](https://github.com/SRI-CSL/gllvm) instead.
 
