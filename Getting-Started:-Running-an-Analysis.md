@@ -66,8 +66,8 @@ You can find some concrete examples of the whole process of running some analysi
 
 ### A Word on Debug Info
 
-PhASAR typically analyzes LLVM IR, mo matter whether it contains debug-info metadata, or not.
+PhASAR typically analyzes any LLVM IR, no matter whether it contains debug-info metadata, or not.
 Some analyses, however, make use of debug info in order to improve their results representation.
-So, for example the linear constant analysis (`ide-lca`) is able to associate constant values to concrete variables present in the source code if debug info is available.
+So, for example the linear constant analysis (`ide-lca`) is able to associate constant values to concrete variables present in the source code only if debug info is available.
 
 Hence, to improve your experience with PhASAR's analysis results, it may be useful to analyze LLVM IR with embedded debug info.
