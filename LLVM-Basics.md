@@ -46,7 +46,3 @@ Some more useful resources on LLVM can be found in the following:
 [http://llvm.org/docs/ProgrammersManual.html](http://llvm.org/docs/ProgrammersManual.html)
 
 [http://llvm.org/docs/Lexicon.html](http://llvm.org/docs/Lexicon.html)
-
-[https://phasar.org/download/](https://phasar.org/download/)
-
-
