@@ -126,50 +126,94 @@ attributes #1 = { mustprogress noinline norecurse nounwind optnone uwtable "fram
 
 Running the `ifds-solvertest` analysis on the above IR produces the following IFDS/IDE results (which are quite different from the intra/inter monotone framework results that are completely self-explaining. For that reason, we omit their explanation here.):
 
-```C++
-### DUMP LLVMIFDSSolver results
---- IFDS START RESULT RECORD ---
-N: store i32 %0, i32* %2, align 4, !phasar.instruction.id !3, ID: 1 in function: _Z8functioni
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: %2 = alloca i32, align 4, !phasar.instruction.id !2, ID: 0 in function: _Z8functioni
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: %3 = load i32, i32* %2, align 4, !phasar.instruction.id !4, ID: 2 in function: _Z8functioni
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: ret i32 %4, !phasar.instruction.id !6, ID: 4 in function: _Z8functioni
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: %3 = alloca i32, align 4, !phasar.instruction.id !4, ID: 7 in function: main
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: store i32 0, i32* %1, align 4, !phasar.instruction.id !5, ID: 8 in function: main
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: store i32 42, i32* %2, align 4, !phasar.instruction.id !6, ID: 9 in function: main
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: %4 = load i32, i32* %2, align 4, !phasar.instruction.id !7, ID: 10 in function: main
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: %5 = call i32 @_Z8functioni(i32 %4), !phasar.instruction.id !8, ID: 11 in function: main
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: store i32 %5, i32* %3, align 4, !phasar.instruction.id !9, ID: 12 in function: main
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: ret i32 0, !phasar.instruction.id !10, ID: 13 in function: main
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: %4 = add nsw i32 %3, 1, !phasar.instruction.id !5, ID: 3 in function: _Z8functioni
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: %1 = alloca i32, align 4, !phasar.instruction.id !2, ID: 5 in function: main
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
---- IFDS START RESULT RECORD ---
-N: %2 = alloca i32, align 4, !phasar.instruction.id !3, ID: 6 in function: main
-D:	@zero_value = constant i2 0, align 4, ID: -1 	V:  BOTTOM
+
+
+```
+$ ./tools/phasar-cli/phasar-cli -m main.ll -D ifds-solvertest --emit-raw-results
+PhASAR v0323
+A LLVM-based static analysis framework
+
+No text report available!
+
+***************************************************************
+*                  Raw IDESolver results                      *
+***************************************************************
+
+
+============ Results for function '_Z8functioni' ============
+
+
+N: %2 = alloca i32, align 4, !psr.id !4 | ID: 0
+-----------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: store i32 %0, i32* %2, align 4, !psr.id !5 | ID: 1
+-----------------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: %3 = load i32, i32* %2, align 4, !psr.id !6 | ID: 2
+------------------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: %4 = add nsw i32 %3, 1, !psr.id !7 | ID: 3
+---------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: ret i32 %4, !psr.id !8 | ID: 4
+---------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+============ Results for function 'main' ============
+
+
+N: %1 = alloca i32, align 4, !psr.id !9 | ID: 5
+-----------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: %2 = alloca i32, align 4, !psr.id !10 | ID: 6
+------------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: %3 = alloca i32, align 4, !psr.id !11 | ID: 7
+------------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: store i32 0, i32* %1, align 4, !psr.id !12 | ID: 8
+-----------------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: store i32 42, i32* %2, align 4, !psr.id !13 | ID: 9
+------------------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: %4 = load i32, i32* %2, align 4, !psr.id !14 | ID: 10
+--------------------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: %5 = call noundef i32 @_Z8functioni(i32 noundef %4), !psr.id !15 | ID: 11
+----------------------------------------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: store i32 %5, i32* %3, align 4, !psr.id !16 | ID: 12
+-------------------------------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
+
+
+N: ret i32 0, !psr.id !17 | ID: 13
+----------------------------------
+        D: @zero_value = constant i2 0, align 4 | ID: -1 | V: BOTTOM
 ```
 
 In the IFDS/IDE results, for each program statement $N$ all data-flow facts $D$ holding at that program point are shown.
