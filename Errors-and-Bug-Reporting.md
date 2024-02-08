@@ -10,16 +10,6 @@ If you are familiar with program analysis and LLVM you are welcome to fix the bu
 Observations and Known Bugs
 ----------
 
-### Runtime Stack Overflows
-We experienced some segmentation faults caused by the OS's stack size limit when analyzing larger programs. The limits can be checked with
-```bash
-$ ulimit -a
-```
-If you would like to analyze larger programs adjust the stack size limit to your needs e.g. set the limit to 16 GiB:
-```bash
-$ ulimit -s 16777216
-```
-
 ### Problems When Statically Linking Against LLVM
 When statically linking PhASAR against LLVM, users may encounter a runtime error similar to the following: 
 ```
@@ -29,10 +19,25 @@ LLVM ERROR: inconsistency in registered CommandLine options
 ```
 The bug can be fixed by dynamically linking against the LLVM libraries.
 When installing PhASAR using the `bootstrap.sh` script on Unix/Linux systems, LLVM will be automatically build in a shared library configuration.
-We are currently in the process of improving PhASAR's library dependencies such that we will eventually support linking them statically, too.
 
-### Error While Installing: 
-**This issue should be obsolete with recent versions of LLVM**
+If you are linking PhASAR statically as well (the now default configuration), linking against static LLVM libraries works as well.
+
+
+### Runtime Stack Overflows
+
+UPDATE: This problem should already be fixed in the latest `development` version of PhASAR.
+
+We experienced some segmentation faults caused by the OS's stack size limit when analyzing larger programs. The limits can be checked with
+```bash
+$ ulimit -a
+```
+If you would like to analyze larger programs adjust the stack size limit to your needs e.g. set the limit to 16 GiB:
+```bash
+$ ulimit -s 16777216
+```
+
+### Error While Installing:
+UPDATE: These issues should be obsolete with any PhASAR version >=v1222.
 
 - While installing phasar, you may encounter an error as following:
 ```
