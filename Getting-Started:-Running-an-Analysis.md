@@ -2,19 +2,21 @@
 In the following we describe how PhASAR's commandline tool can be used to perform data-flow analyses.
 
 ### Choosing an existing analysis
-PhASAR's built-in analyses can be selected using the `-D` or `--analysis` command-line option. 
+PhASAR's built-in analyses can be selected using the `-D` or `--data-flow-analysis` command-line option. 
 Note: more than one analysis can be selected to be executed on the code under analysis. 
 Example:
 
-```
+```bash
 $ phasar-cli -m module.ll -D ifds-solvertest
 $ phasar-cli -m module.ll -D ifds-uninit
+# equivalent to
+$ phasar-cli -m module.ll -D ifds-solvertest -D ifds-uninit
 ```
 
 If no analysis is selected only the call-graph and other supported data structures are created. 
-If a call using `-D None` fails, there is definitely an error within the code or project under 
-analysis or within the PhASAR framework (which is obviously worse). In either way please report the errors
-with the target code that triggers those errors.
+If a call fails with no `-D` option provided, there is definitely an error within the code or project under 
+analysis or within the PhASAR framework (which is obviously worse).
+In either way please report the errors with the target code that triggers those errors.
 
 Currently the following built-in analyses are available in PhASAR:
 
