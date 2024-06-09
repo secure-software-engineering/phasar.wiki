@@ -8,3 +8,5 @@ Now you can just attach your docker container to VS Code or any other IDE, which
 
 # Windows
 We are also working on Windows support. However, we are still waiting for some bugs to be fixed by Microsoft.
+
+In the mean time, you can use PhASAR on windows through the WSL2 (Windows-Subsystem for Linux).
