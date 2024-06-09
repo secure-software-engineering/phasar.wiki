@@ -5,7 +5,7 @@ This page is intended to give PhASAR's users an easier time to follow LLVM updat
 In the following, we report on the major changes that we had to make to PhASAR to keep it compatible with the most recent LLVM version. This information should provide useful insights to users that also need to update their code base. LLVM's changelog can be found here: [https://releases.llvm.org/download.html](https://releases.llvm.org/download.html)---check out the release notes for the respective version.
 
 
-## Update from LLVM-14 to LLVM-15/16
+## Update from LLVM-14 to LLVM-15+
 
 This will be the next major LLVM update and **has not been implemented yet**.
 In the transition from 14 to 15, LLVM removes the default support for typed pointer-types and from there on only supports opaque pointers (see [Opaque Pointers](https://llvm.org/docs/OpaquePointers.html)) by default. Non-opaque pointers are deprecated.
