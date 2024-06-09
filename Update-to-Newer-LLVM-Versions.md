@@ -19,6 +19,9 @@ As that wasn't bad enough, LLVM additionally removes the CFL-based alias analysi
 We are already working on own standalone alias analyses within PhASAR in order to replace the `CFLAndersAA` and `CFLSteensAA` from LLVM.
 Consequently, we can only move to LLVM 15 or higher, once we have finished implementing that alias analysis.
 
+UPDATE: We are now providing LLVM's CFL alias analyses as part of phasar as a workaround until we have an own solution.
+You can already use PhASAR with LLVM-15, but our unittests are not ported to the new IR yet.
+
 ## Update from LLVM-11 to 12 to 13 to 14
 
 There were no major changes
