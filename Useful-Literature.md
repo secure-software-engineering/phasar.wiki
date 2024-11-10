@@ -15,6 +15,8 @@ This list of literature is intended to serve as an entry point for interested us
 * [Know Your Analysis: How Instrumentation Aids Understanding Static Analysis (preprint)](http://it-schubert.com/wp-content/uploads/2019/05/slhb19-instrumenting-sa.pdf)
 * [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++ (online version)](https://ieeexplore.ieee.org/abstract/document/9610696)
 * [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++ (pdf version)](https://it-schubert.com/wp-content/uploads/2021/09/ssshb-21-globals.pdf)
+* [Scaling Interprocedural Static Data-Flow Analysis to Large C/C++ Applications: An Experience Report (online version)](https://doi.org/10.4230/LIPIcs.ECOOP.2024.36)
+* [Scaling Interprocedural Static Data-Flow Analysis to Large C/C++ Applications: An Experience Report (pdf version)](https://drops.dagstuhl.de/storage/00lipics/lipics-vol313-ecoop2024/LIPIcs.ECOOP.2024.36/LIPIcs.ECOOP.2024.36.pdf)
 
 ### IFDS/IDE
 
