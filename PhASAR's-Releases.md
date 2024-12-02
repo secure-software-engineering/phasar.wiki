@@ -10,7 +10,7 @@ So, the version v1118 was released in November 2018, but v2403 was released in M
 
 #### PhASAR released versions
 
-"**v2403**" March Release 2024. For more information, please see [v0323](https://github.com/secure-software-engineering/phasar/releases/tag/v2403).
+"**v2403**" March Release 2024. For more information, please see [v2403](https://github.com/secure-software-engineering/phasar/releases/tag/v2403).
 
 "**v0323**" March Release 2023. Probably the last one supporting LLVM 14. For more information, please see [v0323](https://github.com/secure-software-engineering/phasar/releases/tag/v0323).
 
