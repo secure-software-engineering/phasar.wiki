@@ -73,3 +73,5 @@ Some analyses, however, make use of debug info in order to improve their results
 So, for example the linear constant analysis (`ide-lca`) is able to associate constant values to concrete variables present in the source code only if debug info is available.
 
 Hence, to improve your experience with PhASAR's analysis results, it may be useful to analyze LLVM IR with embedded debug info.
+
+**EDIT**: Once PhASAR has switched fully to [opaque pointers](https://llvm.org/docs/OpaquePointers.html), debug information is *required* for a precise and scalable analysis.
