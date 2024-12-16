@@ -41,8 +41,8 @@ Some more useful resources on LLVM can be found in the following:
 
 [https://llvm.org/docs/LangRef.html](https://llvm.org/docs/LangRef.html)
 
-[http://llvm.org/docs/GettingStarted.html](http://llvm.org/docs/GettingStarted.html)
+[https://llvm.org/docs/GettingStarted.html](http://llvm.org/docs/GettingStarted.html)
 
-[http://llvm.org/docs/ProgrammersManual.html](http://llvm.org/docs/ProgrammersManual.html)
+[https://llvm.org/docs/ProgrammersManual.html](http://llvm.org/docs/ProgrammersManual.html)
 
-[http://llvm.org/docs/Lexicon.html](http://llvm.org/docs/Lexicon.html)
+[https://llvm.org/docs/Lexicon.html](http://llvm.org/docs/Lexicon.html)
