@@ -10,23 +10,15 @@ So, the version v1118 was released in November 2018, but v2403 was released in M
 
 #### PhASAR released versions
 
-"**v2403**" March Release 2024. For more information, please see [v2403](https://github.com/secure-software-engineering/phasar/releases/tag/v2403).
-
-"**v0323**" March Release 2023. Probably the last one supporting LLVM 14. For more information, please see [v0323](https://github.com/secure-software-engineering/phasar/releases/tag/v0323).
-
-"**v1222**" Christmas Release 2022. See [v1222](https://github.com/secure-software-engineering/phasar/releases/tag/v1222) for details.
-
-"**v0120**" add content of version here.
-
-"**v0619**" add content of version here.
-
-"**v0319**" contains a first implementation of a solver that uses weighted push-down systems to solve inter-procedural data-flow problems. The constructors of the LLVM-based problem descriptions have been adjusted such that a user's analysis code has easier access (in addition to the inter-procedural control-flow graph) to the type hierarchy and function-wise points-to graphs that can be retrieved through the ProjectIRDB reference.
-
-"**v1218**" contains some minor bugfixed and improvements. `isFieldLoad()` and `isFieldStore()` functionalities have been added to the control-flow infrastructure. These functions will be of use in the near future in order to implement more precise points-to analyses. Additionally, backward-control-flow capabilities have been added allowing for backward analysis (additional unit tests have to be written, still). In order to distinguish C++'s special member functions, `isSpecialMemberFunction()` has been introduced. This function allows to check if a function is a constructor, destructor, etc.
-
-"**v1118**" contains fixed vtable access and support for C-style variadic functions in the pre-defined LLVM-based flow functions `MapFactsToCallee` and `MapFactsToCaller`. Added additional LLVM-based flow functions `PropagateLoad` and `PropagateStore`. The measurement mechanism `PAMM` has been overhauled. The C++17 standard may be used from now on: The OSX Travis build is stalled until we update to a newer LLVM version. This is because LLVM-5.0.1 uses STL features that have been removed in C++17. GCC's implementation libstdc++, however, still has them, whereas Clang's libc++ removed them. On OSX try to install gcc-7 in order to get libstdc++ or try to change the standard to C++14 in CMakeLists.txt, however, we will move towards using C++17 features in the near future.
-Released on Nov 3rd 2018 .
-
-"**v1018**" Second version which contains a minor update including bug fixes, improved code quality released on Oct 9th 2018.
-
-"**v-pldi18**" PhASAR framework first version was released on 14th June 2018 and presented at the PLDI 2018 conference held in Philadelphia, Pennsylvania, United States. 
+|   Version   | Description|
+|--------------|-------------|
+| **v2403** | March Release 2024. For more information, please see [v2403](https://github.com/secure-software-engineering/phasar/releases/tag/v2403).|
+| **v0323** | March Release 2023. Probably the last one supporting LLVM 14. For more information, please see [v0323](https://github.com/secure-software-engineering/phasar/releases/tag/v0323).|
+| **v1222** | Christmas Release 2022. See [v1222](https://github.com/secure-software-engineering/phasar/releases/tag/v1222) for details.|
+| **v0120** | _add content of version here._ |
+| **v0619** | _add content of version here._ |
+| **v0319** | Contains a first implementation of a solver that uses weighted push-down systems to solve inter-procedural data-flow problems. The constructors of the LLVM-based problem descriptions have been adjusted such that a user's analysis code has easier access (in addition to the inter-procedural control-flow graph) to the type hierarchy and function-wise points-to graphs that can be retrieved through the ProjectIRDB reference.|
+| **v1218** | Contains some minor bugfixed and improvements. `isFieldLoad()` and `isFieldStore()` functionalities have been added to the control-flow infrastructure. These functions will be of use in the near future in order to implement more precise points-to analyses. Additionally, backward-control-flow capabilities have been added allowing for backward analysis (additional unit tests have to be written, still). In order to distinguish C++'s special member functions, `isSpecialMemberFunction()` has been introduced. This function allows to check if a function is a constructor, destructor, etc.|
+| **v1118** | Contains fixed vtable access and support for C-style variadic functions in the pre-defined LLVM-based flow functions `MapFactsToCallee` and `MapFactsToCaller`. Added additional LLVM-based flow functions `PropagateLoad` and `PropagateStore`. The measurement mechanism `PAMM` has been overhauled. The C++17 standard may be used from now on: The OSX Travis build is stalled until we update to a newer LLVM version. This is because LLVM-5.0.1 uses STL features that have been removed in C++17. GCC's implementation libstdc++, however, still has them, whereas Clang's libc++ removed them. On OSX try to install gcc-7 in order to get libstdc++ or try to change the standard to C++14 in CMakeLists.txt, however, we will move towards using C++17 features in the near future. Released on Nov 3rd 2018 .|
+| **v1018** | Second version which contains a minor update including bug fixes, improved code quality released on Oct 9th 2018.|
+| **v-pldi18** | PhASAR framework first version was released on 14th June 2018 and presented at the PLDI 2018 conference held in Philadelphia, Pennsylvania, United States. |
