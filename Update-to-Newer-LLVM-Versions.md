@@ -4,23 +4,28 @@ This page is intended to give PhASAR's users an easier time to follow LLVM updat
 
 In the following, we report on the major changes that we had to make to PhASAR to keep it compatible with the most recent LLVM version. This information should provide useful insights to users that also need to update their code base. LLVM's changelog can be found here: [https://releases.llvm.org/download.html](https://releases.llvm.org/download.html)---check out the release notes for the respective version.
 
+## Update from LLVM-15 to LLVM-16
 
-## Update from LLVM-14 to LLVM-15+
+This looks like a smaller change compared to the previous LLVM update, and will probably mostly cause some minor changes in PhASAR.
+Still, unfortunately, our copy of LLVM's CFL alias analyses does not work with LLVM-16 anymore, as LLVM has done quite some cleanup in their alias analysis infrastructure.
+As our copy of LLVM's CFL alias analyses was meant as a workaround anyway, this is now the time to add an own alias analysis to PhASAR.
 
-This will be the next major LLVM update and **has not been implemented yet**.
+PhASAR's 26XX version(s) will probably have already upgraded to LLVM-16+.
+
+## Update from LLVM-14 to LLVM-15
+
 In the transition from 14 to 15, LLVM removes the default support for typed pointer-types and from there on only supports opaque pointers (see [Opaque Pointers](https://llvm.org/docs/OpaquePointers.html)) by default. Non-opaque pointers are deprecated.
 
 As a consequence, PhASAR analyses can no longer assume that we can invoke `getElementType()` on a `llvm::PointerType` and `getPointerElementType()` from `llvm::Type`. 
 Some analyses such as the IfdsFieldSensTaintAnalysis and a number of utilities (e.g. the DataFlowUtils) *require* pointer element types. 
 These require larger transition within PhASAR which probably will result in breaking changes that you can follow [here](https://github.com/secure-software-engineering/phasar/pull/533).
 
-
 As that wasn't bad enough, LLVM additionally removes the CFL-based alias analysis implementations that PhASAR heavily relies on.
 We are already working on own standalone alias analyses within PhASAR in order to replace the `CFLAndersAA` and `CFLSteensAA` from LLVM.
-Consequently, we can only move to LLVM 15 or higher, once we have finished implementing that alias analysis.
 
 UPDATE: We are now providing LLVM's CFL alias analyses as part of phasar as a workaround until we have an own solution.
-You can already use PhASAR with LLVM-15, but our unittests are not ported to the new IR yet.
+
+UPDATE: We switched to LLVM 15 completely, which required some [Breaking Changes](https://github.com/secure-software-engineering/phasar/blob/development/BreakingChanges.md#v2503).
 
 ## Update from LLVM-11 to 12 to 13 to 14
 
