@@ -23,6 +23,8 @@ These require larger transition within PhASAR which probably will result in brea
 As that wasn't bad enough, LLVM additionally removes the CFL-based alias analysis implementations that PhASAR heavily relies on.
 We are already working on own standalone alias analyses within PhASAR in order to replace the `CFLAndersAA` and `CFLSteensAA` from LLVM.
 
+There also have been some minor breaking changes, such as renaming `dyn_cast_or_null` to `dyn_cast_if_present`
+
 UPDATE: We are now providing LLVM's CFL alias analyses as part of phasar as a workaround until we have an own solution.
 
 UPDATE: We switched to LLVM 15 completely, which required some [Breaking Changes](https://github.com/secure-software-engineering/phasar/blob/development/BreakingChanges.md#v2503).
