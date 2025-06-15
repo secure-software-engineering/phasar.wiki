@@ -54,7 +54,7 @@ There are the following edge-function factories:
       }
   
       // Attach the arithmetic transformer to this edge
-      return lca::BinOp{Op, llvm::dyn_cast<llvm::ConstantInt>(Lop), llvm::dyn_cast<llvm::ConstantInt>(rop)}; 
+      return lca::BinOp{Op, llvm::dyn_cast<llvm::ConstantInt>(Lop), llvm::dyn_cast<llvm::ConstantInt>(Rop)}; 
     }
     ...
     ```
@@ -114,7 +114,7 @@ Inside the analysis problem:
 
 Via `JoinLatticeTraits` you essentially implement the same functions, just tied to the edge-value type `l_t`.
 
-In the `development` version of phasar, it is also possible to implement the following functions in the analysis problem:
+It is also possible to implement the following functions in the analysis problem:
 * `extend` [optional]: Edge-function composition. For details, see `compose` below. If provided, this functions takes precedence over `compose` of your edge-functions. Sometimes, it is easier to implement this functionality within the problem, e.g., if caching is involved.
 * `combine` [optional]: Edge-function join. For details, see `join` below. If provided, this functions takes precedence over `join` of your edge-functions. Sometimes, it is easier to implement this functionality within the problem, e.g., if caching is involved.
 
