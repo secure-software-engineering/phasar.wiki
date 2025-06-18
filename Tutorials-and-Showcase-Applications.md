@@ -10,4 +10,4 @@ However, the PhASAR framework can also be used for call-graph construction, comp
 
 In order to get more familiar with PhASAR framework, you can take a look at [PhASAR Tutorial](https://phasar.org/tutorial/).
 
-Note: The tutorial refers to an early version of PhASAR from 2018; sigmificant portions of the frameworks have changed since then.
+Note: The tutorial refers to an early version of PhASAR from 2018; significant portions of the framework have changed since then.
