@@ -6,7 +6,7 @@
 - [How to run PhASAR?](#how-to-run-phasar)
 
 ## How to use PhASAR with SVF?
-To enable alias information from SVF, you need to set the CMake variable `PHASAR_USE_SVF` to `ON` and make sure that CMake finds your SVF installation, i.e., if you did not install SVF system-wide you may need to set the CMake variable `SVF_ROOT` to where you have installed SVF.<br>
+To enable alias information from SVF, you need to set the CMake variable `PHASAR_USE_SVF` to `ON` and make sure that CMake finds your SVF installation, i.e., if you did not install SVF system-wide you may need to set the CMake variable `SVF_ROOT` to where you have installed SVF. Currently, PhASAR supports SVF 3.0.<br>
   To *use* SVF's alias information from within PhASAR, you may checkout the [SVFPointsToSet](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/Pointer/SVF/SVFPointsToSet.h) or use the corresponding `AliasAnalysisType` in the [LLVMAliasSet](https://github.com/secure-software-engineering/phasar/blob/development/include/phasar/PhasarLLVM/Pointer/LLVMAliasSet.h).<br>
   *CAUTION*: If you have multiple LLVM versions installed, please make sure that PhASAR and SVF are linking to the same LLVM version; otherwise the analysis will likely crash! Since SVF does not fix the LLVM version, you may need to pass the CMake variable `LLVM_DIR` when compiling SVF.
 
