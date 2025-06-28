@@ -7,10 +7,9 @@ In the following, we report on the major changes that we had to make to PhASAR t
 ## Update from LLVM-15 to LLVM-16
 
 This looks like a smaller change compared to the previous LLVM update, and will probably mostly cause some minor changes in PhASAR.
-Still, unfortunately, our copy of LLVM's CFL alias analyses does not work with LLVM-16 anymore, as LLVM has done quite some cleanup in their alias analysis infrastructure.
-As our copy of LLVM's CFL alias analyses was meant as a workaround anyway, this is now the time to add an own alias analysis to PhASAR.
+As LLVM has done quite some cleanup in their alias analysis infrastructure, we need to workaround that in our copy of LLVM's CFL alias analyses.
 
-PhASAR's 26XX version(s) will probably have already upgraded to LLVM-16+.
+We plan to upgrade to LLVM-16 after releasing PhASAR v2510 in October 2025.
 
 ## Update from LLVM-14 to LLVM-15
 
