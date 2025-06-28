@@ -2,11 +2,6 @@
 
 This list of literature is intended to serve as an entry point for interested users. Before writing a data-flow analysis using solver X, you may wish to read the accompanying material, depending on your background.
 
-### Talks on PhASAR
-
-* [Static Analysis with SOOT and PhASAR (pdf version)](http://phasar.org/wp-content/uploads/2020/06/20200615-SOAP-Phasar-and-Soot.pdf)
-* [Static Analysis with SOOT and PhASAR (YouTube)](https://www.youtube.com/watch?v=v2eRbKV_E1Y)
-
 ### Papers on PhASAR
 
 * [PhASAR: An Inter-Procedural Static Analysis Framework for C/C++ (online version)](https://link.springer.com/chapter/10.1007/978-3-030-17465-1_22)
@@ -15,8 +10,17 @@ This list of literature is intended to serve as an entry point for interested us
 * [Know Your Analysis: How Instrumentation Aids Understanding Static Analysis (preprint)](http://it-schubert.com/wp-content/uploads/2019/05/slhb19-instrumenting-sa.pdf)
 * [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++ (online version)](https://ieeexplore.ieee.org/abstract/document/9610696)
 * [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++ (pdf version)](https://it-schubert.com/wp-content/uploads/2021/09/ssshb-21-globals.pdf)
+* [Into the Woods: Experiences from Building a Dataflow Analysis Framework for C/C++ (online version)](https://doi.org/10.1109/SCAM52516.2021.00011)
+* [Into the Woods: Experiences from Building a Dataflow Analysis Framework for C/C++ (pdf version)](https://www.bodden.de/pubs/sbb+21into.pdf)
+* [Static data-flow analysis for software product lines in C (online version)](https://link.springer.com/article/10.1007/s10515-022-00333-1)
+* [Static data-flow analysis for software product lines in C (pdf version)](https://link.springer.com/content/pdf/10.1007/s10515-022-00333-1.pdf)
 * [Scaling Interprocedural Static Data-Flow Analysis to Large C/C++ Applications: An Experience Report (online version)](https://doi.org/10.4230/LIPIcs.ECOOP.2024.36)
 * [Scaling Interprocedural Static Data-Flow Analysis to Large C/C++ Applications: An Experience Report (pdf version)](https://drops.dagstuhl.de/storage/00lipics/lipics-vol313-ecoop2024/LIPIcs.ECOOP.2024.36/LIPIcs.ECOOP.2024.36.pdf)
+
+### Talks on PhASAR
+
+* [Static Analysis with SOOT and PhASAR (pdf version)](http://phasar.org/wp-content/uploads/2020/06/20200615-SOAP-Phasar-and-Soot.pdf)
+* [Static Analysis with SOOT and PhASAR (YouTube)](https://www.youtube.com/watch?v=v2eRbKV_E1Y)
 
 ### IFDS/IDE
 
