@@ -3,11 +3,11 @@
   - [Raw Build](./Building-PhASAR)
   - [Building with Distcc](./Building-PhASAR-with-Distcc)
 - Getting Started:
+  - [Using PhASAR as a Library](./Using-Phasar-as-a-Library)
   - [Example Uses](./Example-uses)
   - [Running an Analysis](./Getting-Started:-Running-an-Analysis)
   - [OS Support](./OS-Support)
 - [Using PhASAR with Docker](./Using-PhASAR-with-Docker)
-- [Using PhASAR as a Library](./Using-Phasar-as-a-Library)
 - [FAQ](./FAQ)
 - Tutorials
   - [Writing a Data Flow Analysis](./Writing-a-Data-Flow-Analysis)
