@@ -37,10 +37,10 @@ Additionally you may want to copy LLVM-IR to the container in order to analyze i
 
 There are two ways to do this:
 ## Option 1: Redirect phasar's stdout into a file
-This is probbaly the easiest option.
-However, it assumes that the output can be written into a single file, and you cannot use the `-O` option of `phasar-cli` .
+This is probably the easiest option, as it does not require any arcane docker-commandline options.
 
-You may need to `docker cp` the IR files to analyze into the docker container first.
+However, it assumes that the output can be written into a single file, and you cannot use the `-O` option of `phasar-cli` .
+Also, may need to `docker cp` the IR files to analyze into the docker container first.
 
 ### Example
 Consider the example file [simple.ll](https://github.com/secure-software-engineering/phasar/blob/development/examples/llvm-hello-world/target/simple.ll). It contains the constant variables `%2`,`%3` and `%4` (alias the variables `i`, `j` and `k` from the .cpp file). 
