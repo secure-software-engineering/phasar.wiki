@@ -4,7 +4,6 @@
   - [Useful Literature](./Useful-Literature)
   - [PhASAR’s Releases](./PhASAR's-Releases)
 - Getting Started:
-  - [Tutorials and Showcase Applications](./Tutorials-and-Showcase-Applications)
   - [Example Uses](./Example-uses)
   - [Running an Analysis](./Getting-Started:-Running-an-Analysis)
 - Building PhASAR
