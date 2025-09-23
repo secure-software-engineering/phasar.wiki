@@ -1,26 +1,28 @@
 - [Home](./Home)
-- Reference Material
-  - [LLVM Basics](./LLVM-Basics)
-  - [Useful Literature](./Useful-Literature)
-  - [PhASAR’s Releases](./PhASAR's-Releases)
-- Getting Started:
-  - [Example Uses](./Example-uses)
-  - [Running an Analysis](./Getting-Started:-Running-an-Analysis)
 - Building PhASAR
   - [Raw Build](./Building-PhASAR)
   - [Building with Distcc](./Building-PhASAR-with-Distcc)
+- Getting Started:
+  - [Example Uses](./Example-uses)
+  - [Running an Analysis](./Getting-Started:-Running-an-Analysis)
+  - [OS Support](./OS-Support)
 - [Using PhASAR with Docker](./Using-PhASAR-with-Docker)
-- A few uses of PhASAR
+- [Using PhASAR as a Library](./Using-Phasar-as-a-Library)
+- [FAQ](./FAQ)
+- Tutorials
   - [Writing a Data Flow Analysis](./Writing-a-Data-Flow-Analysis)
     - [Writing an Intra Procedural Monotone Framework Analysis](./Writing-an-intra-procedural-monotone-framework-analysis)
     - [Writing an Inter Procedural Monotone Framework Analysis](./Writing-an-Inter-Procedural-Monotone-Framework-Analysis-(Using-Call-Strings))
     - [Writing an IFDS Analysis](./Writing-an-IFDS-analysis)
     - [Writing an IDE Analysis](./Writing-an-IDE-analysis)
   - [Whole Program Analysis (Using WLLVM)](./Whole-Program-Analysis-(using-WLLVM))
-  - [Using PhASAR as a Library](./Using-Phasar-as-a-Library)
-- [Coding Conventions](./Coding-Conventions)
-- [Contributing to PhASAR](./Contributing-to-PhASAR)
-- [Errors and bug reporting](./Errors-and-Bug-Reporting)
+- Contributing
+  - [Contributing to PhASAR](./Contributing-to-PhASAR)
+  - [Errors and bug reporting](./Errors-and-Bug-Reporting)
+  - [Coding Conventions](./Coding-Conventions)
+- Reference Material
+  - [LLVM Basics](./LLVM-Basics)
+  - [Useful Literature](./Useful-Literature)
+  - [PhASAR’s Releases](./PhASAR's-Releases)
 - [Update to Newer LLVM Versions](./Update-to-Newer-LLVM-Versions)
-- [OS Support](./OS-Support)
-- [FAQ](./FAQ)
+
