@@ -48,7 +48,7 @@ docker cp <llvm-ir-file> <container-id>:<llvm-ir-file-in-container>
 where you have to fill in `<container-id>` with the name or id of the container in which you have run the analysis. You can lookup the container-id using `docker ps -a` or directly specify a name for the container using `--name` on `docker run` or `docker create`.
 
 ### Example
-Consider the example file [simple.ll](https://github.com/secure-software-engineering/phasar/blob/master/examples/llvm-hello_world/target/simple.ll). It contains the constant variables `%2`,`%3` and `%4` (alias the variables `i`, `j` and `k` from the .cpp file). 
+Consider the example file [simple.ll](https://github.com/secure-software-engineering/phasar/blob/development/examples/llvm-hello-world/target/simple.ll). It contains the constant variables `%2`,`%3` and `%4` (alias the variables `i`, `j` and `k` from the .cpp file). 
 We now run a linear constant propagation to check this property:
 ```bash
 docker run phasar -m ./examples/llvm-hello_world/target/simple.ll -D IDE_LinearConstantAnalysis --output results.json
