@@ -1,9 +1,11 @@
 ### Analyzing a complex project
 
 Within PhASAR, analyses are done on LLVM IR that comes either as human-readable `.ll` files or binary `.bc` files.
-In order to produce LLVM IR, firstly the project should be compiled. For more complex C/C++ projects, you may want to use [WLLVM](https://github.com/travitch/whole-program-llvm), which provides tools for building whole-program LLVM bitcode files. 
+In order to produce LLVM IR, firstly the project should be compiled.
+For simple projects with only a few source-files, you may manually invoke clang with `-emit-llvm` to produce IR files, however, this approach does not scale to larger projects. For those, you may want to use [WLLVM](https://github.com/travitch/whole-program-llvm) (or [GLLVM](https://github.com/SRI-CSL/gllvm)), which provides tools for building whole-program LLVM bitcode files. 
 You can use the `wllvm` compiler wrapper as drop-in replacement for `clang` or `clang++`.
-After compiling, you can use the WLLVM tool `extract-bc` to produce a LLVM bitcode file for each object file, executable, or library.
+
+After compiling, you can use the WLLVM tool `extract-bc` (`get-bc` for gllvm) to produce a LLVM bitcode file for each object file, executable, or library.
 WLLVM takes care that all bitcode parts of the individual object files are correctly linked together.
 
 #### Install WLLVM
@@ -15,47 +17,65 @@ pip install wllvm
 sudo pip install wllvm
 ```
 
-Then set ``LLVM_COMPILER`` environment variable to ``clang`` by the following command: 
+#### Alternative: Install GLLVM
+
+GLLVM is a golang project, so you first need to install go.
+
+Once you have installed go, just follow the installation guide in [GLLVM](https://github.com/SRI-CSL/gllvm?tab=readme-ov-file#installation) to install gllvm.
+It should be as easy as:
+```bash
+go install github.com/SRI-CSL/gllvm/cmd/...@latest
+```
+
+#### Setup WLLVM/GLLVM
+
+Set ``LLVM_COMPILER`` environment variable to ``clang`` by the following command: 
 
 ```bash
 export LLVM_COMPILER=clang
 ```
 
-Two following examples show how WLLVM can be used to produce bitcode file for C++ projects:
+For gllvm, you may want to set the environment variable `LLVM_BITCODE_GENERATION_FLAGS` to customize IR generation.
 
-First, download two example projects from [PhASAR website](https://phasar.org/download/). Then, do the following. 
-
-In the `Makefile` of simple_makefile_project, change: 
-```Makefile
-CXX = clang++
-```
-into 
-
-```Makefile
-CXX = wllvm++
+```bash
+# Example: Enforcing debug info in generated IR:
+export LLVM_BITCODE_GENERATION_FLAGS="-g"
 ```
 
-In `CMakeLists.txt` file of simple_cmake_project, change: 
-```cmake
-set(CMAKE_C_COMPILER clang)
-set(CMAKE_CXX_COMPILER clang++)
+#### Example: Generating LLVM IR for libphasar with GLLVM
+
+In the following example, we generate LLVM IR of phasar's own code.
+
+```bash
+# First, clone phasar:
+git clone --recursive https://github.com/secure-software-engineering/phasar.git
+
+# Navigate into the project's root
+cd phasar
+
+# Setup the build folder
+mkdir -p build && cd build
+
+# Setup the gllvm configuration
+export LLVM_COMPILER=clang
+export LLVM_BITCODE_GENERATION_FLAGS="-g"
+# If you have more than one clang version installed, you need to point 
+# to the right clang version for generating the correctly-versioned IR:
+# export LLVM_COMPILER_PATH=/your-path-to-llvm-15/bin
+
+# Configure and build the project, replacing the default compilers by gllvm
+CC=gclang CXX=gclang++ cmake ..
+cmake --build .
+
+# Extract the bitcode (Note: You need -b only for extracting bitcode from static libraries)
+# Creates lib/libphasar.a.bc
+get-bc -b lib/libphasar.a
+
+# Optional: create human-readable LLVM IR
+# Creates lib/libphasar.a.ll
+llvm-dis lib/libphasar.a.bc -o lib/libphasar.a.ll
+
+# Run a phasar analysis on phasar:
+./tools/phasar-cli/phasar-cli -m ./lib/libphasar.a.bc -D ifds-solvertest --auto-globals=false --emit-raw-results --entry-points=__ALL__
 ```
-into 
-```cmake
-set(CMAKE_C_COMPILER wllvm)
-set(CMAKE_CXX_COMPILER wllvm++)
-```
-or set these variables when configuring the project with the `cmake` command.
-
-After compiling each project, run the `extract-bc` command on each executable binary:
-
-`extract-bc main` for simple_makefile_project and `extract-bc myprogram` for simple_cmakefile_project.
-
-Above commands produce LLVM bitcode files of the whole project.
-To create human readable `.ll` file of the produced `.bc` file, run the `llvm-dis main.bc` and `llvm-dis mypogram.bc` for simple_makefile_project and simple_cmakefile_project respectively.
-This step is optional as PhASAR can deal with both LLVM IR and LLVM Bitcode; however, using the bitcode directly may improve loading times.
-
-You can read more about WLLM on [WLLVM git](https://github.com/travitch/whole-program-llvm) and [WLLVM Project description](https://pypi.org/project/wllvm/).
-
-If you feel that WLLVM is too slow for your use-cases, you may consider using [GLLVM](https://github.com/SRI-CSL/gllvm) instead.
 
