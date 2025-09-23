@@ -32,13 +32,15 @@ docker run phasar
 Appending any command-line parameters will pass them directly to PhASAR. For example `docker run phasar --help` will display the help-screen of PhASAR.
 
 # Accessing files from container
-There are several analyses, which (can) write their analysis-results into a file. As without docker, you can specify the results-file with the `-O` parameter. But this file will now be created and written to only in the container. 
+There are several analyses, which (can) write their analysis-results into a file. As without docker, you can specify the results-folder with the `-O` parameter. But this folder will now be created and written to only in the container. 
 Additionally you may want to copy LLVM-IR to the container in order to analyze it.
 
 There are two ways to do this:
 ## Option 1: Redirect phasar's stdout into a file
-This is probbaly the easiest option, as it does not require any `docker cp` or binding volumes.
-However, it assumes that the output can be written into a single file.
+This is probbaly the easiest option.
+However, it assumes that the output can be written into a single file, and you cannot use the `-O` option of `phasar-cli` .
+
+You may need to `docker cp` the IR files to analyze into the docker container first.
 
 ### Example
 Consider the example file [simple.ll](https://github.com/secure-software-engineering/phasar/blob/development/examples/llvm-hello-world/target/simple.ll). It contains the constant variables `%2`,`%3` and `%4` (alias the variables `i`, `j` and `k` from the .cpp file). 
@@ -48,7 +50,7 @@ docker run phasar -m ./examples/llvm-hello-world/target/simple.ll -D ide-lca > l
 ```
 
 ## Option 2: Bind a volume
-When you have large/many source files, it may be very cumbersome to copy each file to the container. Instead you can mount the directory, where the source files live, directly to the container and write back the results in this "shared folder".
+When you have multiple result files or large/many project files to analyze, you may want to mount a "shared folder" where the project-files live that should be analyzed. The result files will be written back into the same "shared folder".
 ```
 docker run --mount type=bind,source=<your-source-folder-on-host>,target=<mount-point-in-container> phasar <args>
 ```
