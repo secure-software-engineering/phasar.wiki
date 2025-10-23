@@ -2,7 +2,7 @@
 
 #### Version Format
 
-PhASAR has updated its version format from `v<month><year>` to:
+Since v2403, PhASAR has updated its version format from `v<month><year>` to:
 ```
 v<year><month>
 ```
