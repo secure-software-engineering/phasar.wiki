@@ -2,6 +2,8 @@ In order to solve a data-flow analysis using IFDS you have to create an instance
 For that you create a new class that inherits from `IFDSTabulationProblem`and implements all its pure-virtual functions.
 A guide on how to implement these functions you can find below.
 
+You can find example code [here](https://github.com/secure-software-engineering/phasar/tree/development/examples/how-to/07-write-ifds-analysis).
+
 ### Analysis Domain
 
 First, though, we have to supply an `AnalysisDomain` as type parameter to the `IFDSTabulationProblem` template.
