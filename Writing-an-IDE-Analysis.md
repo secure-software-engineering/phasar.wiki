@@ -7,6 +7,8 @@ If you haven't read [Writing an IFDS Analysis](https://github.com/secure-softwar
 In theory, IDE is a generalization of IFDS and adds more features to it, such as edge functions that are annotated to all computed data-flow edges.
 These edge functions are used to solve an additional value-computation problem while solving the data-flow problem.
 
+You can find example code [here](https://github.com/secure-software-engineering/phasar/tree/development/examples/how-to/08-write-ide-analysis)
+
 ### Analysis Domain
 
 As an IDE analysis -- in contrast to IFDS -- solves an additional value-computation problem, in the analysis domain we have to specify the type `l_t` of edge-values to compute:
