@@ -32,6 +32,7 @@ Based on this, you should be able to build and use PhASAR on Mac.
 Thanks to @printerboi ([#802](https://github.com/secure-software-engineering/phasar/issues/802)) for contributing these Apple-support instructions.
 
 # Windows
-We are also working on Windows support. However, we are still waiting for some bugs to be fixed by Microsoft.
+We are also working on Windows support. However, it currently has low priority for us as good alternative solutions exist (see below).
+You can lookup the current Windows support PR [here](https://github.com/secure-software-engineering/phasar/pull/695).
 
-In the mean time, you can use PhASAR on windows through the WSL2 (Windows-Subsystem for Linux).
+In the mean time, you can use PhASAR on Windows through the WSL2 (Windows-Subsystem for Linux).
