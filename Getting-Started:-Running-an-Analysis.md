@@ -74,4 +74,4 @@ So, for example the linear constant analysis (`ide-lca`) is able to associate co
 
 Hence, to improve your experience with PhASAR's analysis results, it may be useful to analyze LLVM IR with embedded debug info.
 
-**EDIT**: Once PhASAR has switched fully to [opaque pointers](https://llvm.org/docs/OpaquePointers.html), debug information is *required* for a precise and scalable analysis.
+**EDIT**: Since PhASAR has switched fully to [opaque pointers](https://llvm.org/docs/OpaquePointers.html), debug information is *required* for a precise and scalable analysis.
