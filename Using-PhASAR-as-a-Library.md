@@ -18,4 +18,4 @@ target_link_libraries(yourphasartool PUBLIC phasar::component1 phasar::component
 Make sure to replace `component1` and `component2` with the phasar components that you need and `yourphasartool` with the cmake target of your phasar-based tool or library.
 To be able to use PhASAR a C++ standard of 20 is required.
 
-Please refer to the folder [use-phasar-as-library](https://github.com/secure-software-engineering/phasar/tree/development/examples/use-phasar-as-library) for a complete example program.
+Please refer to the folder [use-phasar-as-library](https://github.com/secure-software-engineering/phasar/tree/development/examples/use-phasar-as-library) for a complete example program, and for ways of including PhASAR into your project without requiring a system-wide installation.
