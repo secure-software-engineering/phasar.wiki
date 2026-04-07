@@ -11,3 +11,4 @@ There are always some open tasks. If you are interested in contributing to PhASA
 
 You want to collaborate with the PhASAR Team for a research project?
 Please contact the maintainers directly (see [SSE Group](https://github.com/secure-software-engineering/phasar?tab=readme-ov-file#secure-software-engineering-group)).
+We are interested in general static dataflow analysis topics, pointer analysis, combination of static/dynamic analysis, applications of static analysis, and many more.
