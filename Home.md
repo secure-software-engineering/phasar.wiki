@@ -11,10 +11,13 @@ Computing points-to information, call-graph(s), etc. is done by the framework, t
 In addition to the documentation on PhASAR's wiki page, you probably would like to read our [README](https://github.com/secure-software-engineering/phasar/blob/development/README.md).
 Please also have a look on PhASAR's project directory and notice the directory `examples/` as well as the custom tool `tools/example-tool/myphasartool.cpp`.
 
-### How can I get help? Wiki and Slack
+### How can I get help?
 
-If you have already read the documentation on PhASAR's wiki page(s) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, there is a **slack channel** [phasar.slack.com](https://phasar.slack.com/) where you can get help from other PhASARists.
-Please send a brief email to info@phasar.org and we will add you to the PhASAR slack channel.
+If you have already read the documentation on PhASAR's wiki page(s) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, please raise an issue in PhASAR's [Issue Tracker](https://github.com/secure-software-engineering/phasar/issues).
+We are happy to help you and to improve PhASAR's documentation.
+
+<!-- There is also a **slack channel** [phasar.slack.com](https://phasar.slack.com/) where you can get help from other PhASARists.
+Please send a brief email to info@phasar.org and we will add you to the PhASAR slack channel. -->
 
 ### Purpose of this tool
 
