@@ -13,8 +13,8 @@ Please also have a look on PhASAR's project directory and notice the directory `
 
 ### How can I get help?
 
-If you have already read the documentation on PhASAR's wiki page(s) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, please raise an issue in PhASAR's [Issue Tracker](https://github.com/secure-software-engineering/phasar/issues).
-We are happy to help you and to improve PhASAR's documentation.
+If you have already read the documentation on PhASAR's wiki pages (don't forget to take a look at PhASAR's [FAQ](https://github.com/secure-software-engineering/phasar/wiki/FAQ) and went through the examples and still have questions on PhASAR, LLVM, or how to write an analysis, please raise an issue in PhASAR's [Issue Tracker](https://github.com/secure-software-engineering/phasar/issues).
+We are happy to help you there and also to improve PhASAR's documentation.
 
 <!-- There is also a **slack channel** [phasar.slack.com](https://phasar.slack.com/) where you can get help from other PhASARists.
 Please send a brief email to info@phasar.org and we will add you to the PhASAR slack channel. -->
