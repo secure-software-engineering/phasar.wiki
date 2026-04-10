@@ -119,12 +119,10 @@ This file header might be changed in the future.
 
 ### Include Guard
 
-As the time of this writing, PhASAR prefers include guards over `#pragma once` as the latter is a non-standard extension.
-This rule may change in the future.
+We are currently in the process of switching from include guards to `#pragma once`.
+Although `#pragma once` is a non-standard extension, all major compilers support it for long.
 
-The include-guard macro contains the full path to the header file starting from PhASAR's `include/` folder.
-The macro is written in UPPER_CASE with directory separators (/) replaced by underscores (_).
-It ends with the `_H` suffix.
+New code should use `#pragma once` instead of include guards.
 
 ### Enums
 
