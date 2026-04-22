@@ -12,6 +12,7 @@ So, the version v1118 was released in November 2018, but v2403 was released in M
 
 |   Version   | Description|
 |--------------|-------------|
+| **v2604** | April Release 2026. For more information, please see [v2604](https://github.com/secure-software-engineering/phasar/releases/tag/v2604).|
 | **v2510** | October Release 2025. For more information, please see [v2510](https://github.com/secure-software-engineering/phasar/releases/tag/v2510).|
 | **v2503** | March Release 2025. For more information, please see [v2503](https://github.com/secure-software-engineering/phasar/releases/tag/v2503).|
 | **v2403** | March Release 2024. For more information, please see [v2403](https://github.com/secure-software-engineering/phasar/releases/tag/v2403).|
