@@ -2,9 +2,11 @@
 
 #### Version Format
 
-Since v2403, PhASAR has updated its version format from `v<month><year>` to:
+PhASAR uses the CalVer version format.
+
+Since v2403, PhASAR has updated its version format from `v{MM}{YY}` to:
 ```
-v<year><month>
+v{YY}{MM}
 ```
 So, the version v1118 was released in November 2018, but v2403 was released in March 2024.
 
