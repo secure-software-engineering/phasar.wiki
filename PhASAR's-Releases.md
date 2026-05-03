@@ -8,6 +8,15 @@ v<year><month>
 ```
 So, the version v1118 was released in November 2018, but v2403 was released in March 2024.
 
+#### Version Compatibility
+
+APIs from different PhASAR releases may not be compatible with each other. We document API-breaks in [BreakingChanges.md](https://github.com/secure-software-engineering/phasar/blob/development/BreakingChanges.md).
+
+Within two different versions of the `development` branch that belong to the same release, breaking changes are expected to be less, but we cannot rule them out entirely.
+We aim for marking obsolete APIs with `[[deprecated]]` wherever possible. These APIs will be removed right after the next release.
+
+ABI compatibility is a *non-goal*. Since PhASAR heavily relies on templates, ABI compatibility does not make much sense.
+
 #### PhASAR released versions
 
 |   Version   | Description|
