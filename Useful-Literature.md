@@ -27,6 +27,8 @@ This list of literature is intended to serve as an entry point for interested us
 * [Precise interprocedural dataflow analysis via graph reachability](https://research.cs.wisc.edu/wpis/papers/popl95.pdf)
 * [Precise interprocedural dataflow analysis with applications to constant propagation](http://research.cs.wisc.edu/wpis/papers/tapsoft95.pdf)
 * [Practical extensions to the IFDS algorithm](http://cormack.uwaterloo.ca/~olhotak/pubs/cc10.pdf)
+* [Symbol-Specific Sparsification of Interprocedural Distributive Environment Problems](https://doi.org/10.48550/arXiv.2401.14813)
+* [Boosting the performance of alias-aware IFDS analysis with CFL-based environment transformers](https://doi.org/10.1145/3689804)
 
 ### WPDS (currently under development in PhASAR)
 
