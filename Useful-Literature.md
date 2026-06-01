@@ -30,7 +30,7 @@ This list of literature is intended to serve as an entry point for interested us
 * [Symbol-Specific Sparsification of Interprocedural Distributive Environment Problems](https://doi.org/10.48550/arXiv.2401.14813)
 * [Boosting the performance of alias-aware IFDS analysis with CFL-based environment transformers](https://doi.org/10.1145/3689804)
 
-### WPDS (currently under development in PhASAR)
+### WPDS (currently experimental in PhASAR)
 
 * [Weighted Pushdown Systems and their Application to Interprocedural Dataflow Analysis](http://pages.cs.wisc.edu/~jha/jha-papers/model-checking/SAS_2003.pdf)
 * [Improving Pushdown Systems Model Checking](http://research.cs.wisc.edu/wpis/papers/cav06-fwpds.pdf)
