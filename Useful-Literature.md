@@ -4,18 +4,13 @@ This list of literature is intended to serve as an entry point for interested us
 
 ### Papers on PhASAR
 
-* [PhASAR: An Inter-Procedural Static Analysis Framework for C/C++ (online version)](https://link.springer.com/chapter/10.1007/978-3-030-17465-1_22)
-* [PhASAR: An Inter-Procedural Static Analysis Framework for C/C++ (pdf version)](https://link.springer.com/content/pdf/10.1007%2F978-3-030-17465-1_22.pdf)
-* [Know Your Analysis: How Instrumentation Aids Understanding Static Analysis](https://dl.acm.org/citation.cfm?id=3329965)
-* [Know Your Analysis: How Instrumentation Aids Understanding Static Analysis (preprint)](http://it-schubert.com/wp-content/uploads/2019/05/slhb19-instrumenting-sa.pdf)
-* [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++ (online version)](https://ieeexplore.ieee.org/abstract/document/9610696)
-* [Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++ (pdf version)](https://it-schubert.com/wp-content/uploads/2021/09/ssshb-21-globals.pdf)
-* [Into the Woods: Experiences from Building a Dataflow Analysis Framework for C/C++ (online version)](https://doi.org/10.1109/SCAM52516.2021.00011)
-* [Into the Woods: Experiences from Building a Dataflow Analysis Framework for C/C++ (pdf version)](https://www.bodden.de/pubs/sbb+21into.pdf)
-* [Static data-flow analysis for software product lines in C (online version)](https://link.springer.com/article/10.1007/s10515-022-00333-1)
-* [Static data-flow analysis for software product lines in C (pdf version)](https://link.springer.com/content/pdf/10.1007/s10515-022-00333-1.pdf)
-* [Scaling Interprocedural Static Data-Flow Analysis to Large C/C++ Applications: An Experience Report (online version)](https://doi.org/10.4230/LIPIcs.ECOOP.2024.36)
-* [Scaling Interprocedural Static Data-Flow Analysis to Large C/C++ Applications: An Experience Report (pdf version)](https://drops.dagstuhl.de/storage/00lipics/lipics-vol313-ecoop2024/LIPIcs.ECOOP.2024.36/LIPIcs.ECOOP.2024.36.pdf)
+* PhASAR: An Inter-Procedural Static Analysis Framework for C/C++ ([online version](https://link.springer.com/chapter/10.1007/978-3-030-17465-1_22)) ([pdf version](https://link.springer.com/content/pdf/10.1007%2F978-3-030-17465-1_22.pdf))
+* Know Your Analysis: How Instrumentation Aids Understanding Static Analysis ([online version](https://dl.acm.org/citation.cfm?id=3329965)) ([preprint](http://it-schubert.com/wp-content/uploads/2019/05/slhb19-instrumenting-sa.pdf))
+* Modeling the Effects of Global Variables in Data-Flow Analysis for C/C++ ([online version](https://ieeexplore.ieee.org/abstract/document/9610696)) ([pdf version)](https://it-schubert.com/wp-content/uploads/2021/09/ssshb-21-globals.pdf))
+* Into the Woods: Experiences from Building a Dataflow Analysis Framework for C/C++ ([online version](https://doi.org/10.1109/SCAM52516.2021.00011)) ([pdf version](https://www.bodden.de/pubs/sbb+21into.pdf))
+* Static data-flow analysis for software product lines in C ([online version](https://link.springer.com/article/10.1007/s10515-022-00333-1)) ([pdf version](https://link.springer.com/content/pdf/10.1007/s10515-022-00333-1.pdf))
+* Scaling Interprocedural Static Data-Flow Analysis to Large C/C++ Applications: An Experience Report ([online version](https://doi.org/10.4230/LIPIcs.ECOOP.2024.36)) ([pdf version](https://drops.dagstuhl.de/storage/00lipics/lipics-vol313-ecoop2024/LIPIcs.ECOOP.2024.36/LIPIcs.ECOOP.2024.36.pdf))
+* Scaling Bottom-Up IFDS Taint Analysis with Optimized Data-Flow Encoding ([online version](https://doi.org/10.4230/LIPIcs.ECOOP.2026.23)) ([pdf version](https://drops.dagstuhl.de/storage/00lipics/lipics-vol372-ecoop2026/LIPIcs.ECOOP.2026.23/LIPIcs.ECOOP.2026.23.pdf))
 
 ### Talks on PhASAR
 
