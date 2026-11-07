@@ -6,7 +6,7 @@ In the following, we report on the major changes that we had to make to PhASAR t
 
 ## Update to LLVM 23
 
-- LLVM finally greatly improved their DenseMap/DenseSet implementations; they no longer need `getEmptyKey()` and `getTombstoneKey()` in the DenseMapInfo. However, this is a breaking change if relying on these functions being present.
+- LLVM finally greatly improved their DenseMap/DenseSet implementations; they no longer need `getEmptyKey()` and `getTombstoneKey()` in the DenseMapInfo. However, this is a breaking change if relying on these functions being present. The previously valid "`erase(iterator)`-in-a-loop" pattern is now UB, and must be replaced by calling the member-function `remove_if`.
 - `BranchInst` has been split into `CondBrInst` and `UncondBrInst`
 
 
