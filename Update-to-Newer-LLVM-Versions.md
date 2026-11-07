@@ -10,10 +10,6 @@ In the following, we report on the major changes that we had to make to PhASAR t
 - `BranchInst` has been split into `CondBrInst` and `UncondBrInst`. We try to use the new branch insts if possible, overloading PhASAR's API functions accordingly; otherwise, we fallback to `Instruction`.
 - `OwningArrayRef` has been removed. We replace it with `SmallVector<T, 0>`.
 
-## Update from LLVM-16 to 17/18
-
-*The next LLVM update. Planned for somewhere in 2026*. Since we are quite behind with LLVM versions, we may skip 17 and go directly to 18 or even newer.
-
 ## Update from LLVM-15 to LLVM-16
 
 This looks like a smaller change compared to the previous LLVM update, and mostly caused some minor changes in PhASAR.
