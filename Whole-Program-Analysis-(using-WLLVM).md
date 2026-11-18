@@ -2,10 +2,10 @@
 
 Within PhASAR, analyses are done on LLVM IR that comes either as human-readable `.ll` files or binary `.bc` files.
 In order to produce LLVM IR, firstly the project should be compiled.
-For simple projects with only a few source-files, you may manually invoke clang with `-emit-llvm` to produce IR files, however, this approach does not scale to larger projects. For those, you may want to use [WLLVM](https://github.com/travitch/whole-program-llvm) (or [GLLVM](https://github.com/SRI-CSL/gllvm)), which provides tools for building whole-program LLVM bitcode files. 
+For simple projects with only a few source-files, you may manually invoke clang with `-emit-llvm` to produce IR files, however, this approach does not scale to larger projects. For those, you may want to use [WLLVM](https://github.com/travitch/whole-program-llvm) (or [GLLVM](https://github.com/SRI-CSL/gllvm), or [rllvm](https://github.com/h1994st/rllvm)), which provides tools for building whole-program LLVM bitcode files. 
 You can use the `wllvm` compiler wrapper as drop-in replacement for `clang` or `clang++`.
 
-After compiling, you can use the WLLVM tool `extract-bc` (`get-bc` for gllvm) to produce a LLVM bitcode file for each object file, executable, or library.
+After compiling, you can use the WLLVM tool `extract-bc` (`get-bc` for gllvm, `rllvm-get-bc` for rllvm) to produce a LLVM bitcode file for each object file, executable, or library.
 WLLVM takes care that all bitcode parts of the individual object files are correctly linked together.
 
 #### Install WLLVM
@@ -27,6 +27,15 @@ It should be as easy as:
 go install github.com/SRI-CSL/gllvm/cmd/...@latest
 ```
 
+#### Alternative: Install rllvm
+`rllvm` is a Rust project, so you best install it with `cargo`:
+
+```bash
+cargo install rllvm
+```
+
+To install cargo, you may want to use [rustup](https://rustup.rs/).
+
 #### Setup WLLVM/GLLVM
 
 Set ``LLVM_COMPILER`` environment variable to ``clang`` by the following command: 
@@ -40,6 +49,19 @@ For gllvm, you may want to set the environment variable `LLVM_BITCODE_GENERATION
 ```bash
 # Example: Enforcing debug info in generated IR:
 export LLVM_BITCODE_GENERATION_FLAGS="-g"
+```
+
+#### Setup rllvm
+
+rllvm uses a .toml config file for flags and tool paths.
+This config file will be generated the first time you run rllvm.
+Running `rllvm-init` should also work.
+You can run `rllvm-init --dry-run` to see what rllvm-init finds and will write to the config file.
+ 
+If you want to set additional compilation flags for bitcode generation (as done in wllvm/gllvm via the env variable `LLVM_BITCODE_GENERATION_FLAGS`), you may add the following line with your flags to the config file:
+
+```toml
+bitcode_generation_flags = ["flag1", "flag2", "..." ]
 ```
 
 #### Example: Generating LLVM IR for libphasar with GLLVM
