@@ -10,6 +10,14 @@ In the following, we report on the major changes that we had to make to PhASAR t
 - `BranchInst` has been split into `CondBrInst` and `UncondBrInst`. We try to use the new branch insts if possible, overloading PhASAR's API functions accordingly; otherwise, we fallback to `Instruction`.
 - `OwningArrayRef` has been removed. We replace it with `SmallVector<T, 0>`.
 
+## Update from LLVM-16 to 22
+
+This was actually an easy update, allowing us for the first time to support multiple LLVM versions at once!
+Use the `PHASAR_LLVM_VERSION` cmake option to switch from the default to another LLVM version.
+
+- LLVM changed its versioning scheme to require same minor version for compatibility. Hence, since LLVM-18 our `PHASAR_LLVM_VERSION` cmake option must be supplied a major.minor version (e.g., 18.1).
+- Debug intrinsics are being replaced by debug-records that are interleaved with the instruction-sequence, but *are* no instructions. PhASAR's debug-info tracking has been adapted to support both.
+
 ## Update from LLVM-15 to LLVM-16
 
 This looks like a smaller change compared to the previous LLVM update, and mostly caused some minor changes in PhASAR.
